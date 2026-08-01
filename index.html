@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -139,7 +139,15 @@
         <div class="popup-inner">
             <div class="close-chat"><i class="fa fa-times"></i></div>
             <div class="chat-form">
-                <p>Please fill out the form below and we will get back to you as soon as possible.</p>
+                <span class="chat-form__eyebrow">WebDigiGrow Assistant</span>
+                <h3>Start a growth conversation</h3>
+                <p>Tell us what you want to build, automate or promote. Our team will review your message and respond
+                    with the next best step.</p>
+                <div class="chat-form__quick-actions">
+                    <a href="tel:+917303763053"><i class="fas fa-phone"></i> Call</a>
+                    <a href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20project."
+                        target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
                 <form action="assets/inc/sendemail.php" method="POST" class="contact-form-validated">
                     <div class="form-group">
                         <input type="text" name="name" placeholder="Your Name" required>
@@ -148,7 +156,7 @@
                         <input type="email" name="email" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
-                        <textarea name="message" placeholder="Your Text" required></textarea>
+                        <textarea name="message" placeholder="Project Requirement" required></textarea>
                     </div>
                     <div class="form-group message-btn">
                         <button type="submit" class="thm-btn"> Submit Now
@@ -256,8 +264,8 @@
                                                 aria-hidden="true"></i></a>
                                     </li>
                                     <li>
-                                        <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                            rel="noopener noreferrer"><i class="fab fa-youtube"
+                                        <a href="https://twitter.com/webdigigrow" target="_blank"
+                                            rel="noopener noreferrer"><i class="fab fa-twitter"
                                                 aria-hidden="true"></i></a>
                                     </li>
                                 </ul>
@@ -303,7 +311,7 @@
                             </div>
                         </li>
                     </ul>
-                    <p class="main-menu__top-welcome-text">Enterprise software, SEO and performance marketing.</p>
+                    <p class="main-menu__top-welcome-text">Websites, Apps, Automation & Marketing That Scale Revenue</p>
                     <div class="main-menu__top-right">
                         <p class="main-menu__social-title">Connect:</p>
                         <div class="main-menu__social">
@@ -313,8 +321,8 @@
                                 rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
                             <a href="https://www.instagram.com/webdigigrow/" target="_blank"
                                 rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                            <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                            <a href="https://twitter.com/webdigigrow" target="_blank"
+                                rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
                         </div>
                     </div>
                 </div>
@@ -334,6 +342,9 @@
                                 <li>
                                     <a href="index.html">Home</a>
                                 </li>
+                                <li>
+                                    <a href="about.html">About</a>
+                                </li>
                                 <li class="dropdown">
                                     <a href="services.html">Services</a>
                                     <ul class="shadow-box">
@@ -348,13 +359,23 @@
                                     </ul>
                                 </li>
                                 <li class="dropdown">
-                                    <a href="about.html">About</a>
+                                    <a href="projects.html">Industries</a>
                                     <ul class="shadow-box">
-                                        <li><a href="about.html">About Us</a></li>
-                                        <li><a href="team.html">Skills & Expertise</a></li>
-                                        <li><a href="projects.html">Our Portfolio</a></li>
-                                        <li><a href="faq.html">FAQ's</a></li>
+                                        <li><a href="projects.html">Healthcare & Pharma</a></li>
+                                        <li><a href="projects.html">Retail & Ecommerce</a></li>
+                                        <li><a href="projects.html">Education & Learning</a></li>
+                                        <li><a href="projects.html">Real Estate</a></li>
+                                        <li><a href="projects.html">B2B Services</a></li>
                                     </ul>
+                                </li>
+                                <li>
+                                    <a href="projects.html">Portfolio</a>
+                                </li>
+                                <li>
+                                    <a href="faq.html">Process</a>
+                                </li>
+                                <li>
+                                    <a href="blog.html">Insights</a>
                                 </li>
                                 <li>
                                     <a href="contact.html">Contact</a>
@@ -367,9 +388,10 @@
                                     <i class="icon-phone-call-1"></i>
                                 </div>
                                 <div class="main-menu__call-content">
-                                    <p class="main-menu__call-sub-title">Call Anytime</p>
+                                    <p class="main-menu__call-sub-title">Talk to Expert</p>
                                     <h5 class="main-menu__call-number"><a href="tel:+917303763053">+91
-                                            7303763053</a><br><a href="tel:+918218228524">+91 8218228524</a></h5>
+                                            7303763053</a><span> / </span><a href="tel:+918218228524">8218228524</a>
+                                    </h5>
                                 </div>
                             </div>
                             <div class="main-menu__search-cart-box">
@@ -420,7 +442,8 @@
             <div class="banner-one__bg-box">
                 <div class="banner-one__bg-outer"></div>
                 <div class="banner-one__bg"
-                    style="background-image: url(assets/images/backgrounds/banner-one-bg-1.jpg);"></div>
+                    style="background-image: url(assets/img/generated/webdigigrow-hero-digital-transformation.png);">
+                </div>
             </div>
             <div class="banner-one__shape-1 float-bob-x">
                 <img src="assets/images/shapes/banner-one-shape-1.png" alt="">
@@ -475,8 +498,8 @@
                                 <!--Banner Bottom Start -->
                                 <div class="banner-one__slider-outer">
                                     <div class="banner-one__discount-box">
-                                        <h3>50%</h3>
-                                        <p>Discount</p>
+                                        <h3>Free</h3>
+                                        <p>Audit</p>
                                     </div>
                                     <div class="banner-one__happy-customer">
                                         <ul class="list-unstyled banner-one__happy-customer-list">
@@ -505,7 +528,7 @@
                                                 <p class="count-text" data-stop="2000" data-speed="3000">00</p>
                                                 <span>+</span>
                                             </div>
-                                            <p class="banner-one__happy-customer-text">Happy Customers</p>
+                                            <p class="banner-one__happy-customer-text">Growth Partners</p>
                                         </div>
                                     </div>
                                     <div class="banner-one__slider">
@@ -514,10 +537,10 @@
                                             "transitionDuration": 4000, 
                                             "slides": 
                                                 [ 
-                                                { "src": "assets/images/resources/banner-one-img-1-1.jpg" }, 
-                                                { "src": "assets/images/resources/banner-one-img-1-2.jpg" }, 
-                                                { "src": "assets/images/resources/banner-one-img-1-3.jpg" },
-                                                { "src": "assets/images/resources/banner-one-img-1-4.jpg" } 
+                                                { "src": "assets/img/generated/webdigigrow-hero-digital-transformation.png" }, 
+                                                { "src": "assets/img/generated/webdigigrow-operations-command-center.png" }, 
+                                                { "src": "assets/img/generated/webdigigrow-about-strategy.png" },
+                                                { "src": "assets/img/generated/webdigigrow-healthcare-branding.png" } 
                                                 ], 
                                                 "transition": "fade", 
                                                 "animation": "random", 
@@ -551,10 +574,12 @@
                         <div class="about-one__left wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
                             <div class="about-one__img-box">
                                 <div class="about-one__img">
-                                    <img src="assets/images/resources/about-one-img-1.jpg" alt="">
+                                    <img src="assets/img/generated/webdigigrow-about-strategy.png"
+                                        alt="WebDigiGrow digital strategy consultation for software and marketing">
                                 </div>
                                 <div class="about-one__img-two">
-                                    <img src="assets/images/resources/about-one-img-2.jpg" alt="">
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
+                                        alt="WebDigiGrow CRM automation SEO and performance marketing operations">
                                 </div>
                                 <div class="about-one__satisfied-box">
                                     <div class="about-one__satisfied-box-inner">
@@ -563,10 +588,10 @@
                                         </div>
                                         <div class="about-one__satisfied-count-box">
                                             <div class="about-one__satisfied-count">
-                                                <h3 class="odometer" data-count="4356">00</h3>
+                                                <h3 class="odometer" data-count="650">00</h3>
                                                 <span>+</span>
                                             </div>
-                                            <p class="about-one__satisfied-count-text">Satisfied Client</p>
+                                            <p class="about-one__satisfied-count-text">Satisfied Clients</p>
                                         </div>
                                     </div>
                                     <div class="about-one__satisfied-box-shape"></div>
@@ -700,7 +725,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-1.jpg"
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
                                         alt="Custom software development and enterprise systems">
                                 </div>
                                 <div class="services-one__icon">
@@ -724,7 +749,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-2.jpg"
+                                    <img src="assets/img/generated/webdigigrow-about-strategy.png"
                                         alt="Website and app development services">
                                 </div>
                                 <div class="services-one__icon">
@@ -748,7 +773,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-3.jpg"
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
                                         alt="CRM development and automation engine development">
                                 </div>
                                 <div class="services-one__icon">
@@ -772,7 +797,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-4.jpg"
+                                    <img src="assets/img/generated/webdigigrow-healthcare-branding.png"
                                         alt="Graphic design packaging design and print design">
                                 </div>
                                 <div class="services-one__icon">
@@ -797,7 +822,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-5.jpg"
+                                    <img src="assets/img/generated/webdigigrow-healthcare-branding.png"
                                         alt="Pharmaceutical and healthcare branding and marketing">
                                 </div>
                                 <div class="services-one__icon">
@@ -821,7 +846,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-6.jpg"
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
                                         alt="SEO and search engine optimization services">
                                 </div>
                                 <div class="services-one__icon">
@@ -845,7 +870,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-7.jpg"
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
                                         alt="Digital marketing SMM and performance marketing">
                                 </div>
                                 <div class="services-one__icon">
@@ -870,7 +895,7 @@
                         <div class="services-one__single">
                             <div class="services-one__img-box">
                                 <div class="services-one__img">
-                                    <img src="assets/images/services/services-1-8.jpg"
+                                    <img src="assets/img/generated/webdigigrow-healthcare-branding.png"
                                         alt="Corporate branding and product packaging strategy">
                                 </div>
                                 <div class="services-one__icon">
@@ -1070,21 +1095,22 @@
                                     <span class="section-title__tagline">Why Choose Us</span>
                                     <div class="section-title__tagline-shape"></div>
                                 </div>
-                                <h2 class="section-title__title title-animation">We're a top Digital creative
-                                    agency known for innovation.
+                                <h2 class="section-title__title title-animation">Built for brands that need more than
+                                    a website.
                                 </h2>
                             </div>
-                            <p class="why-choose-one__text">We’re a leading creative agency renowned for our
-                                innovative
-                                solutions and cutting-edge approach. We are a premier creative agency.</p>
+                            <p class="why-choose-one__text">WebDigiGrow combines software architecture, conversion
+                                design, SEO intelligence and performance marketing to create digital systems that keep
+                                working after launch.</p>
                             <ul class="list-unstyled why-choose-one__list">
                                 <li>
                                     <div class="icon">
                                         <span class="icon-best-seller"></span>
                                     </div>
                                     <div class="content">
-                                        <h4><a href="about.html">Creative Solutions</a></h4>
-                                        <span>Cutting-edge approaches to keep your brand <br> ahead.</span>
+                                        <h4><a href="about.html">Strategy Before Execution</a></h4>
+                                        <span>Market, audience and workflow clarity before <br> design or development.
+                                        </span>
                                     </div>
                                 </li>
                                 <li>
@@ -1092,9 +1118,9 @@
                                         <span class="icon-it--consultancy"></span>
                                     </div>
                                     <div class="content">
-                                        <h4><a href="about.html">Experienced Team</a></h4>
-                                        <span>Unique and impactful design strategies. with <br> creative
-                                            experiance</span>
+                                        <h4><a href="about.html">Full-Stack Delivery</a></h4>
+                                        <span>Web, app, CRM, automation, branding and <br> marketing under one team.
+                                        </span>
                                     </div>
                                 </li>
                                 <li>
@@ -1102,9 +1128,9 @@
                                         <span class="icon-shopping-bag"></span>
                                     </div>
                                     <div class="content">
-                                        <h4><a href="about.html">On-Time Delivery</a></h4>
-                                        <span>Tailored Strategies: Custom solutions to meet <br> your specific
-                                            needs.</span>
+                                        <h4><a href="about.html">ROI-Focused Campaigns</a></h4>
+                                        <span>SEO, social and paid campaigns structured <br> around qualified leads.
+                                        </span>
                                     </div>
                                 </li>
                                 <li>
@@ -1112,9 +1138,9 @@
                                         <span class="icon-24-hours-phone-service"></span>
                                     </div>
                                     <div class="content">
-                                        <h4><a href="about.html">Dedicated Support</a></h4>
-                                        <span>Tailored Strategies: Custom solutions to meet <br> your specific
-                                            needs.</span>
+                                        <h4><a href="about.html">Long-Term Support</a></h4>
+                                        <span>Continuous improvements, reporting and <br> technical maintenance.
+                                        </span>
                                     </div>
                                 </li>
                             </ul>
@@ -1124,7 +1150,8 @@
                         <div class="why-choose-one__right">
                             <div class="why-choose-one__content-one">
                                 <div class="why-choose-one__img-one">
-                                    <img src="assets/images/resources/why-choose-1-1.jpg" alt="">
+                                    <img src="assets/img/generated/webdigigrow-operations-command-center.png"
+                                        alt="WebDigiGrow team monitoring software CRM SEO and campaign performance">
                                 </div>
                                 <div class="why-choose-one__video-link">
                                     <a href="https://www.youtube.com/watch?v=Get7rqXYrbQ" class="video-popup">
@@ -1137,7 +1164,7 @@
                                 <div class="why-choose-one__round-text-box">
                                     <div class="why-choose-one__round-text-box-inner">
                                         <div class="why-choose-one__curved-circle rotate-me">
-                                            25+ Years Of Experience. 25+ Years Of Experience.
+                                            Digital Growth Partner. Digital Growth Partner.
                                         </div>
                                     </div>
                                 </div>
@@ -1159,11 +1186,11 @@
                 <div class="counter-one__top">
                     <div class="section-title text-left sec-title-animation animation-style2">
                         <div class="section-title__tagline-box">
-                            <span class="section-title__tagline">Fun Facts</span>
+                        <span class="section-title__tagline">Growth Metrics</span>
                             <div class="section-title__tagline-shape"></div>
                         </div>
-                        <h2 class="section-title__title title-animation">Earning the Trust of <br> Hundreds of
-                            Customers.
+                        <h2 class="section-title__title title-animation">Engineering digital growth <br> for ambitious
+                            companies.
                         </h2>
                     </div>
                     <div class="counter-one__btn-box">
@@ -1185,10 +1212,10 @@
                                 </div>
                                 <div class="counter-one__content">
                                     <div class="counter-one__count-box">
-                                        <h3 class="odometer" data-count="879">00</h3>
+                                        <h3 class="odometer" data-count="300">00</h3>
                                         <span>+</span>
                                     </div>
-                                    <p class="counter-one__text">Successful Projects</p>
+                                    <p class="counter-one__text">Digital Projects</p>
                                 </div>
                             </div>
                         </div>
@@ -1201,10 +1228,10 @@
                                 </div>
                                 <div class="counter-one__content">
                                     <div class="counter-one__count-box">
-                                        <h3 class="odometer" data-count="650">00</h3>
+                                        <h3 class="odometer" data-count="120">00</h3>
                                         <span>+</span>
                                     </div>
-                                    <p class="counter-one__text">Satisfied Clients</p>
+                                    <p class="counter-one__text">Business Clients</p>
                                 </div>
                             </div>
                         </div>
@@ -1217,10 +1244,10 @@
                                 </div>
                                 <div class="counter-one__content">
                                     <div class="counter-one__count-box">
-                                        <h3 class="odometer" data-count="650">00</h3>
+                                        <h3 class="odometer" data-count="40">00</h3>
                                         <span>+</span>
                                     </div>
-                                    <p class="counter-one__text">Repeat Customers</p>
+                                    <p class="counter-one__text">Industries Served</p>
                                 </div>
                             </div>
                         </div>
@@ -1233,10 +1260,10 @@
                                 </div>
                                 <div class="counter-one__content">
                                     <div class="counter-one__count-box">
-                                        <h3 class="odometer" data-count="89">00</h3>
+                                        <h3 class="odometer" data-count="6">00</h3>
                                         <span>+</span>
                                     </div>
-                                    <p class="counter-one__text">Team members</p>
+                                    <p class="counter-one__text">Years Experience</p>
                                 </div>
                             </div>
                         </div>
@@ -1256,8 +1283,8 @@
                         <span class="section-title__tagline">Client Feedback</span>
                         <div class="section-title__tagline-shape"></div>
                     </div>
-                    <h2 class="section-title__title title-animation">Real Stories Of Trust, Freshness<br> And
-                        Satisfaction.
+                    <h2 class="section-title__title title-animation">What clients expect from a serious<br> digital
+                        growth partner.
                     </h2>
                 </div>
                 <div class="testimonial-one__inner">
@@ -1273,9 +1300,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">Adam
-                                                        Smith</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">Healthcare Brand</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Clinic Growth Team</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1290,10 +1316,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span>
+                                            WebDigiGrow helped us reposition our healthcare brand, improve enquiry
+                                            quality and launch a digital presence that feels credible to patients.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1309,8 +1335,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">Rowena E. Smith</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">Ecommerce Business</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Founder Office</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1325,10 +1351,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Their
+                                            team rebuilt our website funnel, improved campaign tracking and gave us a
+                                            cleaner way to turn traffic into product enquiries.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1344,8 +1370,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">David J. Mahmoud</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">B2B Services Firm</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Managing Partner</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1360,10 +1386,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> The CRM
+                                            workflow and automation setup reduced manual follow-ups and gave our sales
+                                            team much better visibility into every lead.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1379,8 +1405,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">James S. Adams</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">Real Estate Team</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Sales Director</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1395,10 +1421,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span>
+                                            WebDigiGrow delivered landing pages, paid campaigns and reporting that made
+                                            our lead pipeline easier to measure and scale.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1414,9 +1440,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">Iris
-                                                        W. Jackson</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">Education Brand</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Admissions Team</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1431,10 +1456,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Their
+                                            SEO and content structure helped us present courses clearly and generate
+                                            more qualified student enquiries.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1450,8 +1475,8 @@
                                         <div class="testimonial-one__client-content">
                                             <div class="testimonial-one__client-name-box">
                                                 <h4 class="testimonial-one__client-name"><a
-                                                        href="testimonials.html">Herman G. McClure</a></h4>
-                                                <p class="testimonial-one__client-sub-title">Ceo Agency</p>
+                                                        href="testimonials.html">Pharma Distributor</a></h4>
+                                                <p class="testimonial-one__client-sub-title">Operations Head</p>
                                             </div>
                                             <div class="testimonial-one__ratting">
                                                 <span class="icon-star-1"></span>
@@ -1466,10 +1491,10 @@
                                         <div class="testimonial-one__text-box-bg"
                                             style="background-image: url(assets/images/shapes/testimonial-one-text-box-bg-shape-1.png);">
                                         </div>
-                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> Working
-                                            with this team was a fantastic experience. Their creativity,
-                                            professionalism, and attention to detail helped our business grow faster
-                                            than expected. <span class="fas fa-quote-right quote-two"></span>
+                                        <p class="testimonial-one__text"><span class="fas fa-quote-left"></span> The
+                                            branding and product collateral felt professional, consistent and ready for
+                                            both digital promotion and offline sales conversations.
+                                            <span class="fas fa-quote-right quote-two"></span>
                                         </p>
                                     </div>
                                 </div>
@@ -1499,8 +1524,8 @@
                         <span class="section-title__tagline">Our Team</span>
                         <div class="section-title__tagline-shape"></div>
                     </div>
-                    <h2 class="section-title__title title-animation">The amazing team behind <br>
-                        our company
+                    <h2 class="section-title__title title-animation">Strategists, designers and engineers <br>
+                        behind WebDigiGrow
                     </h2>
                 </div>
                 <div class="row">
@@ -1529,15 +1554,15 @@
                                                 rel="noopener noreferrer"><span class="fab fa-instagram"></span></a>
                                         </li>
                                         <li>
-                                            <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                                rel="noopener noreferrer"><span class="fab fa-youtube"></span></a>
+                                            <a href="https://twitter.com/webdigigrow" target="_blank"
+                                                rel="noopener noreferrer"><span class="fab fa-twitter"></span></a>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="team-one__content">
-                                <h3 class="team-one__title"><a href="team-details.html">Adam Smith</a></h3>
-                                <p class="team-one__sub-title">Co-Founder</p>
+                                <h3 class="team-one__title"><a href="team-details.html">Strategy Team</a></h3>
+                                <p class="team-one__sub-title">Digital Growth Planning</p>
                             </div>
                         </div>
                     </div>
@@ -1567,15 +1592,15 @@
                                                 rel="noopener noreferrer"><span class="fab fa-instagram"></span></a>
                                         </li>
                                         <li>
-                                            <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                                rel="noopener noreferrer"><span class="fab fa-youtube"></span></a>
+                                            <a href="https://twitter.com/webdigigrow" target="_blank"
+                                                rel="noopener noreferrer"><span class="fab fa-twitter"></span></a>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="team-one__content">
-                                <h3 class="team-one__title"><a href="team-details.html">Alisha Martin</a></h3>
-                                <p class="team-one__sub-title">Quality Manager</p>
+                                <h3 class="team-one__title"><a href="team-details.html">Development Team</a></h3>
+                                <p class="team-one__sub-title">Web, App & CRM Engineering</p>
                             </div>
                         </div>
                     </div>
@@ -1605,15 +1630,15 @@
                                                 rel="noopener noreferrer"><span class="fab fa-instagram"></span></a>
                                         </li>
                                         <li>
-                                            <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                                rel="noopener noreferrer"><span class="fab fa-youtube"></span></a>
+                                            <a href="https://twitter.com/webdigigrow" target="_blank"
+                                                rel="noopener noreferrer"><span class="fab fa-twitter"></span></a>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="team-one__content">
-                                <h3 class="team-one__title"><a href="team-details.html">Devid Koper</a></h3>
-                                <p class="team-one__sub-title">Sales Manager</p>
+                                <h3 class="team-one__title"><a href="team-details.html">Marketing Team</a></h3>
+                                <p class="team-one__sub-title">SEO, SMM & Performance Ads</p>
                             </div>
                         </div>
                     </div>
@@ -1643,15 +1668,15 @@
                                                 rel="noopener noreferrer"><span class="fab fa-instagram"></span></a>
                                         </li>
                                         <li>
-                                            <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                                rel="noopener noreferrer"><span class="fab fa-youtube"></span></a>
+                                            <a href="https://twitter.com/webdigigrow" target="_blank"
+                                                rel="noopener noreferrer"><span class="fab fa-twitter"></span></a>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="team-one__content">
-                                <h3 class="team-one__title"><a href="team-details.html">Jecika Brown</a></h3>
-                                <p class="team-one__sub-title">Head of Farm Care</p>
+                                <h3 class="team-one__title"><a href="team-details.html">Creative Team</a></h3>
+                                <p class="team-one__sub-title">Branding, Packaging & Print</p>
                             </div>
                         </div>
                     </div>
@@ -1794,8 +1819,8 @@
                                         rel="noopener noreferrer"><span class="fab fa-linkedin-in"></span></a>
                                     <a href="https://www.instagram.com/webdigigrow/" target="_blank"
                                         rel="noopener noreferrer"><span class="fab fa-instagram"></span></a>
-                                    <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                        rel="noopener noreferrer"><span class="fab fa-youtube"></span></a>
+                                    <a href="https://twitter.com/webdigigrow" target="_blank"
+                                        rel="noopener noreferrer"><span class="fab fa-twitter"></span></a>
                                 </div>
                                 <div class="faq-one__contact-number">
                                     <a href="tel:+917303763053">+91 7303763053</a><br>
@@ -1904,7 +1929,8 @@
                 style="background-image: url(assets/images/backgrounds/contact-one-bg.jpg);">
             </div>
             <div class="contact-one__img wow slideInRight" data-wow-delay="100ms" data-wow-duration="2500ms">
-                <img src="assets/images/resources/contact-one-img-1.png" alt="">
+                <img src="assets/img/generated/webdigigrow-about-strategy.png"
+                    alt="WebDigiGrow consultation for digital transformation projects">
             </div>
             <div class="container">
                 <div class="row">
@@ -2011,10 +2037,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Basic Plan</p>
-                                                    <h3 class="pricing-one__price">$15<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Launch Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <ul class="list-unstyled pricing-one__points-list">
                                                     <li>
@@ -2022,7 +2047,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Powerful Admin Panel
+                                                            <p>Conversion-Focused Website
                                                             </p>
                                                         </div>
                                                     </li>
@@ -2031,7 +2056,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>3 Native Android App</p>
+                                                            <p>SEO & Analytics Setup</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2039,7 +2064,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Multi-Language Support</p>
+                                                            <p>CRM or Campaign Integration</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2047,13 +2072,13 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Support via E-mail and Phone</p>
+                                                            <p>Priority Launch Support</p>
                                                         </div>
                                                     </li>
                                                 </ul>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2073,10 +2098,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Standard Plan</p>
-                                                    <h3 class="pricing-one__price">$39<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Growth Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <ul class="list-unstyled pricing-one__points-list">
                                                     <li>
@@ -2084,7 +2108,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Powerful Admin Panel
+                                                            <p>Conversion-Focused Website
                                                             </p>
                                                         </div>
                                                     </li>
@@ -2093,7 +2117,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>3 Native Android App</p>
+                                                            <p>SEO & Analytics Setup</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2101,7 +2125,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Multi-Language Support</p>
+                                                            <p>CRM or Campaign Integration</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2109,13 +2133,13 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Support via E-mail and Phone</p>
+                                                            <p>Priority Launch Support</p>
                                                         </div>
                                                     </li>
                                                 </ul>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2135,10 +2159,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Premium Plan</p>
-                                                    <h3 class="pricing-one__price">$59<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Scale Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <ul class="list-unstyled pricing-one__points-list">
                                                     <li>
@@ -2146,7 +2169,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Powerful Admin Panel
+                                                            <p>Conversion-Focused Website
                                                             </p>
                                                         </div>
                                                     </li>
@@ -2155,7 +2178,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>3 Native Android App</p>
+                                                            <p>SEO & Analytics Setup</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2163,7 +2186,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Multi-Language Support</p>
+                                                            <p>CRM or Campaign Integration</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2171,13 +2194,13 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Support via E-mail and Phone</p>
+                                                            <p>Priority Launch Support</p>
                                                         </div>
                                                     </li>
                                                 </ul>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2204,10 +2227,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Basic Plan</p>
-                                                    <h3 class="pricing-one__price">$15<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Launch Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <div class="pricing-one__points-box">
                                                     <ul class="list-unstyled pricing-one__points-list">
@@ -2216,7 +2238,7 @@
                                                                 <i class="icon-check"></i>
                                                             </div>
                                                             <div class="text">
-                                                                <p>Powerful Admin Panel
+                                                                <p>Conversion-Focused Website
                                                                 </p>
                                                             </div>
                                                         </li>
@@ -2225,7 +2247,7 @@
                                                                 <i class="icon-check"></i>
                                                             </div>
                                                             <div class="text">
-                                                                <p>3 Native Android App</p>
+                                                                <p>SEO & Analytics Setup</p>
                                                             </div>
                                                         </li>
                                                         <li>
@@ -2233,7 +2255,7 @@
                                                                 <i class="icon-check"></i>
                                                             </div>
                                                             <div class="text">
-                                                                <p>Multi-Language Support</p>
+                                                                <p>CRM or Campaign Integration</p>
                                                             </div>
                                                         </li>
                                                         <li>
@@ -2241,14 +2263,14 @@
                                                                 <i class="icon-check"></i>
                                                             </div>
                                                             <div class="text">
-                                                                <p>Support via E-mail and Phone</p>
+                                                                <p>Priority Launch Support</p>
                                                             </div>
                                                         </li>
                                                     </ul>
                                                 </div>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2268,10 +2290,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Standard Plan</p>
-                                                    <h3 class="pricing-one__price">$39<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Growth Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <ul class="list-unstyled pricing-one__points-list">
                                                     <li>
@@ -2279,7 +2300,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Powerful Admin Panel
+                                                            <p>Conversion-Focused Website
                                                             </p>
                                                         </div>
                                                     </li>
@@ -2288,7 +2309,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>3 Native Android App</p>
+                                                            <p>SEO & Analytics Setup</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2296,7 +2317,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Multi-Language Support</p>
+                                                            <p>CRM or Campaign Integration</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2304,13 +2325,13 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Support via E-mail and Phone</p>
+                                                            <p>Priority Launch Support</p>
                                                         </div>
                                                     </li>
                                                 </ul>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2330,10 +2351,9 @@
                                                     <p>Most Popular</p>
                                                 </div>
                                                 <div class="pricing-one__price-box">
-                                                    <p class="pricing-one__price-title">Premium Plan</p>
-                                                    <h3 class="pricing-one__price">$59<span>/montly</span></h3>
-                                                    <p class="pricing-one__text">Popularised in the follower with
-                                                        the etraset sheets containing.</p>
+                                                    <p class="pricing-one__price-title">Scale Plan</p>
+                                                    <h3 class="pricing-one__price">Custom<span>/project</span></h3>
+                                                    <p class="pricing-one__text">A tailored engagement designed around your scope, timeline and growth targets.</p>
                                                 </div>
                                                 <ul class="list-unstyled pricing-one__points-list">
                                                     <li>
@@ -2341,7 +2361,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Powerful Admin Panel
+                                                            <p>Conversion-Focused Website
                                                             </p>
                                                         </div>
                                                     </li>
@@ -2350,7 +2370,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>3 Native Android App</p>
+                                                            <p>SEO & Analytics Setup</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2358,7 +2378,7 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Multi-Language Support</p>
+                                                            <p>CRM or Campaign Integration</p>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -2366,13 +2386,13 @@
                                                             <i class="icon-check"></i>
                                                         </div>
                                                         <div class="text">
-                                                            <p>Support via E-mail and Phone</p>
+                                                            <p>Priority Launch Support</p>
                                                         </div>
                                                     </li>
                                                 </ul>
                                                 <div class="pricing-one__btn-box">
-                                                    <a href="pricing.html" class="thm-btn pricing-one__btn">
-                                                        Buy Now
+                                                    <a href="contact.html" class="thm-btn pricing-one__btn">
+                                                        Request Proposal
                                                         <span></span>
                                                         <span></span>
                                                         <span></span>
@@ -2418,7 +2438,7 @@
                     <p class="cta-one__text">We help brands grow through strategy, design, and technology.</p>
                     <div class="cta-one__btns-boxes">
                         <div class="cta-one__btn-one">
-                            <a href="pricing.html" class="thm-btn">
+                            <a href="contact.html" class="thm-btn">
                                 Get Started
                                 <span></span>
                                 <span></span>
@@ -2428,7 +2448,7 @@
                             </a>
                         </div>
                         <div class="cta-one__btn-two">
-                            <a href="pricing.html" class="thm-btn">
+                            <a href="contact.html" class="thm-btn">
                                 Learn More
                                 <span></span>
                                 <span></span>
@@ -2463,7 +2483,8 @@
                             <div class="blog-one__single-inner">
                                 <div class="blog-one__img-box">
                                     <div class="blog-one__img">
-                                        <img src="assets/images/blog/blog-1-1.jpg" alt="">
+                                        <img src="assets/img/generated/webdigigrow-operations-command-center.png"
+                                            alt="Custom software CRM and automation growth insights">
                                         <div class="blog-one__plus">
                                             <a href="blog-details.html"><i class="fas fa-plus"></i></a>
                                         </div>
@@ -2506,7 +2527,8 @@
                             <div class="blog-one__single-inner">
                                 <div class="blog-one__img-box">
                                     <div class="blog-one__img">
-                                        <img src="assets/images/blog/blog-1-2.jpg" alt="">
+                                        <img src="assets/img/generated/webdigigrow-about-strategy.png"
+                                            alt="SEO and performance marketing strategy insights">
                                         <div class="blog-one__plus">
                                             <a href="blog-details.html"><i class="fas fa-plus"></i></a>
                                         </div>
@@ -2549,7 +2571,8 @@
                             <div class="blog-one__single-inner">
                                 <div class="blog-one__img-box">
                                     <div class="blog-one__img">
-                                        <img src="assets/images/blog/blog-1-3.jpg" alt="">
+                                        <img src="assets/img/generated/webdigigrow-healthcare-branding.png"
+                                            alt="Healthcare pharmaceutical branding and marketing insights">
                                         <div class="blog-one__plus">
                                             <a href="blog-details.html"><i class="fas fa-plus"></i></a>
                                         </div>
@@ -2615,8 +2638,8 @@
                                             rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
                                         <a href="https://www.instagram.com/webdigigrow/" target="_blank"
                                             rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                                        <a href="https://www.youtube.com/@webdigigrow" target="_blank"
-                                            rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                                        <a href="https://twitter.com/webdigigrow" target="_blank"
+                                            rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -2757,8 +2780,8 @@
                         class="fab fa-linkedin-in"></a>
                     <a href="https://www.instagram.com/webdigigrow/" target="_blank" rel="noopener noreferrer"
                         class="fab fa-instagram"></a>
-                    <a href="https://www.youtube.com/@webdigigrow" target="_blank" rel="noopener noreferrer"
-                        class="fab fa-youtube"></a>
+                    <a href="https://twitter.com/webdigigrow" target="_blank" rel="noopener noreferrer"
+                        class="fab fa-twitter"></a>
                 </div><!-- /.mobile-nav__social -->
             </div><!-- /.mobile-nav__top -->
 
@@ -2786,6 +2809,20 @@
         <span class="scroll-to-top__wrapper"><span class="scroll-to-top__inner"></span></span>
         <span class="scroll-to-top__text"> Go Back Top</span>
     </a>
+
+    <div class="floating-contact">
+        <a class="floating-contact__btn floating-contact__btn--call" href="tel:+917303763053"
+            aria-label="Call WebDigiGrow">
+            <i class="fas fa-phone"></i>
+            <span>Call</span>
+        </a>
+        <a class="floating-contact__btn floating-contact__btn--whatsapp"
+            href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20digital%20growth%20project."
+            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp WebDigiGrow">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+    </div>
 
 
     <script src="assets/js/jquery-latest.js"></script>
@@ -2827,3 +2864,6 @@
 </body>
 
 </html>
+
+
+
