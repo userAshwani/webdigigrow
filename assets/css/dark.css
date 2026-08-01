@@ -1,0 +1,279 @@
+body,
+body.boxed-wrapper .page-wrapper,
+.stricky-header.main-menu,
+.banner-one__discount-box,
+.banner-one__happy-customer,
+.portfolio-one__content,
+.process-one__icon {
+    background-color: var(--webdigigrow-black);
+}
+
+.main-menu__wrapper {
+    background-color: transparent;
+}
+
+
+.banner-one,
+.about-one__satisfied-box-inner,
+.about-one__video-icon,
+.services-one:before,
+.services-one__single,
+.brand-one__single,
+.portfolio-one:before,
+.portfolio-one__icon-box a,
+.why-choose-one,
+.counter-one__content,
+.testimonial-one::before,
+.testimonial-one__text-box,
+.team-one__content,
+.process-one__inner,
+.faq-one__contact-box,
+.faq-one__right .faq-one-accrodion .accrodion,
+.faq-one__right .faq-one-accrodion .accrodion.active,
+.pricing-one__single-inner,
+.blog-one__content {
+    background-color: #141c29;
+}
+
+
+
+.main-menu .main-menu__list>li>a,
+.stricky-header .main-menu__list>li>a,
+.main-menu .main-menu__list>li.dropdown>a:after,
+.main-menu .main-menu__list>li.current>a,
+.main-menu .main-menu__list>li:hover>a,
+.stricky-header .main-menu__list>li.current>a,
+.stricky-header .main-menu__list>li:hover>a,
+.main-menu__call-sub-title,
+.main-menu__call-number a,
+.main-menu__search,
+.main-menu__cart,
+.banner-one__sub-title p,
+.banner-one__title,
+.banner-one__video-title,
+.banner-one__discount-box h3,
+.banner-one__discount-box p,
+.banner-one__happy-customer-count-box-inner p,
+.banner-one__happy-customer-count-box-inner span,
+.banner-one__happy-customer-text,
+.about-one__satisfied-icon span,
+.about-one__satisfied-count h3,
+.about-one__satisfied-count span,
+.about-one__satisfied-count-text,
+.about-one__video-icon,
+.section-title__tagline,
+.section-title__title,
+.about-one__points-icon span,
+.about-one__points-content h4,
+.about-one__high-quality-service h5,
+.about-one__high-quality-service a,
+.services-one__title a,
+.portfolio-one__content-box h3 a,
+.why-choose-one__list li .content h4 a,
+.counter-one__count-box h3,
+.counter-one__count-box span,
+.testimonial-one__client-name a,
+.team-one__title a,
+.process-one__title,
+.faq-one__author-name a,
+.faq-one__contact-title,
+.faq-one__right .faq-one-accrodion .accrodion-title h4,
+.pricing-one__price-title,
+.pricing-one__price,
+.blog-one__title a {
+    color: var(--webdigigrow-white);
+}
+
+
+
+.about-one__text,
+.about-one__points-content p,
+.services-one__text,
+.portfolio-one__content-box p,
+.why-choose-one__text,
+.why-choose-one__list li .content span,
+.testimonial-one__client-sub-title,
+.testimonial-one__text,
+.team-one__sub-title,
+.process-one__text,
+.faq-one__author-sub-title,
+.faq-one__contact-text,
+.faq-one__right .faq-one-accrodion .accrodion-content p,
+.pricing-one__text,
+.pricing-one__points-list li .text p,
+.blog-one__meta li a,
+.blog-one__text {
+    color: #d1d3dd;
+}
+
+.banner-one__text {
+    color: rgba(var(--webdigigrow-white-rgb), .7);
+}
+
+.main-menu .main-menu__list>li>a::before,
+.stricky-header .main-menu__list>li>a::before,
+.section-title__tagline-shape {
+    background-color: var(--webdigigrow-white);
+}
+
+
+.thm-btn:hover {
+    color: var(--webdigigrow-base);
+}
+
+.thm-btn span {
+    background-color: var(--webdigigrow-white);
+}
+
+
+.banner-one__shape-2 img,
+.banner-one__shape-3 img,
+.banner-one__shape-4 img {
+    filter: invert(1);
+}
+
+.banner-one__shape-bg {
+    opacity: .3;
+    mix-blend-mode: luminosity;
+}
+
+.about-one__high-quality-service a:hover {
+    color: var(--webdigigrow-white);
+}
+
+.about-one__shape-3 img,
+.about-one__shape-4 img,
+.about-one__shape-2 img {
+    opacity: .10;
+}
+
+.sliding-text__title {
+    -webkit-text-stroke: 1px rgba(var(--webdigigrow-white-rgb), .20);
+}
+
+.sliding-text__list li:hover .sliding-text__title {
+    -webkit-text-stroke: 1px rgba(var(--webdigigrow-white-rgb), 1);
+}
+
+.sliding-text__title:before {
+    color: var(--webdigigrow-white);
+}
+
+.sliding-text__list li:hover .sliding-text__title:before {
+    color: var(--webdigigrow-white);
+}
+
+.services-one__bg-box {
+    filter: grayscale(1);
+    opacity: .5;
+}
+
+.services-one__btn {
+    color: var(--webdigigrow-white);
+    background-color: var(--webdigigrow-black);
+}
+
+.brand-one__single::before {
+    border: 1px dashed rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.brand-one__single img {
+    filter: contrast(0.5);
+}
+
+.portfolio-one__content::before,
+.portfolio-one__content::after {
+    background: rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.counter-one__text {
+    background-color: var(--webdigigrow-black);
+    color: var(--webdigigrow-white);
+}
+
+.testimonial-one__text-box::before {
+    border: 1px dashed rgba(var(--webdigigrow-white-rgb), .10);
+    background-color: var(--webdigigrow-black);
+}
+
+.testimonial-one__nav .swiper-button-prev1,
+.testimonial-one__nav .swiper-button-next1 {
+    color: var(--webdigigrow-white);
+    background-color: var(--webdigigrow-black);
+    border: 1px solid rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+
+.testimonial-one__nav .swiper-button-prev1:hover,
+.testimonial-one__nav .swiper-button-next1:hover {
+    color: var(--webdigigrow-white);
+    background-color: var(--webdigigrow-base);
+}
+
+.team-one__share p {
+    color: var(--webdigigrow-white);
+    background-color: var(--webdigigrow-black);
+    border: 1px solid rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.team-one__social li a {
+    background-color: var(--webdigigrow-black);
+    color: var(--webdigigrow-white);
+}
+
+.process-one__inner::before {
+    border: 1px dashed rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.process-one__content {
+    border: 1px solid rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.faq-one__author-box {
+    background-color: var(--webdigigrow-black);
+}
+
+.faq-one__author-img:before {
+    background: #141c29;
+    background: linear-gradient(0deg, rgba(20, 28, 41, 1) 20%, rgba(20, 28, 41, 0) 87%);
+}
+
+.faq-one__contact-box-bg-shape {
+    opacity: 0.03;
+}
+
+.pricing-one__main-tab-box .tab-buttons .tab-btn span {
+    color: var(--webdigigrow-white);
+    background-color: #141c29;
+}
+
+.pricing-one__price-box {
+    border-bottom: 1px solid rgba(var(--webdigigrow-white-rgb), .10);
+}
+
+.pricing-one__shape-1 img {
+    filter: invert(1);
+}
+
+.pricing-one__shape-2 img {
+    opacity: .10;
+}
+
+
+.main-menu .mobile-nav__toggler {
+    color: var(--webdigigrow-white);
+}
+
+.main-menu .mobile-nav__toggler:hover {
+    color: var(--webdigigrow-white);
+}
+
+
+
+
+
+
+
+
+
+/* End */
