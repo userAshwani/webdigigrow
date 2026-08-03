@@ -1,0 +1,9 @@
+/* TEAM */
+Company: WebDigiGrow
+Site: https://webdigigrow.com/
+Contact: info@webdigigrow.com
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3
+Sitemap: https://webdigigrow.com/sitemap.xml
