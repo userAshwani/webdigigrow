@@ -233,6 +233,7 @@ ul {
   font-size: 14px;
   color: var(--webdigigrow-black);
   background: rgba(var(--webdigigrow-base-rgb), .08);
+  border: 0;
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -18963,7 +18964,7 @@ History Page
 .main-menu__main-menu-box {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: end;
 }
 
 .main-menu .main-menu__list>li+li,
@@ -19236,7 +19237,7 @@ History Page
   }
 
   body {
-    padding-bottom: 72px;
+    padding-bottom: 62px;
   }
 
   .main-menu__top-inner {
@@ -19253,10 +19254,83 @@ History Page
   }
 
   .chat-popup {
-    right: 14px;
-    left: 14px;
-    bottom: 86px;
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    bottom: 70px;
     width: auto;
+    max-height: calc(100dvh - 82px);
+    border-radius: 14px;
+  }
+
+  .chat-popup .popup-inner {
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    padding: 18px;
+    padding-top: 20px;
+  }
+
+  .chat-popup .close-chat {
+    right: 10px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    color: var(--webdigigrow-white);
+    background: var(--webdigigrow-base);
+    box-shadow: 0 8px 20px rgba(var(--webdigigrow-base-rgb), .30);
+    z-index: 5;
+  }
+
+  .chat-form__eyebrow {
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    font-size: 10px;
+    letter-spacing: .02em;
+  }
+
+  .chat-popup .popup-inner h3 {
+    max-width: calc(100% - 38px);
+    margin-bottom: 8px;
+    font-size: 22px;
+    line-height: 27px;
+  }
+
+  .chat-popup .popup-inner p {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .chat-form__quick-actions {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .chat-form__quick-actions a {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .chat-popup .chat-form .form-group {
+    margin-bottom: 12px;
+  }
+
+  .chat-popup .chat-form .form-group input[type='text'],
+  .chat-popup .chat-form .form-group input[type='email'],
+  .chat-popup .chat-form .form-group textarea {
+    height: 42px;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .chat-popup .chat-form .form-group textarea {
+    height: 84px;
+  }
+
+  .chat-popup .chat-form .form-group .thm-btn {
+    padding: 12px 24px;
+    font-size: 15px;
   }
 
   .scroll-to-top {
@@ -19269,14 +19343,16 @@ History Page
     right: 0;
     bottom: 0;
     z-index: 9999;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 64px;
     align-items: stretch;
-    width: 100vw;
-    max-width: 100vw;
-    min-height: 64px;
-    padding: 0 8px env(safe-area-inset-bottom);
-    background: #08aaa4;
-    box-shadow: 0 -14px 36px rgba(var(--webdigigrow-black-rgb), .18);
+    width: auto;
+    max-width: none;
+    min-height: 58px;
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--webdigigrow-base);
+    border-top: 3px solid #ED1B24;
+    box-shadow: 0 -12px 28px rgba(var(--webdigigrow-black-rgb), .20);
     overflow: hidden;
     box-sizing: border-box;
   }
@@ -19286,10 +19362,10 @@ History Page
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    flex: 1 1 0;
+    gap: 7px;
     min-width: 0;
-    padding: 0 6px;
+    min-height: 58px;
+    padding: 0 8px;
     border: 0;
     background: transparent;
     color: var(--webdigigrow-white);
@@ -19310,8 +19386,8 @@ History Page
     content: "";
     position: absolute;
     left: 0;
-    top: 15px;
-    bottom: 15px;
+    top: 12px;
+    bottom: 12px;
     width: 1px;
     background: rgba(var(--webdigigrow-white-rgb), .55);
   }
@@ -19323,21 +19399,20 @@ History Page
   }
 
   .mobile-contact-bar__item--whatsapp {
-    flex: 0 0 58px;
+    color: var(--webdigigrow-white);
     padding: 0;
   }
 
   .mobile-contact-bar__item--whatsapp i {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    border: 2px solid rgba(37, 211, 102, .95);
-    color: #25D366;
-    background: rgba(var(--webdigigrow-white-rgb), .10);
-    font-size: 22px;
+    color: var(--webdigigrow-white);
+    background: #25D366;
+    font-size: 17px;
   }
 
   .mobile-contact-bar__item--whatsapp span {
