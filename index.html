@@ -134,40 +134,79 @@
 
     <div class="chat-icon"><button type="button" class="chat-toggler"><i class="fa fa-comment"></i></button></div>
     <!--Chat Popup-->
-    <div id="chat-popup" class="chat-popup">
+    <div id="chat-popup" class="chat-popup quote-popup">
+        <div class="overlay-layer"></div>
         <div class="popup-inner">
             <button type="button" class="close-chat" aria-label="Close contact form"><i class="fa fa-times"></i></button>
             <div class="chat-form">
-                <span class="chat-form__eyebrow">WebDigiGrow Assistant</span>
-                <h3>Start a growth conversation</h3>
-                <p>Tell us what you want to build, automate or promote. Our team will review your message and respond
-                    with the next best step.</p>
-                <div class="chat-form__quick-actions">
-                    <a href="tel:+917303763053"><i class="fas fa-phone"></i> Call</a>
-                    <a href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20project."
-                        target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <div class="chat-form__content">
+                    <span class="chat-form__eyebrow">Free Project Consultation</span>
+                    <h3>Build a stronger website, app or growth system</h3>
+                    <p>Share your requirement and WebDigiGrow will review the best next step for your website,
+                        software, CRM, app, SEO or marketing project.</p>
+                    <ul class="chat-form__benefits list-unstyled">
+                        <li><i class="icon-check"></i> Website, web app and mobile app development</li>
+                        <li><i class="icon-check"></i> CRM, automation and lead tracking workflows</li>
+                        <li><i class="icon-check"></i> SEO, digital marketing and healthcare branding support</li>
+                        <li><i class="icon-check"></i> Clear scope, timeline and implementation guidance</li>
+                    </ul>
+                    <div class="chat-form__quick-actions">
+                        <a href="tel:+917303763053"><i class="fas fa-phone"></i> Call</a>
+                        <a href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20project."
+                            target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </div>
                 </div>
-                <form action="assets/inc/sendemail.php" method="POST" class="contact-form-validated">
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
+                <div class="chat-form__form-panel">
+                    <form action="assets/inc/sendemail.php" method="POST" class="contact-form-validated">
+                        <div class="chat-form__grid">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="phone" placeholder="Phone Number" required>
+                            </div>
+                            <div class="form-group">
+                                <select name="service" required>
+                                    <option value="">Interested In</option>
+                                    <option value="Website Development">Website Development</option>
+                                    <option value="Custom Software or CRM">Custom Software or CRM</option>
+                                    <option value="Mobile App Development">Mobile App Development</option>
+                                    <option value="SEO and Lead Generation">SEO and Lead Generation</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                    <option value="Healthcare Branding">Healthcare Branding</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group--full">
+                                <select name="budget">
+                                    <option value="">Project Budget</option>
+                                    <option value="Need consultation">Need consultation</option>
+                                    <option value="Starter project">Starter project</option>
+                                    <option value="Growth project">Growth project</option>
+                                    <option value="Custom enterprise scope">Custom enterprise scope</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group--full">
+                                <textarea name="message" placeholder="How can we help you?" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group message-btn">
+                            <button type="submit" class="thm-btn">Get Free Quote
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+                        </div>
+                        <div class="result"></div>
+                    </form>
+                    <div class="chat-form__brand">
+                        <img src="assets/img/webdigigrow.png" alt="WebDigiGrow">
                     </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" placeholder="Project Requirement" required></textarea>
-                    </div>
-                    <div class="form-group message-btn">
-                        <button type="submit" class="thm-btn"> Submit Now
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </button>
-                    </div>
-                    <div class="result"></div>
-                </form>
+                </div>
             </div>
         </div>
     </div>

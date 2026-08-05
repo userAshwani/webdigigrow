@@ -976,20 +976,43 @@
 
   //Chat Popup
   if ($('#chat-popup').length) {
+    var chatPopup = $('#chat-popup');
+    var chatPopupAutoHandled = false;
+
+    function showChatPopup() {
+      chatPopup.addClass('popup-visible');
+      $('body').addClass('locked');
+    }
+
+    function hideChatPopup() {
+      chatPopup.removeClass('popup-visible');
+      $('body').removeClass('locked');
+    }
 
     //Show Popup
     $('.chat-toggler').on('click', function (e) {
       e.preventDefault();
-      $('#chat-popup').addClass('popup-visible');
+      chatPopupAutoHandled = true;
+      showChatPopup();
     });
     $(document).keydown(function (e) {
       if (e.keyCode === 27) {
-        $('#chat-popup').removeClass('popup-visible');
+        chatPopupAutoHandled = true;
+        hideChatPopup();
       }
     });
     //Hide Popup
     $('.close-chat,.chat-popup .overlay-layer').on('click', function () {
-      $('#chat-popup').removeClass('popup-visible');
+      chatPopupAutoHandled = true;
+      hideChatPopup();
+    });
+
+    $(window).on('load', function () {
+      setTimeout(function () {
+        if (!chatPopupAutoHandled && !chatPopup.hasClass('popup-visible')) {
+          showChatPopup();
+        }
+      }, 10000);
     });
   }
 
