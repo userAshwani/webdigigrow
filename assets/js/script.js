@@ -305,14 +305,14 @@
     $(".services-one__carousel").owlCarousel({
       loop: true,
       margin: 30,
-      nav: false,
-      dots: true,
+      nav: true,
+      dots: false,
       smartSpeed: 600,
       autoplay: true,
       autoplayTimeout: 7000,
       navText: [
-        '<span class="icon-arrow-right"></span>',
-        '<span class="icon-arrow-right"></span>',
+        '<i class="fas fa-arrow-left"></i>',
+        '<i class="fas fa-arrow-right"></i>',
       ],
       responsive: {
         0: {
