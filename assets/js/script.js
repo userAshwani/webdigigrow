@@ -978,7 +978,8 @@
   if ($('#chat-popup').length) {
 
     //Show Popup
-    $('.chat-toggler').on('click', function () {
+    $('.chat-toggler').on('click', function (e) {
+      e.preventDefault();
       $('#chat-popup').addClass('popup-visible');
     });
     $(document).keydown(function (e) {

@@ -6139,6 +6139,34 @@ html.lenis body {
   width: auto;
 }
 
+.capabilities-one .team-one__social-and-share {
+  display: none;
+}
+
+.capabilities-one .team-one__single {
+  height: calc(100% - 30px);
+}
+
+.capabilities-one .team-one__img img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.capabilities-one .team-one__content {
+  min-height: 210px;
+  padding-top: 178px;
+}
+
+.capabilities-one .team-one__title {
+  color: var(--webdigigrow-black);
+}
+
+.capabilities-one .team-one__sub-title {
+  max-width: 270px;
+  margin: 8px auto 0;
+  line-height: 24px;
+}
+
 /*--------------------------------------------------------------
 # Process One
 --------------------------------------------------------------*/
@@ -7175,6 +7203,62 @@ html.lenis body {
   position: relative;
   display: block;
   line-height: 0;
+}
+
+.service-deliverables .pricing-one__main-tab-box .tab-buttons {
+  display: none;
+}
+
+.service-deliverables .pricing-one__main-tab-box .tabs-content .tab {
+  display: block;
+  transform: none;
+}
+
+.service-deliverables .pricing-one__inner+.pricing-one__inner,
+.service-deliverables .tabs-content .tab+.tab {
+  margin-top: 30px;
+}
+
+.service-deliverables .pricing-one__single {
+  height: calc(100% - 30px);
+}
+
+.service-deliverables .pricing-one__single-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-deliverables .pricing-one__price-box {
+  min-height: 206px;
+}
+
+.service-deliverables .pricing-one__price {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(var(--webdigigrow-base-rgb), .10);
+  color: var(--webdigigrow-base);
+  font-family: var(--webdigigrow-font);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.service-deliverables .pricing-one__points-list {
+  flex: 1;
+}
+
+.service-deliverables .pricing-one__points-list li .icon i {
+  color: var(--webdigigrow-base);
+}
+
+.service-deliverables .pricing-one__btn-box .thm-btn {
+  border: 0;
 }
 
 /*--------------------------------------------------------------
@@ -19040,7 +19124,7 @@ History Page
 .floating-contact {
   position: fixed;
   right: 24px;
-  bottom: 26px;
+  bottom: 96px;
   z-index: 999;
   display: flex;
   flex-direction: column;
@@ -19116,7 +19200,7 @@ History Page
 
 .scroll-to-top {
   right: 24px;
-  bottom: 164px;
+  bottom: 236px;
   width: 58px;
   height: 58px;
   align-items: center;
@@ -19155,12 +19239,12 @@ History Page
 }
 
 .scroll-to-top.show {
-  bottom: 164px;
+  bottom: 236px;
 }
 
 .chat-icon {
   right: 24px;
-  bottom: 234px;
+  bottom: 26px;
 }
 
 .chat-icon button {
