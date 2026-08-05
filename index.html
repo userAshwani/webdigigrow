@@ -132,7 +132,6 @@
 
 
 
-    <div class="chat-icon"><button type="button" class="chat-toggler"><i class="fa fa-comment"></i></button></div>
     <!--Chat Popup-->
     <div id="chat-popup" class="chat-popup quote-popup">
         <div class="overlay-layer"></div>
@@ -2845,24 +2844,34 @@
     </div>
     <!-- End Search Popup -->
 
-    <a href="#" data-target="html" class="scroll-to-target scroll-to-top" aria-label="Back to top">
-        <span class="scroll-to-top__wrapper"><span class="scroll-to-top__inner"></span></span>
-        <i class="fas fa-arrow-up"></i>
-        <span class="scroll-to-top__text">Back Top</span>
-    </a>
-
-    <div class="floating-contact">
-        <a class="floating-contact__btn floating-contact__btn--call" href="tel:+917303763053"
-            aria-label="Call WebDigiGrow">
-            <i class="fas fa-phone"></i>
-            <span>Call</span>
-        </a>
-        <a class="floating-contact__btn floating-contact__btn--whatsapp"
-            href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20digital%20growth%20project."
-            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp WebDigiGrow">
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp</span>
-        </a>
+    <div class="floating-actions">
+        <button type="button" class="floating-actions__toggle" aria-label="Open quick actions" aria-expanded="false">
+            <span class="floating-actions__pulse"></span>
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="floating-actions__menu" aria-label="Quick contact actions">
+            <a href="#" data-target="html" class="scroll-to-target scroll-to-top floating-actions__item"
+                aria-label="Back to top">
+                <i class="fas fa-arrow-up"></i>
+                <span>Top</span>
+            </a>
+            <a class="floating-actions__item floating-actions__item--call" href="tel:+917303763053"
+                aria-label="Call WebDigiGrow">
+                <i class="fas fa-phone"></i>
+                <span>Call</span>
+            </a>
+            <a class="floating-actions__item floating-actions__item--whatsapp"
+                href="https://wa.me/917303763053?text=Hello%20WebDigiGrow%2C%20I%20want%20to%20discuss%20a%20digital%20growth%20project."
+                target="_blank" rel="noopener noreferrer" aria-label="WhatsApp WebDigiGrow">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button type="button" class="floating-actions__item floating-actions__item--message chat-toggler"
+                aria-label="Request a quote">
+                <i class="fas fa-comment"></i>
+                <span>Message</span>
+            </button>
+        </div>
     </div>
 
     <div class="mobile-contact-bar" aria-label="Quick contact actions">
