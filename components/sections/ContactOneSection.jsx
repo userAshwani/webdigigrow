@@ -38,8 +38,8 @@ export default function ContactOneSection() {
                       <div className="col-xl-6 col-lg-6 col-md-6">
                         <div className="contact-one__input-box">
                           <div className="select-box">
-                            <select className="selectmenu wide">
-                              <option selected="selected">Service Type
+                            <select className="selectmenu wide" defaultValue="">
+                              <option value="">Service Type
                               </option>
                               <option>Website &amp; App Development</option>
                               <option>CRM &amp; Automation Development</option>
