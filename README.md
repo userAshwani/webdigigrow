@@ -19,12 +19,12 @@ These are the first pages to create because they are visible directly in the hea
 | Priority | Route | Source Template | Status |
 | --- | --- | --- | --- |
 | 1 | `/` | `themes/index.html` | Done |
-| 2 | `/about` | `themes/about.html` | Pending |
-| 3 | `/services` | `themes/services.html` | Pending |
-| 4 | `/projects` | `themes/projects.html` | Pending |
-| 5 | `/faq` | `themes/faq.html` | Pending |
-| 6 | `/blog` | `themes/blog.html` | Pending |
-| 7 | `/contact` | `themes/contact.html` | Pending |
+| 2 | `/about` | `themes/about.html` | Done |
+| 3 | `/services` | `themes/services.html` | Done |
+| 4 | `/projects` | `themes/projects.html` | Done |
+| 5 | `/faq` | `themes/faq.html` | Done |
+| 6 | `/blog` | `themes/blog.html` | Done |
+| 7 | `/contact` | `themes/contact.html` | Done |
 
 ## Phase 2: Services Dropdown Pages
 
@@ -91,4 +91,4 @@ These templates are alternate demos. They should not become public routes unless
 
 ## Next Step
 
-Start with `/about` using `themes/about.html`, then commit and push that single page before moving to `/services`.
+Phase 1 is complete. Next conversion should start with Phase 2 service dropdown pages after confirmation.
