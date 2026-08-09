@@ -1,5 +1,6 @@
 import { structuredData } from '@/data/structuredData';
 import ChatPopup from '@/components/common/ChatPopup';
+import CustomCursor from '@/components/common/CustomCursor';
 import FloatingActions from '@/components/common/FloatingActions';
 import MobileContactBar from '@/components/common/MobileContactBar';
 import MobileNav from '@/components/common/MobileNav';
@@ -29,6 +30,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      <CustomCursor />
       <Preloader />
       <ChatPopup />
       <SidebarWidget />
