@@ -1,7 +1,8 @@
+/node_modules
+/.next
+/out
 /themes
-node_modules
-.next
-out
 next-dev*.log
+*.log
 AGENTS.md
 CLAUDE.md
