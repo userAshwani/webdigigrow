@@ -121,7 +121,7 @@ export default function RootLayout({ children }) {
           <link key={href} rel="stylesheet" href={href} />
         ))}
       </head>
-      <body className="custom-cursor">
+      <body className="custom-cursor" suppressHydrationWarning>
         {children}
         {scripts.map((src) => (
           <Script key={src} src={src} strategy="afterInteractive" />
