@@ -3,10 +3,10 @@ export default function ServiceDeliverablesSection() {
     <>
         <section className="pricing-one service-deliverables">
           <div className="pricing-one__shape-1 shape-mover">
-            <img src="/assets/images/shapes/pricing-one-shape-1.png" alt />
+            <img src="/assets/images/shapes/pricing-one-shape-1.png" alt="" />
           </div>
           <div className="pricing-one__shape-2 rotate-me">
-            <img src="/assets/images/shapes/pricing-one-shape-2.png" alt />
+            <img src="/assets/images/shapes/pricing-one-shape-2.png" alt="" />
           </div>
           <div className="container">
             <div className="section-title text-center sec-title-animation animation-style1">

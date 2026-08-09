@@ -10,16 +10,16 @@ export default function HeroSection() {
             </div>
           </div>
           <div className="banner-one__shape-1 float-bob-x">
-            <img src="/assets/images/shapes/banner-one-shape-1.png" alt />
+            <img src="/assets/images/shapes/banner-one-shape-1.png" alt="" />
           </div>
           <div className="banner-one__shape-2 float-bob-y">
-            <img src="/assets/images/shapes/banner-one-shape-2.png" alt />
+            <img src="/assets/images/shapes/banner-one-shape-2.png" alt="" />
           </div>
           <div className="banner-one__shape-3 img-bounce">
-            <img src="/assets/images/shapes/banner-one-shape-3.png" alt />
+            <img src="/assets/images/shapes/banner-one-shape-3.png" alt="" />
           </div>
           <div className="banner-one__shape-4">
-            <img src="/assets/images/shapes/banner-one-shape-4.png" alt />
+            <img src="/assets/images/shapes/banner-one-shape-4.png" alt="" />
           </div>
           <div className="container">
             <div className="banner-one__inner">
@@ -58,12 +58,12 @@ export default function HeroSection() {
                         <ul className="list-unstyled banner-one__happy-customer-list">
                           <li>
                             <div className="banner-one__happy-customer-img">
-                              <img src="/assets/img/webdigigrow-happy-avatar-1.png" alt />
+                              <img src="/assets/img/webdigigrow-happy-avatar-1.png" alt="" />
                             </div>
                           </li>
                           <li>
                             <div className="banner-one__happy-customer-img">
-                              <img src="/assets/img/webdigigrow-happy-avatar-2.png" alt />
+                              <img src="/assets/img/webdigigrow-happy-avatar-2.png" alt="" />
                             </div>
                           </li>
                           <li>

@@ -3,7 +3,7 @@ export default function CounterOneSection() {
     <>
         <section className="counter-one">
           <div className="counter-one__bg-box">
-            <div className="counter-one__bg jarallax" data-jarallax data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-counter.jpg)'}} />
+            <div className="counter-one__bg jarallax" data-jarallax="" data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-counter.jpg)'}} />
           </div>
           <div className="container">
             <div className="counter-one__top">

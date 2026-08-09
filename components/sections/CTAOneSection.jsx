@@ -2,7 +2,7 @@ export default function CTAOneSection() {
   return (
     <>
         <section className="cta-one">
-          <div className="cta-one__bg jarallax" data-jarallax data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-cta.jpg)'}} />
+          <div className="cta-one__bg jarallax" data-jarallax="" data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-cta.jpg)'}} />
           <div className="cta-one__shape-box-1">
             <div className="cta-one__shape-1">
               <div className="cta-one__shape-2">

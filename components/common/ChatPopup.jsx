@@ -37,7 +37,7 @@ export default function ChatPopup() {
                     </div>
                     <div className="form-group">
                       <select name="service" required>
-                        <option value>Interested In</option>
+                        <option value="">Interested In</option>
                         <option value="Website Development">Website Development</option>
                         <option value="Custom Software or CRM">Custom Software or CRM</option>
                         <option value="Mobile App Development">Mobile App Development</option>
@@ -48,7 +48,7 @@ export default function ChatPopup() {
                     </div>
                     <div className="form-group form-group--full">
                       <select name="budget">
-                        <option value>Project Budget</option>
+                        <option value="">Project Budget</option>
                         <option value="Need consultation">Need consultation</option>
                         <option value="Starter project">Starter project</option>
                         <option value="Growth project">Growth project</option>

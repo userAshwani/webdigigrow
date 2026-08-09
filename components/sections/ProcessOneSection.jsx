@@ -13,10 +13,10 @@ export default function ProcessOneSection() {
                     </div>
                     <div className="process-one__shape-1">
                       <div className="process-one__shape-2">
-                        <img src="/assets/images/shapes/process-one-shape-2.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-2.png" alt="" />
                       </div>
                       <div className="process-one__shape-3">
-                        <img src="/assets/images/shapes/process-one-shape-3.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-3.png" alt="" />
                       </div>
                     </div>
                     <div className="process-one__content">
@@ -39,10 +39,10 @@ export default function ProcessOneSection() {
                     </div>
                     <div className="process-one__shape-1">
                       <div className="process-one__shape-2">
-                        <img src="/assets/images/shapes/process-one-shape-4.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-4.png" alt="" />
                       </div>
                       <div className="process-one__shape-3">
-                        <img src="/assets/images/shapes/process-one-shape-5.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-5.png" alt="" />
                       </div>
                     </div>
                     <div className="process-one__icon">
@@ -59,10 +59,10 @@ export default function ProcessOneSection() {
                     </div>
                     <div className="process-one__shape-1">
                       <div className="process-one__shape-2">
-                        <img src="/assets/images/shapes/process-one-shape-2.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-2.png" alt="" />
                       </div>
                       <div className="process-one__shape-3">
-                        <img src="/assets/images/shapes/process-one-shape-3.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-3.png" alt="" />
                       </div>
                     </div>
                     <div className="process-one__content">
@@ -85,10 +85,10 @@ export default function ProcessOneSection() {
                     </div>
                     <div className="process-one__shape-1">
                       <div className="process-one__shape-2">
-                        <img src="/assets/images/shapes/process-one-shape-4.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-4.png" alt="" />
                       </div>
                       <div className="process-one__shape-3">
-                        <img src="/assets/images/shapes/process-one-shape-5.png" alt />
+                        <img src="/assets/images/shapes/process-one-shape-5.png" alt="" />
                       </div>
                     </div>
                     <div className="process-one__icon">

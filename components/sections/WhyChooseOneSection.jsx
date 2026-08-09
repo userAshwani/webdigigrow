@@ -4,7 +4,7 @@ export default function WhyChooseOneSection() {
         <section className="why-choose-one">
           <div className="why-choose-one__shape-bg float-bob-y" style={{backgroundImage: 'url(/assets/images/shapes/why-choose-one-shape-bg.png)'}} />
           <div className="why-choose-one__shape-1 float-bob-x">
-            <img src="/assets/images/shapes/why-choose-one-shape-1.png" alt />
+            <img src="/assets/images/shapes/why-choose-one-shape-1.png" alt="" />
           </div>
           <div className="container">
             <div className="row">

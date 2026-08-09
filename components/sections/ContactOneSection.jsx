@@ -2,7 +2,7 @@ export default function ContactOneSection() {
   return (
     <>
         <section className="contact-one">
-          <div className="contact-one__bg jarallax" data-jarallax data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-contact.jpg)'}}>
+          <div className="contact-one__bg jarallax" data-jarallax="" data-speed="0.2" data-imgposition="50% 0%" style={{backgroundImage: 'url(/assets/img/webdigigrow-bg-contact.jpg)'}}>
           </div>
           <div className="contact-one__img wow slideInRight" data-wow-delay="100ms" data-wow-duration="2500ms">
             <img src="/assets/img/webdigigrow-contact-growth.jpg" alt="WebDigiGrow consultation for digital transformation projects" />

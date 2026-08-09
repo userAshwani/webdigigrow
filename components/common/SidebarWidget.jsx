@@ -2,7 +2,7 @@ export default function SidebarWidget() {
   return (
     <>
         {/* Start sidebar widget content */}
-        <div className="xs-sidebar-group info-group info-sidebar" data-lenis-prevent>
+        <div className="xs-sidebar-group info-group info-sidebar" data-lenis-prevent="">
           <div className="xs-overlay xs-bg-black" />
           <div className="xs-sidebar-widget">
             <div className="sidebar-widget-container">

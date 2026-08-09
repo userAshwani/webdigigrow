@@ -1,7 +1,7 @@
 export default function MobileNav() {
   return (
     <>
-        <div className="mobile-nav__wrapper" data-lenis-prevent>
+        <div className="mobile-nav__wrapper" data-lenis-prevent="">
           <div className="mobile-nav__overlay mobile-nav__toggler" />
           {/* /.mobile-nav__overlay */}
           <div className="mobile-nav__content">

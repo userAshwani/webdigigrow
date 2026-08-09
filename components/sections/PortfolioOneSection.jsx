@@ -32,7 +32,7 @@ export default function PortfolioOneSection() {
                   <div className="portfolio-one__single-inner">
                     <div className="portfolio-one__img-box">
                       <div className="portfolio-one__img">
-                        <img src="/assets/img/webdigigrow-project-marketing.jpg" alt />
+                        <img src="/assets/img/webdigigrow-project-marketing.jpg" alt="" />
                       </div>
                     </div>
                     <div className="portfolio-one__content">
@@ -50,7 +50,7 @@ export default function PortfolioOneSection() {
                   <div className="portfolio-one__single-inner">
                     <div className="portfolio-one__img-box">
                       <div className="portfolio-one__img">
-                        <img src="/assets/img/webdigigrow-project-web-app.jpg" alt />
+                        <img src="/assets/img/webdigigrow-project-web-app.jpg" alt="" />
                       </div>
                     </div>
                     <div className="portfolio-one__content">
@@ -68,7 +68,7 @@ export default function PortfolioOneSection() {
                   <div className="portfolio-one__single-inner">
                     <div className="portfolio-one__img-box">
                       <div className="portfolio-one__img">
-                        <img src="/assets/img/webdigigrow-project-crm.jpg" alt />
+                        <img src="/assets/img/webdigigrow-project-crm.jpg" alt="" />
                       </div>
                     </div>
                     <div className="portfolio-one__content">
@@ -86,7 +86,7 @@ export default function PortfolioOneSection() {
                   <div className="portfolio-one__single-inner">
                     <div className="portfolio-one__img-box">
                       <div className="portfolio-one__img">
-                        <img src="/assets/img/webdigigrow-project-healthcare.jpg" alt />
+                        <img src="/assets/img/webdigigrow-project-healthcare.jpg" alt="" />
                       </div>
                     </div>
                     <div className="portfolio-one__content">

@@ -12,7 +12,7 @@ export default function FaqOneSection() {
                     <div className="faq-one__author-box-inner">
                       <div className="faq-one__author-box">
                         <div className="faq-one__author-img">
-                          <img src="/assets/img/webdigigrow-faq-avatar.png" alt />
+                          <img src="/assets/img/webdigigrow-faq-avatar.png" alt="" />
                         </div>
                         <h4 className="faq-one__author-name"><a href="/about">WebDigiGrow</a></h4>
                         <p className="faq-one__author-sub-title">Growth Team</p>

@@ -21,7 +21,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-1.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-1.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">
@@ -54,7 +54,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-2.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-2.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">
@@ -87,7 +87,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-3.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-3.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">
@@ -120,7 +120,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-4.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-4.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">
@@ -153,7 +153,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-5.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-5.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">
@@ -186,7 +186,7 @@ export default function TestimonialOneSection() {
                     <div className="testimonial-one__single">
                       <div className="testimonial-one__client-info">
                         <div className="testimonial-one__client-img">
-                          <img src="/assets/img/webdigigrow-testimonial-6.png" alt />
+                          <img src="/assets/img/webdigigrow-testimonial-6.png" alt="" />
                         </div>
                         <div className="testimonial-one__client-content">
                           <div className="testimonial-one__client-name-box">

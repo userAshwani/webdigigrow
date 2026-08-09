@@ -7,7 +7,7 @@ export default function SearchPopup() {
           <button className="close-search"><span className="far fa-times fa-fw" /></button>
           <form method="post" action="/blog">
             <div className="form-group">
-              <input type="search" name="search-field" defaultValue placeholder="Search Here" required />
+              <input type="search" name="search-field" defaultValue="" placeholder="Search Here" required />
               <button type="submit"><i className="fas fa-search" /></button>
             </div>
           </form>
