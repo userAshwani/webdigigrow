@@ -2,6 +2,7 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL("https://webdigigrow.com"),
   title: "WebDigiGrow | Custom Software Development, Digital Marketing & Healthcare Branding",
   description:
     "WebDigiGrow builds custom software, websites, apps, SEO, digital marketing and healthcare branding for scalable business growth.",
@@ -20,7 +21,20 @@ export const metadata = {
     "pharmaceutical marketing"
   ],
   authors: [{ name: "WebDigiGrow" }],
-  robots: "index, follow",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
+  verification: {
+    google: "83_gVg1SLQF2jhJZJPEgfjadaIs7ksIEHV8T7kPIvxA"
+  },
   alternates: {
     canonical: "https://webdigigrow.com/"
   },
