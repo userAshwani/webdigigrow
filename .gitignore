@@ -1,1 +1,7 @@
 /themes
+node_modules
+.next
+out
+next-dev*.log
+AGENTS.md
+CLAUDE.md
