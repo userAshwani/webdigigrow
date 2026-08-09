@@ -1,4 +1,28 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
+const serviceRoutes = [
+  "/services",
+  "/business-consulting",
+  "/boost-productivity",
+  "/data-analysis",
+  "/financial-growth-consulting",
+  "/creative-brand-strategy",
+  "/digital-marketing-solutions"
+];
+
+function isExact(pathname, route) {
+  return pathname === route;
+}
+
+function isRouteGroup(pathname, routes) {
+  return routes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
 export default function Header() {
+  const pathname = usePathname() || "/";
+
   return (
     <>
         <header className="main-header">
@@ -55,22 +79,22 @@ export default function Header() {
                 <div className="main-menu__main-menu-box">
                   <a href="#" className="mobile-nav__toggler"><i className="fa fa-bars" /></a>
                   <ul className="main-menu__list">
-                    <li>
+                    <li className={isExact(pathname, "/") ? "current" : undefined}>
                       <a href="/">Home</a>
                     </li>
-                    <li>
+                    <li className={isExact(pathname, "/about") ? "current" : undefined}>
                       <a href="/about">About</a>
                     </li>
-                    <li className="dropdown">
+                    <li className={`dropdown${isRouteGroup(pathname, serviceRoutes) ? " current" : ""}`}>
                       <a href="/services">Services</a>
                       <ul className="shadow-box">
-                        <li><a href="/business-consulting">Website Development</a></li>
-                        <li><a href="/boost-productivity">App Development</a></li>
-                        <li><a href="/data-analysis">CRM Development</a></li>
-                        <li><a href="/financial-growth-consulting">Custom Software Development</a>
+                        <li className={isExact(pathname, "/business-consulting") ? "current" : undefined}><a href="/business-consulting">Website Development</a></li>
+                        <li className={isExact(pathname, "/boost-productivity") ? "current" : undefined}><a href="/boost-productivity">App Development</a></li>
+                        <li className={isExact(pathname, "/data-analysis") ? "current" : undefined}><a href="/data-analysis">CRM Development</a></li>
+                        <li className={isExact(pathname, "/financial-growth-consulting") ? "current" : undefined}><a href="/financial-growth-consulting">Custom Software Development</a>
                         </li>
-                        <li><a href="/creative-brand-strategy">Branding &amp; Design</a></li>
-                        <li><a href="/digital-marketing-solutions">Digital Marketing &amp; SEO</a>
+                        <li className={isExact(pathname, "/creative-brand-strategy") ? "current" : undefined}><a href="/creative-brand-strategy">Branding &amp; Design</a></li>
+                        <li className={isExact(pathname, "/digital-marketing-solutions") ? "current" : undefined}><a href="/digital-marketing-solutions">Digital Marketing &amp; SEO</a>
                         </li>
                       </ul>
                     </li>
@@ -84,16 +108,16 @@ export default function Header() {
                         <li><a href="/projects">B2B Services</a></li>
                       </ul>
                     </li>
-                    <li>
+                    <li className={isExact(pathname, "/projects") ? "current" : undefined}>
                       <a href="/projects">Portfolio</a>
                     </li>
-                    <li>
+                    <li className={isExact(pathname, "/faq") ? "current" : undefined}>
                       <a href="/faq">Process</a>
                     </li>
-                    <li>
+                    <li className={isRouteGroup(pathname, ["/blog"]) ? "current" : undefined}>
                       <a href="/blog">Insights</a>
                     </li>
-                    <li>
+                    <li className={isExact(pathname, "/contact") ? "current" : undefined}>
                       <a href="/contact">Contact</a>
                     </li>
                   </ul>

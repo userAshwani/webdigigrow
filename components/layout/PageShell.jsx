@@ -10,11 +10,11 @@ import SidebarWidget from '@/components/common/SidebarWidget';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 
-export default function PageShell({ children }) {
+export default function PageShell({ children, showPreloader = false }) {
   return (
     <>
       <CustomCursor />
-      <Preloader />
+      {showPreloader ? <Preloader /> : null}
       <ChatPopup />
       <SidebarWidget />
       <div className="page-wrapper">
