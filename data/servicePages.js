@@ -1,6 +1,6 @@
-export const servicePages = {
-  'business-consulting': {
-    route: '/business-consulting',
+﻿export const servicePages = {
+  'website-development': {
+    route: '/website-development',
     menuLabel: 'Website Development',
     title: 'Website Development',
     shortTitle: 'Web Development',
@@ -35,8 +35,8 @@ export const servicePages = {
       ['Can you add more pages later?', 'Yes. The project is now structured with shared layouts and components so new pages can be added route by route.']
     ]
   },
-  'boost-productivity': {
-    route: '/boost-productivity',
+  'app-development': {
+    route: '/app-development',
     menuLabel: 'App Development',
     title: 'App Development',
     shortTitle: 'App Development',
@@ -71,8 +71,8 @@ export const servicePages = {
       ['Do you handle UI and development together?', 'Yes. We can shape both the product interface and the technical implementation.']
     ]
   },
-  'data-analysis': {
-    route: '/data-analysis',
+  'crm-development': {
+    route: '/crm-development',
     menuLabel: 'CRM Development',
     title: 'CRM Development',
     shortTitle: 'CRM & Automation',
@@ -107,8 +107,8 @@ export const servicePages = {
       ['Can automation reduce manual follow-ups?', 'Yes. We can add reminders, notifications, status changes and team handoff flows.']
     ]
   },
-  'financial-growth-consulting': {
-    route: '/financial-growth-consulting',
+  'custom-software-development': {
+    route: '/custom-software-development',
     menuLabel: 'Custom Software Development',
     title: 'Custom Software Development',
     shortTitle: 'Custom Software',
@@ -143,8 +143,8 @@ export const servicePages = {
       ['Do you help plan the feature scope?', 'Yes. We help define the first release and separate must-have features from future improvements.']
     ]
   },
-  'creative-brand-strategy': {
-    route: '/creative-brand-strategy',
+  'branding-design': {
+    route: '/branding-design',
     menuLabel: 'Branding & Design',
     title: 'Branding & Design',
     shortTitle: 'Branding & Design',
@@ -175,12 +175,12 @@ export const servicePages = {
     ],
     faqs: [
       ['Can you design brand assets for website and marketing?', 'Yes. We can create visual assets for landing pages, ads, social media, brochures and digital campaigns.'],
-      ['Do you work with healthcare brands?', 'Yes. Healthcare and pharmaceutical branding is one of WebDigiGrow’s specialized areas.'],
+      ['Do you work with healthcare brands?', 'Yes. Healthcare and pharmaceutical branding is one of WebDigiGrow\'s specialized areas.'],
       ['Can branding be updated without changing everything?', 'Yes. We can refresh key elements while keeping useful existing recognition.']
     ]
   },
-  'digital-marketing-solutions': {
-    route: '/digital-marketing-solutions',
+  'digital-marketing-seo': {
+    route: '/digital-marketing-seo',
     menuLabel: 'Digital Marketing & SEO',
     title: 'Digital Marketing & SEO',
     shortTitle: 'Marketing & SEO',

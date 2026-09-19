@@ -30,7 +30,7 @@ export default function Footer() {
                       <ul className="footer-widget__links-list list-unstyled">
                         <li><span className="far fa-angle-right" /><a href="/about">About Us</a>
                         </li>
-                        <li><span className="far fa-angle-right" /><a href="/team">Skills &amp;
+                        <li><span className="far fa-angle-right" /><a href="/about">Skills &amp;
                             Expertise</a></li>
                         <li><span className="far fa-angle-right" /><a href="/projects">Our
                             Portfolio</a>
@@ -46,12 +46,12 @@ export default function Footer() {
                     <div className="footer-widget__services">
                       <h4 className="footer-widget__title">Industries &amp; Services</h4>
                       <ul className="footer-widget__links-list list-unstyled">
-                        <li><span className="far fa-angle-right" /><a href="/business-consulting">Web Development</a></li>
-                        <li><span className="far fa-angle-right" /><a href="/boost-productivity">App Development</a></li>
-                        <li><span className="far fa-angle-right" /><a href="/data-analysis">CRM &amp;
+                        <li><span className="far fa-angle-right" /><a href="/website-development">Web Development</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/app-development">App Development</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/crm-development">CRM &amp;
                             Automation</a></li>
-                        <li><span className="far fa-angle-right" /><a href="/digital-marketing-solutions">Digital Marketing</a></li>
-                        <li><span className="far fa-angle-right" /><a href="/creative-brand-strategy">Healthcare &amp; Branding</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/digital-marketing-seo">Digital Marketing</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/branding-design">Healthcare &amp; Branding</a></li>
                       </ul>
                     </div>
                   </div>
@@ -101,9 +101,9 @@ export default function Footer() {
                     </div>
                     <div className="site-footer__bottom-menu-box">
                       <ul className="list-unstyled site-footer__bottom-menu">
-                        <li><a href="/about">Terms of Service</a></li>
-                        <li><a href="/about">Privacy policy</a></li>
-                        <li><a href="/about">Support</a></li>
+                        <li><a href="/terms-of-service">Terms of Service</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/contact">Support</a></li>
                       </ul>
                     </div>
                   </div>

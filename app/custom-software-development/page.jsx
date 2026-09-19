@@ -4,14 +4,14 @@ import ServiceDetailSection from '@/components/sections/ServiceDetailSection';
 import CTAOneSection from '@/components/sections/CTAOneSection';
 import { servicePages } from '@/data/servicePages';
 
-const service = servicePages['boost-productivity'];
+const service = servicePages['custom-software-development'];
 
 export const metadata = {
   title: `${service.title} | WebDigiGrow`,
   description: service.intro
 };
 
-export default function BoostProductivityPage() {
+export default function CustomSoftwareDevelopmentPage() {
   return (
     <PageShell>
       <PageHeader title={service.title} current={service.shortTitle} />

@@ -4,12 +4,12 @@ import { usePathname } from "next/navigation";
 
 const serviceRoutes = [
   "/services",
-  "/business-consulting",
-  "/boost-productivity",
-  "/data-analysis",
-  "/financial-growth-consulting",
-  "/creative-brand-strategy",
-  "/digital-marketing-solutions"
+  "/website-development",
+  "/app-development",
+  "/crm-development",
+  "/custom-software-development",
+  "/branding-design",
+  "/digital-marketing-seo"
 ];
 
 function isExact(pathname, route) {
@@ -88,13 +88,13 @@ export default function Header() {
                     <li className={`dropdown${isRouteGroup(pathname, serviceRoutes) ? " current" : ""}`}>
                       <a href="/services">Services</a>
                       <ul className="shadow-box">
-                        <li className={isExact(pathname, "/business-consulting") ? "current" : undefined}><a href="/business-consulting">Website Development</a></li>
-                        <li className={isExact(pathname, "/boost-productivity") ? "current" : undefined}><a href="/boost-productivity">App Development</a></li>
-                        <li className={isExact(pathname, "/data-analysis") ? "current" : undefined}><a href="/data-analysis">CRM Development</a></li>
-                        <li className={isExact(pathname, "/financial-growth-consulting") ? "current" : undefined}><a href="/financial-growth-consulting">Custom Software Development</a>
+                        <li className={isExact(pathname, "/website-development") ? "current" : undefined}><a href="/website-development">Website Development</a></li>
+                        <li className={isExact(pathname, "/app-development") ? "current" : undefined}><a href="/app-development">App Development</a></li>
+                        <li className={isExact(pathname, "/crm-development") ? "current" : undefined}><a href="/crm-development">CRM Development</a></li>
+                        <li className={isExact(pathname, "/custom-software-development") ? "current" : undefined}><a href="/custom-software-development">Custom Software Development</a>
                         </li>
-                        <li className={isExact(pathname, "/creative-brand-strategy") ? "current" : undefined}><a href="/creative-brand-strategy">Branding &amp; Design</a></li>
-                        <li className={isExact(pathname, "/digital-marketing-solutions") ? "current" : undefined}><a href="/digital-marketing-solutions">Digital Marketing &amp; SEO</a>
+                        <li className={isExact(pathname, "/branding-design") ? "current" : undefined}><a href="/branding-design">Branding &amp; Design</a></li>
+                        <li className={isExact(pathname, "/digital-marketing-seo") ? "current" : undefined}><a href="/digital-marketing-seo">Digital Marketing &amp; SEO</a>
                         </li>
                       </ul>
                     </li>
@@ -138,12 +138,6 @@ export default function Header() {
                     <div className="main-menu__search-cart-box">
                       <div className="main-menu__search-box">
                         <a href="#" className="main-menu__search searcher-toggler-box fal fa-search" />
-                      </div>
-                      <div className="main-menu__cart-box">
-                        <a href="/cart" className="main-menu__cart">
-                          <span className="fal fa-shopping-cart" />
-                          <span className="main-menu__cart-count">02</span>
-                        </a>
                       </div>
                     </div>
                   </div>
