@@ -13,8 +13,20 @@ const routes = [
   { path: "/app-development",            priority: 0.9, changeFrequency: "monthly" },
   { path: "/crm-development",            priority: 0.9, changeFrequency: "monthly" },
   { path: "/custom-software-development",priority: 0.9, changeFrequency: "monthly" },
+  { path: "/ai-ml-automation",           priority: 0.9, changeFrequency: "monthly" },
   { path: "/branding-design",            priority: 0.8, changeFrequency: "monthly" },
   { path: "/digital-marketing-seo",      priority: 0.9, changeFrequency: "monthly" },
+  // Blog posts
+  { path: "/blog/custom-software-development-india",  priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/seo-strategy-india-2026",            priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/healthcare-branding-india",          priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/crm-system-for-sales-team-india",   priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/next-js-website-development-india", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/ai-automation-for-indian-sme",      priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/digital-marketing-strategy-india",  priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/app-development-india-guide",       priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/website-development-cost-india",    priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog/ecommerce-website-development-india",priority: 0.7, changeFrequency: "weekly" },
 ];
 
 export default function sitemap() {

@@ -8,6 +8,7 @@ const serviceRoutes = [
   "/app-development",
   "/crm-development",
   "/custom-software-development",
+  "/ai-ml-automation",
   "/branding-design",
   "/digital-marketing-seo"
 ];
@@ -93,6 +94,7 @@ export default function Header() {
                         <li className={isExact(pathname, "/crm-development") ? "current" : undefined}><a href="/crm-development">CRM Development</a></li>
                         <li className={isExact(pathname, "/custom-software-development") ? "current" : undefined}><a href="/custom-software-development">Custom Software Development</a>
                         </li>
+                        <li className={isExact(pathname, "/ai-ml-automation") ? "current" : undefined}><a href="/ai-ml-automation">AI &amp; ML Automation</a></li>
                         <li className={isExact(pathname, "/branding-design") ? "current" : undefined}><a href="/branding-design">Branding &amp; Design</a></li>
                         <li className={isExact(pathname, "/digital-marketing-seo") ? "current" : undefined}><a href="/digital-marketing-seo">Digital Marketing &amp; SEO</a>
                         </li>

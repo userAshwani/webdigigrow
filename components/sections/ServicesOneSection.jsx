@@ -1,4 +1,4 @@
-export default function ServicesOneSection() {
+﻿export default function ServicesOneSection() {
   return (
     <>
         <section className="services-one">
@@ -88,6 +88,29 @@ export default function ServicesOneSection() {
                 <div className="services-one__single">
                   <div className="services-one__img-box">
                     <div className="services-one__img">
+                      <img src="/assets/img/webdigigrow-service-crm.jpg" alt="AI ML automation and intelligent systems development" />
+                    </div>
+                    <div className="services-one__icon">
+                      <span className="icon-digital-product" />
+                    </div>
+                  </div>
+                  <div className="services-one__content">
+                    <h3 className="services-one__title"><a href="/ai-ml-automation">AI &amp; ML
+                        Automation</a>
+                    </h3>
+                    <p className="services-one__text">AI-powered workflows, machine learning integrations,
+                      intelligent chatbots and automation systems that eliminate manual operations and surface business insights.</p>
+                    <a href="/ai-ml-automation" className="services-one__btn">Read More</a>
+                    <div className="services-one__count">04</div>
+                  </div>
+                </div>
+              </div>
+              {/*Services One Single End */}
+              {/*Services One Single Start */}
+              <div className="item">
+                <div className="services-one__single">
+                  <div className="services-one__img-box">
+                    <div className="services-one__img">
                       <img src="/assets/img/webdigigrow-service-design-print.jpg" alt="Graphic design packaging design and print design" />
                     </div>
                     <div className="services-one__icon">
@@ -102,7 +125,7 @@ export default function ServicesOneSection() {
                       and print designing that make brands look credible across every customer touchpoint.
                     </p>
                     <a href="/branding-design" className="services-one__btn">Read More</a>
-                    <div className="services-one__count">04</div>
+                    <div className="services-one__count">05</div>
                   </div>
                 </div>
               </div>
@@ -125,7 +148,7 @@ export default function ServicesOneSection() {
                     <p className="services-one__text">Specialized pharmaceutical and healthcare branding and
                       marketing for clinics, wellness brands, medical businesses and regulated markets.</p>
                     <a href="/branding-design" className="services-one__btn">Read More</a>
-                    <div className="services-one__count">05</div>
+                    <div className="services-one__count">06</div>
                   </div>
                 </div>
               </div>
@@ -148,7 +171,7 @@ export default function ServicesOneSection() {
                     <p className="services-one__text">Search engine optimization strategies covering technical
                       SEO, on-page authority, content architecture and local search visibility.</p>
                     <a href="/digital-marketing-seo" className="services-one__btn">Read More</a>
-                    <div className="services-one__count">06</div>
+                    <div className="services-one__count">07</div>
                   </div>
                 </div>
               </div>
@@ -172,7 +195,7 @@ export default function ServicesOneSection() {
                       marketing campaigns engineered for qualified leads, stronger ROAS and market share.
                     </p>
                     <a href="/digital-marketing-seo" className="services-one__btn">Read More</a>
-                    <div className="services-one__count">07</div>
+                    <div className="services-one__count">08</div>
                   </div>
                 </div>
               </div>
@@ -195,7 +218,7 @@ export default function ServicesOneSection() {
                     <p className="services-one__text">Brand identity, campaign messaging and visual systems that
                       position companies with authority across digital, packaging and print channels.</p>
                     <a href="/branding-design" className="services-one__btn">Read More</a>
-                    <div className="services-one__count">08</div>
+                    <div className="services-one__count">09</div>
                   </div>
                 </div>
               </div>
@@ -207,3 +230,5 @@ export default function ServicesOneSection() {
     </>
   );
 }
+
+

@@ -50,6 +50,7 @@ export default function Footer() {
                         <li><span className="far fa-angle-right" /><a href="/app-development">App Development</a></li>
                         <li><span className="far fa-angle-right" /><a href="/crm-development">CRM &amp;
                             Automation</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/ai-ml-automation">AI &amp; ML Automation</a></li>
                         <li><span className="far fa-angle-right" /><a href="/digital-marketing-seo">Digital Marketing</a></li>
                         <li><span className="far fa-angle-right" /><a href="/branding-design">Healthcare &amp; Branding</a></li>
                       </ul>
