@@ -30,7 +30,7 @@ export default function FaqOneSection() {
                     </div>
                     <div className="faq-one__contact-number">
                       <a href="tel:+917303763053">+91 7303763053</a><br />
-                      <a href="tel:+918218228524">+91 8218228524</a>
+                      <a href="tel:+917417958042">+91 7417958042</a>
                     </div>
                     <div className="faq-one__contact-btn">
                       <a className="thm-btn" href="/contact">Shoot a Direct Call

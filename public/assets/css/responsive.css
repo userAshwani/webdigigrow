@@ -1365,6 +1365,11 @@
         display: none;
     }
 
+    .footer-widget__contact-list li p a {
+        line-height: 1.6;
+        margin-bottom: 6px;
+    }
+
     .site-footer__bottom-inner {
         flex-direction: column;
         gap: 5px;

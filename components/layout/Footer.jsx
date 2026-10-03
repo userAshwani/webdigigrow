@@ -73,7 +73,7 @@ export default function Footer() {
                           </div>
                           <p>
                             <a href="tel:+917303763053">+91 7303763053</a><br />
-                            <a href="tel:+918218228524">+91 8218228524</a>
+                            <a href="tel:+917417958042">+91 7417958042</a>
                           </p>
                         </li>
                         <li>

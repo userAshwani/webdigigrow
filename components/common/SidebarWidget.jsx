@@ -60,7 +60,7 @@ export default function SidebarWidget() {
                         </li>
                         <li>
                           <span className="icon-phone-call-1" />
-                          <a href="tel:+918218228524">+91 8218228524</a>
+                          <a href="tel:+917417958042">+91 7417958042</a>
                         </li>
                         <li>
                           <span className="icon-email-1" />

@@ -44,8 +44,8 @@ export default function Header() {
                     <i className="icon-phone-call-1" />
                   </div>
                   <div className="text">
-                    <p><a href="tel:+917303763053">+91 7303763053</a>, <a href="tel:+918218228524">+91
-                        8218228524</a></p>
+                    <p><a href="tel:+917303763053">+91 7303763053</a>, <a href="tel:+917417958042">+91
+                        7417958042</a></p>
                   </div>
                 </li>
                 <li>
@@ -132,7 +132,7 @@ export default function Header() {
                     <div className="main-menu__call-content">
                       <p className="main-menu__call-sub-title">Talk to Expert</p>
                       <h5 className="main-menu__call-number"><a href="tel:+917303763053">+91
-                          7303763053</a><span> / </span><a href="tel:+918218228524">8218228524</a>
+                          7303763053</a><span> / </span><a href="tel:+917417958042">7417958042</a>
                       </h5>
                     </div>
                   </div>
