@@ -6,7 +6,8 @@
     "dev": "next dev",
     "check:jsx": "node scripts/check-jsx-conversion.js",
     "build": "next build",
-    "start": "next start"
+    "start": "next start -p 3003",
+    "lint": "next lint"
   },
   "dependencies": {
     "next": "^16.3.0",
