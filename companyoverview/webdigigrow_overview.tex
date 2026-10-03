@@ -1,0 +1,326 @@
+% WebDigiGrow - Company Overview (16:9, light theme, 11 slides)
+% Build: pdflatex webdigigrow_overview.tex   (run twice)
+% Illustrations come from make_images.py (writes ./images/*.png).
+% Every slide is one fixed-size TikZ canvas (33.867cm x 19.05cm), so the
+% layout is identical in every PDF viewer. No decorative rules or borders.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=33.867cm,paperheight=19.05cm,margin=0pt,nohead,nofoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{roboto}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% ---------- Palette ----------
+\definecolor{sand}{HTML}{F7F4EE}
+\definecolor{sandshadow}{HTML}{E8E2D5}
+\definecolor{white}{HTML}{FFFFFF}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{5B6578}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{navy}{HTML}{1E3A8A}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{coral}{HTML}{E4573F}
+\definecolor{violet}{HTML}{6D4AFF}
+\definecolor{sky}{HTML}{0284C7}
+\definecolor{emerald}{HTML}{059669}
+\definecolor{tealtint}{HTML}{D5F2EE}
+\definecolor{navytint}{HTML}{DCE4F8}
+\definecolor{ambertint}{HTML}{FDF0D2}
+\definecolor{corraltint}{HTML}{FDE3DE}
+\definecolor{violettint}{HTML}{E7E2FF}
+\definecolor{skytint}{HTML}{DCF1FB}
+\definecolor{emeraldtint}{HTML}{D3F7E6}
+
+\begin{document}
+
+% ---------- Shared pieces ----------
+\newcommand{\canvas}{%
+  \path[use as bounding box] (0,0) rectangle (33.867,19.05);
+  \fill[sand] (0,0) rectangle (33.867,19.05);}
+
+\newcommand{\footer}[1]{%
+  \node[anchor=west,font=\fontsize{11}{13}\selectfont,text=muted] at (1.5,0.7)
+    {WEBDIGIGROW \quad $|$ \quad Build Fast. Grow Smart.};
+  \node[anchor=east,font=\fontsize{11}{13}\selectfont,text=muted] at (32.37,0.7)
+    {webdigigrow.com \quad #1};}
+
+% kicker pill + big title
+\newcommand{\header}[4]{%
+  \node[anchor=west,fill=#2,text=#3,rounded corners=0.45cm,inner xsep=0.5cm,inner ysep=0.2cm,
+        font=\fontsize{13}{15}\selectfont\bfseries] at (1.5,17.5) {\MakeUppercase{#1}};
+  \node[anchor=west,font=\fontsize{40}{44}\selectfont\bfseries,text=ink] at (1.5,16.2) {#4};}
+
+% soft white card: a darker offset copy acts as a shadow (no outline)
+\newcommand{\softcard}[5]{%
+  \fill[sandshadow,rounded corners=#5] (#1+0.12,#2-0.18) rectangle (#1+#3+0.12,#2+#4-0.18);
+  \fill[white,rounded corners=#5] (#1,#2) rectangle (#1+#3,#2+#4);}
+
+% picture clipped to a rounded rectangle, bottom-left at (x,y)
+\newcommand{\imgclip}[5]{% x y width height file
+  \begin{scope}
+    \clip[rounded corners=0.7cm] (#1,#2) rectangle (#1+#3,#2+#4);
+    \node[anchor=south west,inner sep=0] at (#1,#2) {\includegraphics[width=#3cm,height=#4cm]{images/#5}};
+  \end{scope}}
+
+% service header: number pill, title, two-line description
+\newcommand{\svchead}[6]{% x num color tint title desc
+  \node[anchor=west,fill=#4,text=#3,rounded corners=0.4cm,inner xsep=0.42cm,inner ysep=0.18cm,
+        font=\fontsize{15}{17}\selectfont\bfseries] at (#1,6.35) {#2};
+  \node[anchor=north west,font=\fontsize{28}{32}\selectfont\bfseries,text=ink] at (#1,5.85) {#5};
+  \node[anchor=north west,text width=14.9cm,align=left,font=\fontsize{15}{22}\selectfont,text=muted] at (#1,4.75) {#6};}
+
+% three feature lines with coloured ticks
+\newcommand{\svcfeats}[5]{% x color f1 f2 f3
+  \node[anchor=west,font=\fontsize{15}{18}\selectfont,text=ink] at (#1,2.85)
+    {\textcolor{#2}{\faCheckCircle}\enspace #3};
+  \node[anchor=west,font=\fontsize{15}{18}\selectfont,text=ink] at (#1,2.25)
+    {\textcolor{#2}{\faCheckCircle}\enspace #4};
+  \node[anchor=west,font=\fontsize{15}{18}\selectfont,text=ink] at (#1,1.65)
+    {\textcolor{#2}{\faCheckCircle}\enspace #5};}
+
+% =====================================================================
+% 1 - TITLE
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \node[anchor=west,fill=tealtint,text=teal,rounded corners=0.45cm,inner xsep=0.5cm,inner ysep=0.2cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (1.5,16.6) {COMPANY OVERVIEW \quad 2026};
+  \node[anchor=west,font=\fontsize{60}{64}\selectfont\bfseries,text=ink] at (1.5,14.6) {WEBDIGIGROW};
+  \node[anchor=west,font=\fontsize{30}{34}\selectfont,text=muted] at (1.5,12.9) {Build Fast. \textcolor{teal}{Grow Smart.}};
+  \node[anchor=north west,text width=14.5cm,align=left,font=\fontsize{18}{26}\selectfont,text=muted] at (1.5,11.9)
+    {A modern digital growth agency in New Delhi, building websites, apps, CRM systems and growth campaigns for businesses.};
+  \node[anchor=west,fill=navytint,text=navy,rounded corners=0.4cm,inner xsep=0.4cm,inner ysep=0.18cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (1.5,8.2) {Web \& Apps};
+  \node[anchor=west,fill=ambertint,text=amber,rounded corners=0.4cm,inner xsep=0.4cm,inner ysep=0.18cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (5.6,8.2) {CRM \& Automation};
+  \node[anchor=west,fill=emeraldtint,text=emerald,rounded corners=0.4cm,inner xsep=0.4cm,inner ysep=0.18cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (10.4,8.2) {SEO \& Marketing};
+  \node[anchor=west,fill=violettint,text=violet,rounded corners=0.4cm,inner xsep=0.4cm,inner ysep=0.18cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (1.5,6.8) {Branding \& Design};
+  \node[anchor=west,fill=corraltint,text=coral,rounded corners=0.4cm,inner xsep=0.4cm,inner ysep=0.18cm,
+        font=\fontsize{14}{16}\selectfont\bfseries] at (6.4,6.8) {Mobile Apps};
+  \node[anchor=west,font=\fontsize{16}{20}\selectfont,text=ink] at (1.5,3.2) {webdigigrow.com};
+  \node[anchor=west,font=\fontsize{16}{20}\selectfont,text=muted] at (8.0,3.2) {Shiv Market, Ashok Vihar, New Delhi};
+  \softcard{27.6}{14.9}{4.6}{4.6}{0.6cm}
+  \node at (29.9,17.2) {\includegraphics[width=4.0cm]{logo.jpg}};
+  \imgclip{17.4}{4.5}{15.0}{10.0}{hero.png}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 2 - ABOUT US
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{About Us}{tealtint}{teal}{Your Digital Growth Partner}
+  \node[anchor=north west,text width=14.6cm,align=left,font=\fontsize{18}{27}\selectfont,text=ink] at (1.5,14.4)
+    {WebDigiGrow is a modern \textbf{digital growth agency based in Delhi}. For over \textbf{4 years}
+     we have helped startups, local businesses and growing brands build \textbf{fast, scalable and
+     result-driven} digital presences.};
+  \node[anchor=north west,text width=14.6cm,align=left,font=\fontsize{18}{27}\selectfont,text=muted] at (1.5,9.6)
+    {From the first line of code to the first qualified lead, we combine engineering, marketing and
+     design under one roof, so you get one team, one vision and measurable growth.};
+  % stat chips
+  \softcard{1.5}{2.3}{4.4}{2.6}{0.5cm}
+  \node[anchor=west,font=\fontsize{40}{44}\selectfont\bfseries,text=coral] at (2.1,3.85) {4+};
+  \node[anchor=west,font=\fontsize{14}{18}\selectfont,text=muted] at (2.1,2.95) {Years};
+  \softcard{6.3}{2.3}{4.4}{2.6}{0.5cm}
+  \node[anchor=west,font=\fontsize{40}{44}\selectfont\bfseries,text=teal] at (6.9,3.85) {14};
+  \node[anchor=west,font=\fontsize{14}{18}\selectfont,text=muted] at (6.9,2.95) {Core services};
+  \softcard{11.1}{2.3}{4.4}{2.6}{0.5cm}
+  \node[anchor=west,font=\fontsize{40}{44}\selectfont\bfseries,text=violet] at (11.7,3.85) {2};
+  \node[anchor=west,font=\fontsize{14}{18}\selectfont,text=muted] at (11.7,2.95) {Co-founders};
+  \imgclip{20.4}{4.6}{12.0}{10.0}{about.png}
+  \footer{02}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 3 - SERVICES 01-02 : Website, Mobile App
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 01--02 \quad Development}{teal!15}{teal}{Websites \& Mobile Apps}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_web.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_mobile.png}
+  \svchead{1.5}{01}{teal}{tealtint}{Website Development}{Fast, SEO-ready business websites and web platforms built with Next.js, React and Node.js.}
+  \svchead{17.45}{02}{violet}{violettint}{Mobile App Development}{Android and iOS apps from one React Native codebase, with secure APIs and store-ready releases.}
+  \svcfeats{1.5}{teal}{Next.js and React builds}{Technical SEO and Core Web Vitals}{Admin panel for easy updates}
+  \svcfeats{17.45}{violet}{React Native for Android and iOS}{Payments, maps and push notifications}{Play Store and App Store launch}
+  \footer{03}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 4 - SERVICES 03-04 : CRM & ERP, Custom Software
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 03--04 \quad Business Software}{ambertint}{amber}{Software That Runs Your Business}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_crm.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_custom.png}
+  \svchead{1.5}{03}{navy}{navytint}{CRM \& ERP Development}{Custom CRM and ERP software shaped around how your team sells, operates and reports.}
+  \svchead{17.45}{04}{amber}{ambertint}{Custom Software Development}{Enterprise-grade internal tools, portals and business platforms built for performance and security.}
+  \svcfeats{1.5}{navy}{Lead and sales pipeline management}{Role-based access and audit trails}{Dashboards, reports and automation}
+  \svcfeats{17.45}{amber}{Internal tools and admin panels}{Client and partner portals}{Scalable, secure architecture}
+  \footer{04}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 5 - SERVICES 05-06 : AI & ML, E-Commerce
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 05--06 \quad Automation \& Commerce}{violettint}{violet}{Automate Work, Sell Online}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_ai.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_ecom.png}
+  \svchead{1.5}{05}{violet}{violettint}{AI \& ML Automation}{AI chatbots, document processing and workflow automation that remove repetitive manual work.}
+  \svchead{17.45}{06}{coral}{corraltint}{E-Commerce Solutions}{Online stores and retail platforms with secure payments, inventory and order management.}
+  \svcfeats{1.5}{violet}{Chatbots for web and WhatsApp}{Invoice and document processing}{Automated follow-ups and reports}
+  \svcfeats{17.45}{coral}{Product catalogue and checkout}{Payment gateway integration}{Inventory and order tracking}
+  \footer{05}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 6 - SERVICES 07-08 : Chrome Extension, VS Code Extension
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 07--08 \quad Developer Tools}{skytint}{sky}{Extensions for Browser \& Editor}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_chrome.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_vscode.png}
+  \svchead{1.5}{07}{sky}{skytint}{Chrome Extension Development}{Browser extensions for productivity, automation and business workflows, built on Manifest V3.}
+  \svchead{17.45}{08}{emerald}{emeraldtint}{VS Code Extension Development}{Developer tools that live inside the editor: snippets, workflow automation and internal tooling.}
+  \svcfeats{1.5}{sky}{Manifest V3 compliant builds}{Popups, side panels and options pages}{Chrome Web Store publishing}
+  \svcfeats{17.45}{emerald}{Snippets and code generators}{Workflow automation commands}{Internal team tooling}
+  \footer{06}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 7 - SERVICES 09-10 : API Integration, SEO
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 09--10 \quad Integration \& Search}{navytint}{navy}{Connected Systems, Higher Rankings}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_api.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_seo.png}
+  \svchead{1.5}{09}{navy}{navytint}{API Integration}{Connect your website, apps and third-party systems so data flows reliably between them.}
+  \svchead{17.45}{10}{emerald}{emeraldtint}{SEO Growth Systems}{Technical SEO, on-page authority, content architecture and local search visibility.}
+  \svcfeats{1.5}{navy}{Payment, maps and CRM connections}{Secure authentication and webhooks}{Monitoring and error alerts}
+  \svcfeats{17.45}{emerald}{Keyword and competitor research}{Technical audits and speed fixes}{Local search and Google Business}
+  \footer{07}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 8 - SERVICES 11-12 : Performance Marketing, Social Media
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 11--12 \quad Marketing}{corraltint}{coral}{Campaigns That Bring Leads}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_perf.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_social.png}
+  \svchead{1.5}{11}{coral}{corraltint}{Digital \& Performance Marketing}{Targeted campaigns engineered for qualified leads, stronger ROAS and market share.}
+  \svchead{17.45}{12}{violet}{violettint}{Social Media Management}{Consistent, on-brand content and community management that keeps your audience engaged.}
+  \svcfeats{1.5}{coral}{Google and Meta ad campaigns}{Landing pages that convert}{Weekly ROAS reporting}
+  \svcfeats{17.45}{violet}{Monthly content calendar}{Posts, reels and stories design}{Community replies and insights}
+  \footer{08}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 9 - SERVICES 13-14 : Graphic Design, Branding & UI/UX
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Services 13--14 \quad Creative}{violettint}{violet}{Design That Makes You Memorable}
+  \imgclip{1.5}{7.0}{14.9}{8.0}{svc_design.png}
+  \imgclip{17.45}{7.0}{14.9}{8.0}{svc_brand.png}
+  \svchead{1.5}{13}{coral}{corraltint}{Graphic Designing}{Posters, social creatives, presentations and marketing collateral that look sharp everywhere.}
+  \svchead{17.45}{14}{teal}{tealtint}{Branding \& UI/UX Design}{Logos, brand identity and user interfaces that give your business a strong, premium presence.}
+  \svcfeats{1.5}{coral}{Social posts and banners}{Brochures and presentations}{Print-ready and digital files}
+  \svcfeats{17.45}{teal}{Logo and brand guidelines}{Website and app UI design}{Clickable prototypes}
+  \footer{09}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 10 - WHY PARTNER WITH US
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Our Edge}{ambertint}{amber}{Why Partner With Us?}
+  \imgclip{1.5}{6.3}{16.0}{8.587}{why.png}
+  \node[anchor=west,font=\fontsize{16}{20}\selectfont,text=muted] at (1.5,4.2)
+    {Every project follows four stages, so you always know what happens next.};
+  \foreach \y/\ic/\col/\tint/\t/\d in {
+      13.6/\faRupeeSign/coral/corraltint/{Transparent pricing}/{Clear quotes and no hidden costs.},
+      11.2/\faLayerGroup/teal/tealtint/{Modern, scalable technology}/{Built on today's best stacks for growth.},
+      8.8/\faHeadset/navy/navytint/{Dedicated post-launch support}/{Updates, fixes and a team that picks up.},
+      6.4/\faBolt/amber/ambertint/{Fast, agile delivery}/{Quick turnarounds and regular updates.}}{
+    \softcard{18.2}{\y-0.4}{14.2}{2.4}{0.5cm}
+    \fill[\tint,rounded corners=0.45cm] (18.5,\y-0.1) rectangle (20.5,\y+1.9);
+    \node[text=\col,font=\fontsize{24}{28}\selectfont] at (19.5,\y+0.9) {\ic};
+    \node[anchor=west,font=\fontsize{20}{24}\selectfont\bfseries,text=ink] at (21.1,\y+1.45) {\t};
+    \node[anchor=west,font=\fontsize{15}{19}\selectfont,text=muted] at (21.1,\y+0.65) {\d};
+  }
+  \footer{10}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% 11 - CONTACT & NEXT STEPS
+% =====================================================================
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \canvas
+  \header{Next Steps}{coral!15}{coral}{Let's Grow Your Business Together}
+  \node at (30.7,17.0) {\includegraphics[width=3.0cm]{logo.jpg}};
+  % partner cards
+  \softcard{1.5}{9.4}{15.7}{5.4}{0.5cm}
+  \fill[coral!20!white] (3.1,12.1) circle (1.0);
+  \node[text=coral,font=\fontsize{22}{26}\selectfont\bfseries] at (3.1,12.1) {AK};
+  \node[anchor=west,font=\fontsize{24}{28}\selectfont\bfseries,text=ink] at (4.6,13.9) {Ankit Karan};
+  \node[anchor=west,font=\fontsize{15}{19}\selectfont\bfseries,text=coral] at (4.6,13.1) {Co-Founder \& Director, Sales \& Client Relations};
+  \node[anchor=west,text width=11.4cm,align=left,font=\fontsize{15}{20}\selectfont,text=muted] at (4.6,12.2)
+    {Your first point of contact for consultations, proposals and meetings.};
+  \node[anchor=west,font=\fontsize{18}{22}\selectfont,text=ink] at (4.6,10.2)
+    {\textcolor{coral}{\faPhone}\enspace +91 74179 58042};
+  \softcard{1.5}{3.2}{15.7}{5.4}{0.5cm}
+  \fill[navy!20!white] (3.1,5.9) circle (1.0);
+  \node[text=navy,font=\fontsize{22}{26}\selectfont\bfseries] at (3.1,5.9) {AT};
+  \node[anchor=west,font=\fontsize{24}{28}\selectfont\bfseries,text=ink] at (4.6,7.7) {Ashwani Tiwari};
+  \node[anchor=west,font=\fontsize{15}{19}\selectfont\bfseries,text=navy] at (4.6,6.9) {Co-Founder \& Director, Technology \& Operations};
+  \node[anchor=west,text width=11.4cm,align=left,font=\fontsize{15}{20}\selectfont,text=muted] at (4.6,6.0)
+    {Leads development, delivery and technical execution of every project.};
+  \node[anchor=west,font=\fontsize{18}{22}\selectfont,text=ink] at (4.6,4.0)
+    {\textcolor{navy}{\faPhone}\enspace +91 73037 63053};
+  % contact panel
+  \softcard{18.2}{3.2}{14.2}{11.8}{0.6cm}
+  \begin{scope}
+    \clip[rounded corners=0.6cm] (18.2,3.2) rectangle (32.4,15.0);
+    \node[anchor=south west,inner sep=0] at (18.2,8.8) {\includegraphics[width=14.2cm,height=6.17cm]{images/contact.png}};
+  \end{scope}
+  \node[anchor=north west,font=\fontsize{17}{24}\selectfont,text=ink,align=left] at (18.8,8.3) {%
+    \textcolor{coral}{\faGlobe}\enspace\textbf{webdigigrow.com}\\[8pt]
+    \textcolor{teal}{\faEnvelope}\enspace info@webdigigrow.com\\[8pt]
+    \textcolor{teal}{\faEnvelope}\enspace webdigigrowsol@gmail.com\\[8pt]
+    \textcolor{coral}{\faMapMarker}\enspace Shiv Market, Ashok Vihar, New Delhi -- 110052};
+  % call to action
+  \fill[coral,rounded corners=0.6cm] (18.2,1.2) rectangle (32.4,2.6);
+  \node[font=\fontsize{18}{22}\selectfont\bfseries,text=white] at (25.3,1.9) {\faCalendarCheck\enspace Book a free consultation today};
+  \footer{11}
+\end{tikzpicture}
+
+\end{document}

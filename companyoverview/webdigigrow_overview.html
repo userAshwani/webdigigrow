@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebDigiGrow - Company Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* A4 portrait. Rebuild the PDF with: python build_pdf.py */
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --navy: #0B1B3F;
+    --indigo: #2643C9;
+    --teal: #0E9F92;
+    --amber: #F9B20B;
+    --coral: #F0583E;
+    --violet: #6D4AFF;
+    --ink: #141B2D;
+    --body: #334155;
+    --muted: #5B6880;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #D5DCE8; }
+  body { font-family: "Inter", Arial, sans-serif; color: var(--body); font-size: 10pt; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: "Poppins", "Inter", Arial, sans-serif; color: var(--ink); letter-spacing: -0.015em; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; margin: 0 auto 8mm; }
+  @media print { html, body { background: #fff; } .page { margin: 0; break-after: page; } }
+
+  /* yellow header and footer used on every inner page */
+  .band { height: 26mm; background: var(--amber); color: #fff; padding: 0 14mm;
+          display: flex; align-items: center; justify-content: space-between; }
+  .band img { height: 15mm; width: auto; display: block; }
+  .band .sec { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 11pt; letter-spacing: 0.12em;
+               text-transform: uppercase; color: #fff; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 12mm; background: var(--amber); color: #fff;
+          padding: 0 14mm; display: flex; justify-content: space-between; align-items: center;
+          font-size: 8.5pt; font-weight: 600; }
+  .foot img { height: 7mm; width: auto; display: block; }
+  .foot b { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 10pt; }
+
+  .body { padding: 9mm 14mm 0; }
+  .eyebrow { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 9pt; letter-spacing: 0.16em;
+             text-transform: uppercase; color: var(--c, var(--indigo)); }
+  h1 { font-size: 30pt; font-weight: 800; line-height: 1.08; margin-top: 2mm; }
+  h2 { font-size: 22pt; font-weight: 800; line-height: 1.15; margin-top: 2mm; }
+  h3 { font-size: 15pt; font-weight: 700; line-height: 1.2; }
+  .lead { font-size: 12pt; color: var(--ink); line-height: 1.55; margin-top: 4mm; font-weight: 500; }
+
+  /* ---------- COVER ---------- */
+  .cover { background: var(--navy); color: #fff; }
+  .cover .top { padding: 16mm 16mm 0; }
+  .logo-card { display: inline-block; background: #fff; border-radius: 5mm; padding: 3mm; }
+  .logo-card img { width: 38mm; height: 38mm; display: block; }
+  .cover h1 { color: #fff; font-size: 56pt; line-height: 0.98; margin-top: 16mm; font-weight: 800; }
+  .cover h1 span { color: var(--amber); display: block; }
+  .cover .tag { font-family: "Poppins", sans-serif; font-size: 16pt; font-weight: 600; margin-top: 6mm; color: #fff; }
+  .cover .sub { font-size: 11pt; color: #C7D2E6; margin-top: 4mm; width: 128mm; line-height: 1.6; }
+  .cover .art { position: absolute; left: 0; right: 0; bottom: 46mm; height: 118mm; }
+  .cover .art img { width: 100%; height: 100%; display: block; }
+  .cover .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 46mm; background: var(--amber);
+                padding: 9mm 16mm; display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 6mm; color: var(--navy); }
+  .cover .bar b { display: block; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 12pt; }
+  .cover .bar span { font-size: 9pt; font-weight: 500; }
+  .cover .bar small { display: block; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 8pt;
+                      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.5mm; }
+
+  /* ---------- ABOUT ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 7mm; }
+  .stat { border-radius: 4mm; padding: 5mm 6mm; color: #fff; background: var(--c); }
+  .stat .n { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 34pt; line-height: 1; }
+  .stat .l { font-size: 9.5pt; font-weight: 600; margin-top: 2mm; }
+  .fig { width: 100%; height: auto; display: block; border-radius: 4mm; margin-top: 7mm; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 6mm; }
+  .pillars h3 { font-size: 12pt; color: var(--c); }
+  .pillars p { font-size: 9.5pt; margin-top: 1.5mm; }
+
+  /* ---------- OVERVIEW ---------- */
+  .group { margin-top: 6mm; display: flex; align-items: baseline; gap: 3mm; }
+  .group h3 { font-size: 12pt; color: var(--c); }
+  .group span { font-size: 8.5pt; color: var(--muted); font-weight: 600; }
+  .grid4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 3mm; }
+  .tile { background: #F1F4F9; border-radius: 3.5mm; overflow: hidden; }
+  .tile img { width: 100%; height: auto; display: block; }
+  .tile div { padding: 2.2mm 2.6mm 2.8mm; }
+  .tile b { display: block; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 10pt; color: var(--ink); line-height: 1.25; }
+  .tile small { font-size: 8.5pt; color: var(--muted); }
+  .tile.cta { background: var(--navy); color: #fff; padding: 4mm; display: flex; flex-direction: column; justify-content: center; }
+  .tile.cta b { color: var(--amber); font-size: 10pt; }
+  .tile.cta small { color: #C7D2E6; font-size: 8pt; margin-top: 1.5mm; }
+  .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin-top: 3mm; }
+  .strip div { background: var(--c); color: #fff; border-radius: 3.5mm; padding: 4mm 3.2mm; min-height: 25mm; }
+  .strip b { display: block; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 9pt; line-height: 1.25; }
+  .strip small { display: block; font-size: 7.8pt; margin-top: 1.5mm; opacity: 0.95; }
+
+  /* ---------- SERVICE PAGES: two columns, one demo each ---------- */
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 7mm; }
+  .svc img.demo { width: 100%; height: auto; display: block; border-radius: 3.5mm; border: 0; }
+  .svc-head { display: flex; align-items: flex-start; gap: 3mm; margin-top: 4mm; }
+  .num { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 10pt; color: #fff; background: var(--c);
+         min-width: 9mm; height: 9mm; border-radius: 2.5mm; display: flex; align-items: center; justify-content: center; }
+  .svc h3 { font-size: 13.5pt; line-height: 1.2; }
+  .svc p.desc { font-size: 10.5pt; color: var(--body); margin-top: 3mm; line-height: 1.55; }
+  .svc .k { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 8.5pt; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--c); margin-top: 6mm; }
+  .svc ul { list-style: none; margin-top: 2mm; }
+  .svc li { font-size: 10pt; padding: 1.8mm 0 1.8mm 5.5mm; position: relative; color: var(--ink); border-bottom: 0; }
+  .svc li::before { content: ""; position: absolute; left: 0; top: 2.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--c); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 1.5mm; }
+  .chips span { font-size: 9pt; font-weight: 700; padding: 1.3mm 3mm; border-radius: 1.6mm; background: var(--c); color: #fff; }
+  .ideal { font-size: 10pt; margin-top: 6mm; padding: 4mm; border-radius: 3mm; background: #F1F4F9; color: var(--body); }
+  .ideal b { color: var(--ink); }
+  .cta-strip { position: absolute; left: 14mm; right: 14mm; bottom: 20mm; background: var(--navy); color: #fff;
+               border-radius: 4mm; padding: 5mm 7mm; display: flex; justify-content: space-between; align-items: center; }
+  .cta-strip strong { font-family: "Poppins", sans-serif; font-size: 12pt; font-weight: 700; }
+  .cta-strip span { font-family: "Poppins", sans-serif; font-size: 11pt; font-weight: 700; color: var(--amber); }
+
+  /* ---------- WHY ---------- */
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .reason { background: var(--c); color: #fff; border-radius: 4mm; padding: 6mm; min-height: 46mm; }
+  .reason .k { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 26pt; line-height: 1; opacity: 0.92; }
+  .reason h3 { color: #fff; font-size: 13pt; margin-top: 3mm; }
+  .reason p { font-size: 9.5pt; margin-top: 2mm; }
+  .reason.light { color: var(--navy); }
+  .reason.light h3 { color: var(--navy); }
+  .promise { margin-top: 6mm; background: var(--navy); color: #fff; border-radius: 4mm; padding: 6mm 7mm;
+             font-family: "Poppins", sans-serif; font-size: 12pt; font-weight: 600; }
+  .promise b { color: var(--amber); }
+
+  /* ---------- CONTACT ---------- */
+  .hero-navy { background: var(--navy); color: #fff; padding: 14mm 14mm 0; height: 122mm; position: relative; }
+  .hero-navy h1 { color: #fff; font-size: 34pt; margin-top: 2mm; }
+  .hero-navy .fig2 { position: absolute; left: 0; right: 0; bottom: 0; width: 210mm; height: auto; display: block; }
+  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 7mm; }
+  .partner { background: var(--c); color: #fff; border-radius: 4mm; padding: 6mm; }
+  .partner .av { width: 14mm; height: 14mm; border-radius: 50%; background: #fff; color: var(--c);
+                 display: flex; align-items: center; justify-content: center; font-family: "Poppins", sans-serif;
+                 font-weight: 800; font-size: 12pt; }
+  .partner h3 { color: #fff; font-size: 15pt; margin-top: 3mm; }
+  .partner .role { font-size: 8.8pt; font-weight: 700; margin-top: 1mm; }
+  .partner p { font-size: 9.5pt; margin-top: 2.5mm; }
+  .partner .ph { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 13pt; margin-top: 4mm; }
+  .details { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .details div { background: #EEF2F8; border-radius: 3.5mm; padding: 4mm; font-size: 9pt; color: var(--ink); }
+  .details b { display: block; font-family: "Poppins", sans-serif; font-size: 8pt; letter-spacing: 0.12em;
+               text-transform: uppercase; color: var(--indigo); margin-bottom: 1.2mm; }
+  .cta { margin-top: 5mm; background: var(--amber); color: #fff; border-radius: 4mm; padding: 5mm 7mm;
+         display: flex; justify-content: space-between; align-items: center; font-family: "Poppins", sans-serif; }
+  .cta strong { font-size: 14pt; font-weight: 800; }
+  .cta span { font-size: 12pt; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="top">
+    <div class="logo-card"><img src="logo.jpg" alt="WebDigiGrow logo"></div>
+    <h1>Company<span>Overview</span></h1>
+    <div class="tag">Build Fast. Grow Smart.</div>
+    <div class="sub">A digital growth agency in New Delhi. We build websites, apps, CRM systems and the marketing that brings customers to them.</div>
+  </div>
+  <div class="art"><img src="svg/cover.svg" alt=""></div>
+  <div class="bar">
+    <div><small>Website</small><b>webdigigrow.com</b><span>Web, apps, CRM and marketing</span></div>
+    <div><small>Office</small><b>Ashok Vihar</b><span>Shiv Market, New Delhi 110052</span></div>
+    <div><small>Edition</small><b>2026</b><span>Company profile</span></div>
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section class="page" style="--c:var(--indigo)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">About us</div></div>
+  <div class="body">
+    <div class="eyebrow">Who we are</div>
+    <h1>A growth partner, not just a web vendor</h1>
+    <p class="lead">WebDigiGrow is a digital growth agency based in Delhi. For over four years we have helped startups,
+      local businesses and growing brands build fast, scalable and result-driven digital presences.</p>
+    <p style="margin-top:3mm">From the first line of code to the first qualified lead, engineering, marketing and design
+      work under one roof. You get one team, one plan and numbers you can track.</p>
+
+    <div class="stats">
+      <div class="stat" style="--c:var(--coral)"><div class="n">4+</div><div class="l">Years building for clients</div></div>
+      <div class="stat" style="--c:var(--teal)"><div class="n">12</div><div class="l">Services under one roof</div></div>
+      <div class="stat" style="--c:var(--violet)"><div class="n">2</div><div class="l">Co-founders, one team</div></div>
+    </div>
+
+    <img class="fig" src="svg/about.svg" alt="Growth dashboard illustration">
+
+    <div class="pillars">
+      <div style="--c:var(--teal)"><h3>Strategy first</h3><p>Every build starts with your goals, your customers and the numbers you want to move.</p></div>
+      <div style="--c:var(--indigo)"><h3>Built to scale</h3><p>Modern stacks such as Next.js, React and Node.js, so your product grows with the business.</p></div>
+      <div style="--c:var(--coral)"><h3>Support after launch</h3><p>Updates, fixes and a team that picks up the phone long after go-live.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>webdigigrow.com</span><b>02</b></div>
+</section>
+
+<!-- ============ 3. OVERVIEW ============ -->
+<section class="page" style="--c:var(--navy)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Services at a glance</div></div>
+  <div class="body">
+    <div class="eyebrow">What we do</div>
+    <h2>Twelve services, one accountable team</h2>
+
+    <div class="group" style="--c:var(--teal)"><h3>Development</h3><span>7 services</span></div>
+    <div class="grid4">
+      <div class="tile"><img src="images/demo_web.png" alt=""><div><b>Website Development</b><small>Next.js, React, Node.js</small></div></div>
+      <div class="tile"><img src="images/demo_mobile.png" alt=""><div><b>Mobile App Development</b><small>Android and iOS</small></div></div>
+      <div class="tile"><img src="images/demo_crm.png" alt=""><div><b>CRM &amp; ERP</b><small>Sales and operations</small></div></div>
+      <div class="tile"><img src="images/demo_custom.png" alt=""><div><b>Custom Software</b><small>Internal tools and portals</small></div></div>
+      <div class="tile"><img src="images/demo_ai.png" alt=""><div><b>AI &amp; ML Automation</b><small>Chatbots and workflows</small></div></div>
+      <div class="tile"><img src="images/demo_ecom.png" alt=""><div><b>E-Commerce</b><small>Stores and checkout</small></div></div>
+      <div class="tile"><img src="images/demo_api.png" alt=""><div><b>API Integration</b><small>Connected systems</small></div></div>
+      <div class="tile cta"><b>Not sure which one you need?</b><small>Book a free consultation and we will suggest the right route.</small></div>
+    </div>
+
+    <div class="group" style="--c:var(--coral)"><h3>Marketing &amp; design</h3><span>5 services</span></div>
+    <div class="strip">
+      <div style="--c:var(--coral)"><b>SEO Growth Systems</b><small>Rankings and local search</small></div>
+      <div style="--c:var(--coral)"><b>Performance Marketing</b><small>Ads and lead generation</small></div>
+      <div style="--c:var(--coral)"><b>Social Media Management</b><small>Content and community</small></div>
+      <div style="--c:var(--violet)"><b>Graphic Designing</b><small>Posters, creatives, collateral</small></div>
+      <div style="--c:var(--violet)"><b>Branding &amp; UI/UX</b><small>Identity and interfaces</small></div>
+    </div>
+  </div>
+  <div class="foot"><span>webdigigrow.com</span><b>03</b></div>
+</section>
+
+<!-- ============ 4-9. SERVICE PAGES: 2 services per page ============ -->
+<section class="page" style="--c:var(--teal)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Development</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 01 &ndash; 02</div>
+    <h2>Websites and mobile apps</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--teal)">
+        <img class="demo" src="images/demo_web.png" alt="Sample business website">
+        <div class="svc-head"><span class="num">01</span><h3>Website Development</h3></div>
+        <p class="desc">Fast, SEO-ready business websites and web platforms that turn visitors into enquiries.</p>
+        <div class="k">What's included</div>
+        <ul><li>Responsive pages for mobile, tablet and desktop</li><li>Enquiry forms and WhatsApp chat</li><li>Technical SEO and fast load times</li><li>Admin panel for content updates</li></ul>
+        <div class="k">Built with</div>
+        <div class="chips"><span>Next.js</span><span>React</span><span>Node.js</span><span>Tailwind</span></div>
+        <div class="ideal"><b>Ideal for:</b> startups, clinics, shops and service businesses.</div>
+      </div>
+      <div class="svc" style="--c:var(--violet)">
+        <img class="demo" src="images/demo_mobile.png" alt="Sample mobile app screens">
+        <div class="svc-head"><span class="num">02</span><h3>Mobile App Development</h3></div>
+        <p class="desc">Android and iOS apps from one codebase, with secure APIs and store-ready releases.</p>
+        <div class="k">What's included</div>
+        <ul><li>One codebase for Android and iOS</li><li>Login, payments and push notifications</li><li>Screens designed for daily use</li><li>Play Store and App Store submission</li></ul>
+        <div class="k">Built with</div>
+        <div class="chips"><span>React Native</span><span>Node.js</span></div>
+        <div class="ideal"><b>Ideal for:</b> brands that sell or book through an app.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>04</b></div>
+</section>
+
+<section class="page" style="--c:var(--indigo)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Business software</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 03 &ndash; 04</div>
+    <h2>Software that runs your business</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--indigo)">
+        <img class="demo" src="images/demo_crm.png" alt="Sample CRM pipeline">
+        <div class="svc-head"><span class="num">03</span><h3>CRM &amp; ERP Development</h3></div>
+        <p class="desc">Custom CRM and ERP software shaped around how your team sells, operates and reports.</p>
+        <div class="k">What's included</div>
+        <ul><li>Lead and deal pipeline</li><li>Role-based access and audit trails</li><li>Automated follow-ups and reminders</li><li>Dashboards and custom reports</li></ul>
+        <div class="k">Built with</div>
+        <div class="chips"><span>React</span><span>Node.js</span><span>MERN stack</span></div>
+        <div class="ideal"><b>Ideal for:</b> sales teams that have outgrown spreadsheets.</div>
+      </div>
+      <div class="svc" style="--c:var(--amber)">
+        <img class="demo" src="images/demo_custom.png" alt="Sample admin panel">
+        <div class="svc-head"><span class="num" style="color:var(--navy)">04</span><h3>Custom Software Development</h3></div>
+        <p class="desc">Enterprise-grade internal tools, portals and business platforms built for performance and security.</p>
+        <div class="k" style="color:#B7791F">What's included</div>
+        <ul><li>Internal tools and admin panels</li><li>Client and partner portals</li><li>Permissions for every user role</li><li>Integrations with existing systems</li></ul>
+        <div class="k" style="color:#B7791F">Built with</div>
+        <div class="chips"><span style="background:var(--amber);color:var(--navy)">React</span><span style="background:var(--amber);color:var(--navy)">Node.js</span><span style="background:var(--amber);color:var(--navy)">MERN stack</span></div>
+        <div class="ideal"><b>Ideal for:</b> businesses with unique internal workflows.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>05</b></div>
+</section>
+
+<section class="page" style="--c:var(--violet)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Automation &amp; commerce</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 05 &ndash; 06</div>
+    <h2>Automate the work, sell online</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--violet)">
+        <img class="demo" src="images/demo_ai.png" alt="Sample AI assistant">
+        <div class="svc-head"><span class="num">05</span><h3>AI &amp; ML Automation</h3></div>
+        <p class="desc">AI chatbots, document processing and workflow automation that remove repetitive manual work.</p>
+        <div class="k">What's included</div>
+        <ul><li>Chatbots for website and WhatsApp</li><li>Invoice and document extraction</li><li>Automated follow-ups and weekly reports</li><li>Smart routing of enquiries</li></ul>
+        <div class="ideal"><b>Ideal for:</b> teams that handle many enquiries, invoices or reports.</div>
+      </div>
+      <div class="svc" style="--c:var(--coral)">
+        <img class="demo" src="images/demo_ecom.png" alt="Sample online store">
+        <div class="svc-head"><span class="num">06</span><h3>E-Commerce Solutions</h3></div>
+        <p class="desc">Online stores and retail platforms with secure payments, inventory and order management.</p>
+        <div class="k">What's included</div>
+        <ul><li>Product catalogue and search</li><li>Secure checkout and payment gateways</li><li>Coupons, carts and order tracking</li><li>Inventory and stock alerts</li></ul>
+        <div class="k">Built with</div>
+        <div class="chips"><span>Next.js</span><span>Node.js</span><span>Razorpay</span></div>
+        <div class="ideal"><b>Ideal for:</b> shops and brands selling online in India.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>06</b></div>
+</section>
+
+<section class="page" style="--c:var(--navy)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Integration &amp; search</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 07 &ndash; 08</div>
+    <h2>Connected systems, higher rankings</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--navy)">
+        <img class="demo" src="images/demo_api.png" alt="Sample API integration">
+        <div class="svc-head"><span class="num">07</span><h3>API Integration</h3></div>
+        <p class="desc">Connect your website, apps and third-party systems so data flows reliably between them.</p>
+        <div class="k">What's included</div>
+        <ul><li>Payments, maps and CRM connections</li><li>Signed webhooks with automatic retries</li><li>Authentication and rate limiting</li><li>Monitoring and error alerts</li></ul>
+        <div class="ideal"><b>Ideal for:</b> businesses joining several tools into one flow.</div>
+      </div>
+      <div class="svc" style="--c:var(--teal)">
+        <img class="demo" src="images/demo_seo.png" alt="Sample SEO report">
+        <div class="svc-head"><span class="num">08</span><h3>SEO Growth Systems</h3></div>
+        <p class="desc">Technical SEO, on-page authority and local search visibility, so the right customers find you first.</p>
+        <div class="k">What's included</div>
+        <ul><li>Keyword and competitor research</li><li>Technical audits and speed fixes</li><li>Monthly content plan</li><li>Google Business and local search</li></ul>
+        <div class="ideal"><b>Ideal for:</b> businesses that want steady organic enquiries.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>07</b></div>
+</section>
+
+<section class="page" style="--c:var(--coral)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Marketing</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 09 &ndash; 10</div>
+    <h2>Campaigns that bring leads</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--coral)">
+        <img class="demo" src="images/demo_perf.png" alt="Sample ad dashboard">
+        <div class="svc-head"><span class="num">09</span><h3>Digital &amp; Performance Marketing</h3></div>
+        <p class="desc">Targeted campaigns engineered for qualified leads, stronger return on ad spend and a bigger share of your market.</p>
+        <div class="k">What's included</div>
+        <ul><li>Google and Meta ad campaigns</li><li>Landing pages built to convert</li><li>Conversion tracking</li><li>Weekly ROAS reporting</li></ul>
+        <div class="ideal"><b>Ideal for:</b> brands ready to scale paid enquiries.</div>
+      </div>
+      <div class="svc" style="--c:var(--violet)">
+        <img class="demo" src="images/demo_social.png" alt="Sample social media plan">
+        <div class="svc-head"><span class="num">10</span><h3>Social Media Management</h3></div>
+        <p class="desc">Consistent, on-brand content and community management that keeps your audience engaged month after month.</p>
+        <div class="k">What's included</div>
+        <ul><li>Monthly content calendar</li><li>Posts, reels and stories</li><li>Community replies</li><li>Monthly performance report</li></ul>
+        <div class="ideal"><b>Ideal for:</b> brands that want a steady, active presence.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>08</b></div>
+</section>
+
+<section class="page" style="--c:var(--violet)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Creative</div></div>
+  <div class="body">
+    <div class="eyebrow">Services 11 &ndash; 12</div>
+    <h2>Design that makes you memorable</h2>
+    <div class="cols2">
+      <div class="svc" style="--c:var(--coral)">
+        <img class="demo" src="images/demo_design.png" alt="Sample poster and social post">
+        <div class="svc-head"><span class="num">11</span><h3>Graphic Designing</h3></div>
+        <p class="desc">Posters, social creatives, presentations and marketing collateral that look sharp on every screen and every print run.</p>
+        <div class="k">What's included</div>
+        <ul><li>Social posts and banners</li><li>Posters and brochures</li><li>Presentations and decks</li><li>Print-ready and digital files</li></ul>
+        <div class="ideal"><b>Ideal for:</b> businesses that need consistent, sharp creatives.</div>
+      </div>
+      <div class="svc" style="--c:var(--teal)">
+        <img class="demo" src="images/demo_brand.png" alt="Sample brand board">
+        <div class="svc-head"><span class="num">12</span><h3>Branding &amp; UI/UX Design</h3></div>
+        <p class="desc">Logos, brand identity and user interfaces that give your business a strong, premium presence.</p>
+        <div class="k">What's included</div>
+        <ul><li>Logo and brand guidelines</li><li>Colour and type system</li><li>Website and app interface design</li><li>Clickable prototypes</li></ul>
+        <div class="ideal"><b>Ideal for:</b> new brands and businesses refreshing their identity.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-strip"><strong>Ready to start a project?</strong><span>+91 74179 58042</span></div>
+  <div class="foot"><span>webdigigrow.com</span><b>09</b></div>
+</section>
+
+<!-- ============ 10. WHY ============ -->
+<section class="page" style="--c:var(--coral)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Our edge</div></div>
+  <div class="body">
+    <div class="eyebrow">Why partner with us</div>
+    <h2>A clear process, honest pricing and support that lasts</h2>
+    <img class="fig" src="svg/why.svg" alt="Four-stage process illustration">
+    <div class="reasons">
+      <div class="reason" style="--c:var(--coral)"><div class="k">01</div><h3>Transparent pricing</h3><p>Clear quotes with no hidden costs. You know exactly what you pay for before work starts.</p></div>
+      <div class="reason" style="--c:var(--teal)"><div class="k">02</div><h3>Modern, scalable technology</h3><p>Built on today's best stacks, so your product can handle more customers and more features.</p></div>
+      <div class="reason" style="--c:var(--indigo)"><div class="k">03</div><h3>Dedicated post-launch support</h3><p>Maintenance, updates and a team that picks up the phone after your project goes live.</p></div>
+      <div class="reason light" style="--c:var(--amber)"><div class="k">04</div><h3>Fast, agile delivery</h3><p>Short sprints, quick turnarounds and regular progress updates, so you are never left guessing.</p></div>
+    </div>
+    <div class="promise">Our promise: <b>one accountable team</b> from the first meeting to the first qualified lead.</div>
+  </div>
+  <div class="foot"><span>webdigigrow.com</span><b>10</b></div>
+</section>
+
+<!-- ============ 11. CONTACT ============ -->
+<section class="page" style="--c:var(--indigo)">
+  <div class="band"><img src="images/logo_transparent.png" alt="WebDigiGrow"><div class="sec">Next steps</div></div>
+  <div class="hero-navy" style="margin-top:0">
+    <div class="eyebrow" style="color:var(--amber)">Let's talk</div>
+    <h1>Let's grow your business together</h1>
+    <img class="fig2" src="svg/contact.svg" alt="Delhi skyline illustration">
+  </div>
+  <div class="body" style="padding-top:6mm">
+    <div class="partners">
+      <div class="partner" style="--c:var(--coral)">
+        <div class="av">AK</div>
+        <h3>Ankit Karan</h3>
+        <div class="role">Co-Founder &amp; Director, Sales &amp; Client Relations</div>
+        <p>Your first point of contact for consultations, proposals and client meetings.</p>
+        <div class="ph">+91 74179 58042</div>
+      </div>
+      <div class="partner" style="--c:var(--indigo)">
+        <div class="av">AT</div>
+        <h3>Ashwani Tiwari</h3>
+        <div class="role">Co-Founder &amp; Director, Technology &amp; Operations</div>
+        <p>Leads development, delivery and technical execution of every project.</p>
+        <div class="ph">+91 73037 63053</div>
+      </div>
+    </div>
+    <div class="details">
+      <div><b>Website</b>webdigigrow.com</div>
+      <div><b>Email</b>info@webdigigrow.com<br>webdigigrowsol@gmail.com</div>
+      <div><b>Office</b>Shiv Market, Ashok Vihar<br>New Delhi 110052</div>
+    </div>
+    <div class="cta"><strong>Book a free consultation today</strong><span>+91 74179 58042</span></div>
+  </div>
+  <div class="foot"><span>webdigigrow.com</span><b>11</b></div>
+</section>
+
+</body>
+</html>
