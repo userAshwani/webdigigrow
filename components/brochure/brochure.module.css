@@ -73,7 +73,7 @@
   margin: 0;
 }
 
-/* header and footer bands */
+/* yellow header and footer bands, white text */
 .band {
   height: 26mm;
   background: var(--amber);
@@ -84,10 +84,20 @@
   justify-content: space-between;
 }
 
-.band img {
-  height: 15mm;
+.bandLogo {
+  background: #fff;
+  border-radius: 3mm;
+  padding: 1.4mm 2.6mm;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1.5mm 4mm rgba(11, 27, 63, 0.18);
+}
+
+.bandLogo img {
+  height: 14mm;
   width: auto;
   display: block;
+  border-radius: 1.5mm;
 }
 
 .bandSec {
@@ -95,6 +105,7 @@
   font-size: 11pt;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: #fff;
 }
 
 .foot {
@@ -122,6 +133,8 @@
   padding: 9mm 14mm 0;
   height: 259mm;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .eyebrow {
@@ -164,35 +177,65 @@
   margin-top: 3mm;
 }
 
-/* ---------- cover ---------- */
-.cover {
-  background: var(--navy);
+/* ---------- shared dark backdrop: dot grid + amber/indigo glow ---------- */
+.cover,
+.closing {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(249, 178, 11, 0.35), transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(38, 67, 201, 0.55), transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 6mm 6mm,
+    var(--navy);
   color: #fff;
 }
 
+.coverChart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.coverGlow {
+  display: none;
+}
+
+.edition {
+  display: block;
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-top: 8mm;
+}
+
+/* ---------- cover ---------- */
 .coverTop {
-  padding: 16mm 16mm 0;
+  position: relative;
+  padding: 14mm 16mm 0;
 }
 
 .logoCard {
   display: inline-block;
   background: #fff;
   border-radius: 5mm;
-  padding: 3mm;
+  padding: 2.5mm;
+  box-shadow: 0 3mm 10mm rgba(0, 0, 0, 0.3);
 }
 
 .logoCard img {
-  width: 38mm;
-  height: 38mm;
+  width: 30mm;
+  height: auto;
   display: block;
-  object-fit: contain;
+  border-radius: 2mm;
 }
 
 .cover h1 {
   color: #fff;
-  font-size: 56pt;
+  font-size: 50pt;
   line-height: 0.98;
-  margin-top: 16mm;
+  margin-top: 4mm;
   font-weight: 800;
 }
 
@@ -204,26 +247,51 @@
 .tag {
   font-size: 16pt;
   font-weight: 600;
-  margin-top: 6mm;
+  margin-top: 4mm;
   color: #fff;
 }
 
 .sub {
   font-size: 11pt;
   color: #c7d2e6;
-  margin-top: 4mm;
-  width: 128mm;
+  margin-top: 3mm;
+  width: 140mm;
   line-height: 1.6;
 }
 
-.coverArt {
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5mm;
+  margin-top: 6mm;
+}
+
+.pills span {
+  font-size: 8.5pt;
+  font-weight: 700;
+  padding: 1.6mm 3.6mm;
+  border-radius: 10mm;
+  border: 0.3mm solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.coverFrame {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 46mm;
+  left: 16mm;
+  right: 16mm;
+  top: 146mm;
+  height: 100mm;
+  border-radius: 6mm;
+  overflow: hidden;
+  box-shadow: 0 8mm 20mm rgba(0, 0, 0, 0.45);
+}
+
+.coverFrame img {
   width: 100%;
-  height: 118mm;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .coverBar {
@@ -231,9 +299,9 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 46mm;
+  height: 42mm;
   background: var(--amber);
-  padding: 9mm 16mm;
+  padding: 8mm 16mm;
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.8fr;
   gap: 6mm;
@@ -291,7 +359,7 @@
 
 .fig {
   width: 100%;
-  height: 74mm;
+  height: 70mm;
   object-fit: cover;
   display: block;
   border-radius: 4mm;
@@ -302,7 +370,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6mm;
-  margin-top: 6mm;
+  margin-top: 7mm;
 }
 
 .pillars > div {
@@ -316,8 +384,27 @@
 }
 
 .pillars p {
-  font-size: 9.5pt;
+  font-size: 10pt;
   margin-top: 1.5mm;
+}
+
+.quote {
+  margin-top: 5mm;
+  background: #f1f4f9;
+  border-radius: 4mm;
+  padding: 6mm 8mm;
+  font-size: 13pt;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.quote span {
+  color: var(--amber);
+  font-size: 30pt;
+  line-height: 0.5;
+  vertical-align: -0.4em;
+  margin-right: 1mm;
 }
 
 /* ---------- services overview ---------- */
@@ -339,7 +426,14 @@
   font-weight: 600;
 }
 
-.grid {
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.5mm;
+  margin-top: 3mm;
+}
+
+.grid3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4mm;
@@ -350,6 +444,7 @@
   background: #f1f4f9;
   border-radius: 3.5mm;
   overflow: hidden;
+  border-top: 1.2mm solid var(--c, var(--teal));
 }
 
 .tile img {
@@ -359,24 +454,23 @@
   display: block;
 }
 
-.tile div,
-.tile b,
-.tile small {
-  display: block;
+.tileText {
+  padding: 2.4mm 2.8mm 3mm;
 }
 
-.tile b {
-  padding: 2.2mm 2.6mm 0;
+.tileText b {
+  display: block;
   font-weight: 700;
-  font-size: 10pt;
+  font-size: 9.5pt;
   color: var(--ink);
   line-height: 1.25;
 }
 
-.tile small {
-  padding: 0.6mm 2.6mm 2.8mm;
-  font-size: 8.5pt;
+.tileText small {
+  display: block;
+  font-size: 8pt;
   color: var(--muted);
+  margin-top: 0.8mm;
 }
 
 .tileCta {
@@ -390,47 +484,17 @@
 
 .tileCta b {
   color: var(--amber);
-  font-size: 10pt;
-  padding: 0;
+  font-size: 11pt;
 }
 
 .tileCta small {
   color: #c7d2e6;
-  font-size: 8pt;
-  padding: 1.5mm 0 0;
-}
-
-.strip {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3mm;
-  margin-top: 3mm;
-}
-
-.strip > div {
-  background: var(--c);
-  color: #fff;
-  border-radius: 3.5mm;
-  padding: 4mm 3.2mm;
-  min-height: 22mm;
-}
-
-.strip b {
-  display: block;
-  font-weight: 700;
   font-size: 9pt;
-  line-height: 1.25;
-}
-
-.strip small {
-  display: block;
-  font-size: 7.8pt;
-  margin-top: 1.5mm;
-  opacity: 0.95;
+  margin-top: 2mm;
 }
 
 .ctaBar {
-  margin-top: 8mm;
+  margin-top: auto;
   background: var(--navy);
   color: #fff;
   border-radius: 4mm;
@@ -463,19 +527,24 @@
   min-width: 0;
 }
 
+.imgWrap {
+  border-radius: 3.5mm;
+  overflow: hidden;
+  box-shadow: 0 2mm 6mm rgba(11, 27, 63, 0.12);
+}
+
 .demo {
   width: 100%;
-  height: 52mm;
+  height: 84mm;
   object-fit: cover;
   display: block;
-  border-radius: 3.5mm;
 }
 
 .svcHead {
   display: flex;
   align-items: flex-start;
   gap: 3mm;
-  margin-top: 4mm;
+  margin-top: 5mm;
 }
 
 .num {
@@ -570,7 +639,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4mm;
-  margin-top: 6mm;
+  margin-top: 7mm;
 }
 
 .reason {
@@ -578,17 +647,17 @@
   color: #fff;
   border-radius: 4mm;
   padding: 6mm;
-  min-height: 46mm;
+  min-height: 52mm;
 }
 
 .reason h3 {
   color: #fff;
-  font-size: 13pt;
+  font-size: 14pt;
   margin-top: 3mm;
 }
 
 .reason p {
-  font-size: 9.5pt;
+  font-size: 10pt;
   margin-top: 2mm;
 }
 
@@ -605,7 +674,7 @@
 }
 
 .promise {
-  margin-top: 6mm;
+  margin-top: auto;
   background: var(--navy);
   color: #fff;
   border-radius: 4mm;
@@ -618,98 +687,99 @@
   color: var(--amber);
 }
 
-/* ---------- contact ---------- */
-.partners {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4mm;
-  margin-top: 7mm;
-}
-
-.partner {
-  background: var(--c);
-  color: #fff;
-  border-radius: 4mm;
-  padding: 6mm;
-}
-
-.partner h3 {
-  color: #fff;
-  font-size: 15pt;
-  margin-top: 3mm;
-}
-
-.partner p {
-  font-size: 9.5pt;
-  margin-top: 2.5mm;
-}
-
-.av {
-  width: 14mm;
-  height: 14mm;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--navy);
+/* ---------- last page ---------- */
+.closeBody {
+  position: relative;
+  padding: 0 14mm;
+  height: 259mm;
+  overflow: hidden;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+}
+
+.closeTop {
+  margin-top: 9mm;
+}
+
+.closing h2 {
+  color: #fff;
+  font-size: 30pt;
   font-weight: 800;
-  font-size: 12pt;
+  line-height: 1.1;
+  margin-top: 2mm;
 }
 
-.role {
-  font-size: 8.8pt;
-  font-weight: 700;
-  margin-top: 1mm;
+.closeTop p {
+  color: #c7d2e6;
+  font-size: 11.5pt;
+  margin-top: 3mm;
+  width: 160mm;
+  line-height: 1.6;
 }
 
-.ph {
-  font-weight: 700;
-  font-size: 13pt;
-  margin-top: 4mm;
+.closeFrame {
+  margin-top: 7mm;
+  border-radius: 6mm;
+  overflow: hidden;
+  height: 98mm;
+  box-shadow: 0 8mm 20mm rgba(0, 0, 0, 0.45);
 }
 
-.details {
-  margin-top: 5mm;
+.closeFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contactGrid {
+  margin-top: 8mm;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 4mm;
 }
 
-.details > div {
-  background: #eef2f8;
-  border-radius: 3.5mm;
-  padding: 4mm;
-  font-size: 9pt;
-  color: var(--ink);
+.contactGrid > div {
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.3mm solid rgba(255, 255, 255, 0.14);
+  border-radius: 4mm;
+  padding: 5mm;
 }
 
-.details b {
+.contactGrid b {
   display: block;
   font-size: 8pt;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--indigo);
-  margin-bottom: 1.2mm;
+  color: var(--amber);
+  margin-bottom: 2mm;
 }
 
-.cta {
-  margin-top: 5mm;
-  background: var(--amber);
+.contactGrid span {
+  display: block;
+  font-size: 10pt;
   color: #fff;
+  line-height: 1.5;
+}
+
+.closeCta {
+  margin-top: auto;
+  margin-bottom: 16mm;
+  background: var(--amber);
+  color: var(--navy);
   border-radius: 4mm;
-  padding: 5mm 7mm;
+  padding: 6mm 8mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.cta strong {
-  font-size: 14pt;
+.closeCta strong {
+  font-size: 15pt;
   font-weight: 800;
 }
 
-.cta span {
+.closeCta span {
   font-size: 12pt;
   font-weight: 700;
 }

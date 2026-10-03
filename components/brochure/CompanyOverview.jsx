@@ -2,8 +2,8 @@ import styles from './brochure.module.css';
 
 export const BROCHURE_PDF = '/downloads/webdigigrow-company-overview.pdf';
 
-const DARK_LOGO = '/assets/img/logo.jpg';
-const LIGHT_LOGO = '/assets/img/webdigigrow.png';
+// logo.jpg has a white background, so it sits in a white rounded badge on the yellow bands
+const LOGO = '/assets/img/logo.jpg';
 
 const services = {
   web: {
@@ -104,11 +104,15 @@ const pairTitles = ['Websites and mobile apps', 'Software that runs your busines
   'Connected systems, higher rankings', 'Campaigns that bring leads', 'Design that makes you memorable'];
 const pairKickers = ['Development', 'Business software', 'Automation & commerce', 'Integration & search', 'Marketing', 'Creative'];
 
+const devKeys = ['web', 'mobile', 'crm', 'custom', 'ai', 'ecom', 'api'];
+const marketKeys = [['seo', 'var(--coral)'], ['perf', 'var(--coral)'], ['social', 'var(--coral)'], ['design', 'var(--violet)'], ['brand', 'var(--violet)']];
+
+// Yellow header band (logo in a white rounded badge) and yellow footer band
 function Band({ section, page }) {
   return (
     <>
       <div className={styles.band}>
-        <img src={LIGHT_LOGO} alt="WebDigiGrow" />
+        <div className={styles.bandLogo}><img src={LOGO} alt="WebDigiGrow" /></div>
         <div className={styles.bandSec}>{section}</div>
       </div>
       <div className={styles.foot}>
@@ -122,7 +126,7 @@ function Band({ section, page }) {
 function Svc({ s, color }) {
   return (
     <div className={styles.svc} style={{ '--c': color }}>
-      <img className={styles.demo} src={s.img} alt={s.title} />
+      <div className={styles.imgWrap}><img className={styles.demo} src={s.img} alt={s.title} /></div>
       <div className={styles.svcHead}>
         <span className={styles.num}>{s.num}</span>
         <h3>{s.title}</h3>
@@ -143,13 +147,19 @@ function Svc({ s, color }) {
   );
 }
 
-export default function CompanyOverview() {
-  const tiles = ['web', 'mobile', 'crm', 'custom', 'ai', 'ecom', 'api'];
-  const strip = [
-    ['seo', 'var(--coral)'], ['perf', 'var(--coral)'], ['social', 'var(--coral)'],
-    ['design', 'var(--violet)'], ['brand', 'var(--violet)']
-  ];
+function Tile({ k }) {
+  return (
+    <div className={styles.tile}>
+      <img src={services[k].img} alt="" />
+      <div className={styles.tileText}>
+        <b>{services[k].title}</b>
+        <small>{shortLabel[k]}</small>
+      </div>
+    </div>
+  );
+}
 
+export default function CompanyOverview() {
   return (
     <div className={styles.wrap}>
       <div className={styles.topbar}>
@@ -159,13 +169,27 @@ export default function CompanyOverview() {
 
       {/* 1. COVER */}
       <section className={`${styles.sheet} ${styles.cover}`}>
+        <div className={styles.coverGlow} />
+        <svg className={styles.coverChart} viewBox="0 0 800 1123" aria-hidden="true">
+          <polyline points="0,900 120,840 230,860 340,760 450,700 560,600 670,520 800,380" fill="none" stroke="#F9B20B" strokeWidth="3" opacity="0.35" />
+          <polyline points="0,980 150,930 260,950 380,850 500,800 620,700 800,560" fill="none" stroke="#7FA0FF" strokeWidth="2" opacity="0.3" />
+          {[[120, 840], [340, 760], [560, 600], [800, 380]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r="7" fill="#F9B20B" opacity="0.5" />
+          ))}
+        </svg>
         <div className={styles.coverTop}>
-          <div className={styles.logoCard}><img src={DARK_LOGO} alt="WebDigiGrow logo" /></div>
+          <div className={styles.logoCard}><img src={LOGO} alt="WebDigiGrow logo" /></div>
+          <span className={styles.edition}>Company Profile 2026</span>
           <h1>Company<span>Overview</span></h1>
           <p className={styles.tag}>Build Fast. Grow Smart.</p>
-          <p className={styles.sub}>A digital growth agency in New Delhi. We build websites, apps, CRM systems and the marketing that brings customers to them.</p>
+          <p className={styles.sub}>A digital growth agency in New Delhi. We build websites, apps, CRM systems and the SEO and marketing that bring customers to them.</p>
+          <div className={styles.pills}>
+            <span>SEO</span><span>Web &amp; Apps</span><span>CRM</span><span>Automation</span><span>Marketing</span><span>Branding</span>
+          </div>
         </div>
-        <img className={styles.coverArt} src="/assets/img/webdigigrow-hero-slide-1.jpg" alt="" />
+        <div className={styles.coverFrame}>
+          <img src="/assets/img/webdigigrow-hero-slide-1.jpg" alt="Digital growth systems illustration" />
+        </div>
         <div className={styles.coverBar}>
           <div><small>Website</small><b>webdigigrow.com</b><span>Web, apps, CRM and marketing</span></div>
           <div><small>Office</small><b>Ashok Vihar</b><span>Shiv Market, New Delhi 110052</span></div>
@@ -192,6 +216,10 @@ export default function CompanyOverview() {
             <div style={{ '--c': 'var(--indigo)' }}><h3>Built to scale</h3><p>Modern stacks such as Next.js, React and Node.js, so your product grows with the business.</p></div>
             <div style={{ '--c': 'var(--coral)' }}><h3>Support after launch</h3><p>Updates, fixes and a team that picks up the phone long after go-live.</p></div>
           </div>
+          <div className={styles.quote}>
+            <span>&ldquo;</span>
+            We do not just build websites. We build growth engines that bring customers back.
+          </div>
         </div>
       </section>
 
@@ -202,25 +230,30 @@ export default function CompanyOverview() {
           <div className={styles.eyebrow}>What we do</div>
           <h2>Twelve services, one accountable team</h2>
           <div className={styles.group} style={{ '--c': 'var(--teal)' }}><h3>Development</h3><span>7 services</span></div>
-          <div className={styles.grid}>
-            {tiles.map((k) => (
-              <div className={styles.tile} key={k}>
-                <img src={services[k].img} alt="" />
-                <div><b>{services[k].title}</b><small>{shortLabel[k]}</small></div>
-              </div>
-            ))}
+          <div className={styles.grid4}>
+            {devKeys.map((k) => <Tile key={k} k={k} />)}
             <div className={`${styles.tile} ${styles.tileCta}`}>
               <b>Not sure which one you need?</b>
               <small>Book a free consultation and we will suggest the right route.</small>
             </div>
           </div>
           <div className={styles.group} style={{ '--c': 'var(--coral)' }}><h3>Marketing &amp; design</h3><span>5 services</span></div>
-          <div className={styles.strip}>
-            {strip.map(([k, c]) => (
-              <div key={k} style={{ '--c': c }}><b>{services[k].title}</b><small>{shortLabel[k]}</small></div>
+          <div className={styles.grid3}>
+            {marketKeys.map(([k, c]) => (
+              <div className={styles.tile} key={k} style={{ '--c': c }}>
+                <img src={services[k].img} alt="" />
+                <div className={styles.tileText}>
+                  <b style={{ color: c }}>{services[k].title}</b>
+                  <small>{shortLabel[k]}</small>
+                </div>
+              </div>
             ))}
+            <div className={`${styles.tile} ${styles.tileCta}`}>
+              <b>Free 30-minute consultation</b>
+              <small>Tell us your goal and we will map the right services for it.</small>
+            </div>
           </div>
-          <div className={styles.ctaBar}><b>Not sure which service you need?</b><span>Free 30-minute consultation</span></div>
+          <div className={styles.ctaBar}><b>Ready to grow? Let&apos;s plan your next step.</b><span>webdigigrow.com</span></div>
         </div>
       </section>
 
@@ -235,8 +268,8 @@ export default function CompanyOverview() {
               <Svc s={services[a]} color="var(--teal)" />
               <Svc s={services[b]} color="var(--violet)" />
             </div>
+            <div className={styles.ctaBar}><b>Ready to start a project?</b><span>webdigigrow.com</span></div>
           </div>
-          <div className={styles.ctaBar}><b>Ready to start a project?</b><span>+91 74179 58042</span></div>
         </section>
       ))}
 
@@ -257,35 +290,28 @@ export default function CompanyOverview() {
         </div>
       </section>
 
-      {/* 11. CONTACT */}
-      <section className={styles.sheet}>
+      {/* 11. CONTACT / LAST PAGE */}
+      <section className={`${styles.sheet} ${styles.closing}`}>
+        <div className={styles.coverGlow} />
         <Band section="Next steps" page="11" />
-        <div className={styles.body}>
-          <div className={styles.eyebrow}>Let&apos;s talk</div>
-          <h2>Let&apos;s grow your business together</h2>
-          <img className={styles.fig} src="/assets/img/webdigigrow-contact-growth.jpg" alt="Growth illustration" />
-          <div className={styles.partners}>
-            <div className={styles.partner} style={{ '--c': 'var(--coral)' }}>
-              <div className={styles.av}>AK</div>
-              <h3>Ankit Karan</h3>
-              <div className={styles.role}>Co-Founder &amp; Director, Sales &amp; Client Relations</div>
-              <p>Your first point of contact for consultations, proposals and client meetings.</p>
-              <div className={styles.ph}>+91 74179 58042</div>
-            </div>
-            <div className={styles.partner} style={{ '--c': 'var(--indigo)' }}>
-              <div className={styles.av}>AT</div>
-              <h3>Ashwani Tiwari</h3>
-              <div className={styles.role}>Co-Founder &amp; Director, Technology &amp; Operations</div>
-              <p>Leads development, delivery and technical execution of every project.</p>
-              <div className={styles.ph}>+91 73037 63053</div>
-            </div>
+        <div className={styles.closeBody}>
+          <div className={styles.closeTop}>
+            <span className={styles.edition}>Let&apos;s talk</span>
+            <h2>Let&apos;s grow your business together</h2>
+            <p>Share your goals with us and we will suggest the right website, app, CRM or marketing plan for your business.</p>
           </div>
-          <div className={styles.details}>
-            <div><b>Website</b>webdigigrow.com</div>
-            <div><b>Email</b>info@webdigigrow.com<br />webdigigrowsol@gmail.com</div>
-            <div><b>Office</b>Shiv Market, Ashok Vihar<br />New Delhi 110052</div>
+          <div className={styles.closeFrame}>
+            <img src="/assets/img/webdigigrow-service-seo.jpg" alt="SEO and growth illustration" />
           </div>
-          <div className={styles.cta}><strong>Book a free consultation today</strong><span>+91 74179 58042</span></div>
+          <div className={styles.contactGrid}>
+            <div><b>Website</b><span>webdigigrow.com</span></div>
+            <div><b>Email</b><span>info@webdigigrow.com</span><span>webdigigrowsol@gmail.com</span></div>
+            <div><b>Office</b><span>Shiv Market, Ashok Vihar</span><span>New Delhi 110052</span></div>
+          </div>
+          <div className={styles.closeCta}>
+            <strong>Book a free consultation today</strong>
+            <span>webdigigrow.com</span>
+          </div>
         </div>
       </section>
     </div>

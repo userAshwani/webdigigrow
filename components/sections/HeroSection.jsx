@@ -47,6 +47,15 @@ export default function HeroSection() {
                           <span />
                         </a>
                       </div>
+                      <div className="banner-one__btn-box">
+                        <a className="thm-btn" href="/company-overview">Company Overview
+                          <span />
+                          <span />
+                          <span />
+                          <span />
+                          <span />
+                        </a>
+                      </div>
                     </div>
                     {/*Banner Bottom Start */}
                     <div className="banner-one__slider-outer">

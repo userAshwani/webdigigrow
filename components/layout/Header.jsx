@@ -58,12 +58,6 @@ export default function Header() {
                 </li>
               </ul>
               <p className="main-menu__top-welcome-text">Websites, Apps, Automation &amp; Marketing That Scale Revenue</p>
-              <a
-                href="/company-overview"
-                style={{ marginLeft: 16, padding: '6px 14px', borderRadius: 6, background: '#F9B20B', color: '#0B1B3F', fontWeight: 700, fontSize: 13, whiteSpace: 'nowrap', textDecoration: 'none' }}
-              >
-                Company Overview
-              </a>
               <div className="main-menu__top-right">
                 <p className="main-menu__social-title">Connect:</p>
                 <div className="main-menu__social">
