@@ -1,0 +1,52 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Only one deployment runs at a time; a newer push waits instead of racing.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script_stop: true
+          command_timeout: 15m
+          script: |
+            set -e
+            cd /home/webdigigrow/htdocs/webdigigrow.com
+
+            # Load Node/PM2 for non-interactive shells (nvm users).
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+            echo "== Pulling latest main =="
+            git fetch origin main
+            git reset --hard origin/main
+
+            echo "== Installing dependencies =="
+            npm ci
+
+            echo "== Building Next.js =="
+            npm run build
+
+            echo "== Restarting PM2 process =="
+            pm2 restart webdigigrow --update-env
+            pm2 save
+
+            echo "== Deploy finished =="
+            pm2 status webdigigrow
