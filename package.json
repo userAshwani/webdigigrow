@@ -7,7 +7,8 @@
     "check:jsx": "node scripts/check-jsx-conversion.js",
     "build": "next build",
     "start": "next start -p 3003",
-    "lint": "next lint"
+    "lint": "next lint",
+    "brochure": "node scripts/generate-brochure.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",
