@@ -53,5 +53,21 @@ jobs:
             fi
             pm2 save
 
+            # Fail the deploy if the running site is not serving this build.
+            # A process owned by another user (or a stale one) keeps serving old
+            # HTML whose JS chunks no longer exist on disk, which breaks the page.
+            echo "== Health check =="
+            sleep 5
+            html=$(curl -fsS http://localhost:3003/) || { echo "Site is not responding on port 3003"; exit 1; }
+            for chunk in $(echo "$html" | grep -oE '/_next/static/chunks/[A-Za-z0-9_.-]+\.js' | sort -u); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3003$chunk")
+              if [ "$code" != "200" ]; then
+                echo "Stale build is being served: $chunk returned $code"
+                echo "Check 'pm2 list' as root and as $(whoami): only one PM2 should run webdigigrow."
+                exit 1
+              fi
+            done
+            echo "All page scripts load correctly"
+
             echo "== Deploy finished =="
             pm2 status webdigigrow
