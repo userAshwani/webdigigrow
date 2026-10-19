@@ -40,21 +40,18 @@ Confirm which is correct, then either:
 | `public/llms.txt` | Tells AI assistants (ChatGPT, Perplexity, Copilot) your name, contact details and services in one consistent block. |
 | Footer email was showing `info@webdigigrow.com` twice by mistake | Now correctly shows both `info@webdigigrow.com` and `webdigigrowsol@gmail.com`. |
 
-**One thing I need from you:** `data/business.js` has a blank `googleMapsUrl`
-and placeholder opening hours. Section 3 below shows you exactly where to
-get the real values and where to paste them.
+**Still open:** `data/business.js` has your real Google Maps link now, but
+the opening hours are still a placeholder (section 3.6 below) — and the
+address mismatch flagged at the top of this file isn't resolved yet.
 
 ---
 
-## 2. Get your Google Business Profile link (2 minutes)
+## 2. Google Business Profile link — ✅ done
 
-1. Search "WebDigiGrow" on Google, or open [Google Business Profile Manager](https://business.google.com/).
-2. Open your profile → **Share** (or the three-dot menu) → copy the link it gives you.
-3. Open `data/business.js` in the project and paste it in:
-   ```js
-   googleMapsUrl: "https://g.page/your-real-link-here",
-   ```
-4. Tell me once it's in, or paste it to me directly and I'll add it and redeploy.
+`data/business.js` now has your real link
+(`https://share.google/v1S4IihhSCKWy47F9`), already live in the footer,
+the Contact page card, and the website's structured data. Nothing further
+needed here.
 
 ---
 
