@@ -59,10 +59,6 @@ export default function SidebarWidget() {
                           <a href="tel:+917303763053">+91 7303763053</a>
                         </li>
                         <li>
-                          <span className="icon-phone-call-1" />
-                          <a href="tel:+917417958042">+91 7417958042</a>
-                        </li>
-                        <li>
                           <span className="icon-email-1" />
                           <a href="mailto:info@webdigigrow.com">info@webdigigrow.com</a>
                         </li>

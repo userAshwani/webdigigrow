@@ -44,8 +44,7 @@ export default function Header() {
                     <i className="icon-phone-call-1" />
                   </div>
                   <div className="text">
-                    <p><a href="tel:+917303763053">+91 7303763053</a>, <a href="tel:+917417958042">+91
-                        7417958042</a></p>
+                    <p><a href="tel:+917303763053">+91 7303763053</a></p>
                   </div>
                 </li>
                 <li>
@@ -100,21 +99,8 @@ export default function Header() {
                         </li>
                       </ul>
                     </li>
-                    <li className="dropdown">
-                      <a href="/projects">Industries</a>
-                      <ul className="shadow-box">
-                        <li><a href="/projects">Healthcare &amp; Pharma</a></li>
-                        <li><a href="/projects">Retail &amp; Ecommerce</a></li>
-                        <li><a href="/projects">Education &amp; Learning</a></li>
-                        <li><a href="/projects">Real Estate</a></li>
-                        <li><a href="/projects">B2B Services</a></li>
-                      </ul>
-                    </li>
                     <li className={isExact(pathname, "/projects") ? "current" : undefined}>
                       <a href="/projects">Portfolio</a>
-                    </li>
-                    <li className={isExact(pathname, "/faq") ? "current" : undefined}>
-                      <a href="/faq">Process</a>
                     </li>
                     <li className={isRouteGroup(pathname, ["/blog"]) ? "current" : undefined}>
                       <a href="/blog">Insights</a>
@@ -132,7 +118,7 @@ export default function Header() {
                     <div className="main-menu__call-content">
                       <p className="main-menu__call-sub-title">Talk to Expert</p>
                       <h5 className="main-menu__call-number"><a href="tel:+917303763053">+91
-                          7303763053</a><span> / </span><a href="tel:+917417958042">7417958042</a>
+                          7303763053</a>
                       </h5>
                     </div>
                   </div>

@@ -4,11 +4,9 @@ import HeroSection from '@/components/sections/HeroSection';
 import AboutOneSection from '@/components/sections/AboutOneSection';
 import SlidingTextOneSection from '@/components/sections/SlidingTextOneSection';
 import ServicesOneSection from '@/components/sections/ServicesOneSection';
-import BrandOneSection from '@/components/sections/BrandOneSection';
 import PortfolioOneSection from '@/components/sections/PortfolioOneSection';
 import WhyChooseOneSection from '@/components/sections/WhyChooseOneSection';
 import CounterOneSection from '@/components/sections/CounterOneSection';
-import TestimonialOneSection from '@/components/sections/TestimonialOneSection';
 import CapabilitiesOneSection from '@/components/sections/CapabilitiesOneSection';
 import ProcessOneSection from '@/components/sections/ProcessOneSection';
 import FaqOneSection from '@/components/sections/FaqOneSection';
@@ -26,11 +24,9 @@ export default function Home() {
         <AboutOneSection />
         <SlidingTextOneSection />
         <ServicesOneSection />
-        <BrandOneSection />
         <PortfolioOneSection />
         <WhyChooseOneSection />
         <CounterOneSection />
-        <TestimonialOneSection />
         <CapabilitiesOneSection />
         <ProcessOneSection />
         <FaqOneSection />

@@ -29,8 +29,7 @@ export default function FaqOneSection() {
                       <a href="https://twitter.com/webdigigrow" target="_blank" rel="noopener noreferrer"><span className="fab fa-twitter" /></a>
                     </div>
                     <div className="faq-one__contact-number">
-                      <a href="tel:+917303763053">+91 7303763053</a><br />
-                      <a href="tel:+917417958042">+91 7417958042</a>
+                      <a href="tel:+917303763053">+91 7303763053</a>
                     </div>
                     <div className="faq-one__contact-btn">
                       <a className="thm-btn" href="/contact">Shoot a Direct Call

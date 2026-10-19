@@ -30,10 +30,10 @@ export default function Footer() {
                       <ul className="footer-widget__links-list list-unstyled">
                         <li><span className="far fa-angle-right" /><a href="/about">About Us</a>
                         </li>
-                        <li><span className="far fa-angle-right" /><a href="/about">Skills &amp;
-                            Expertise</a></li>
                         <li><span className="far fa-angle-right" /><a href="/projects">Our
                             Portfolio</a>
+                        </li>
+                        <li><span className="far fa-angle-right" /><a href="/blog">Insights</a>
                         </li>
                         <li><span className="far fa-angle-right" /><a href="/faq">Help &amp; FAQs</a>
                         </li>
@@ -44,7 +44,7 @@ export default function Footer() {
                   </div>
                   <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
                     <div className="footer-widget__services">
-                      <h4 className="footer-widget__title">Industries &amp; Services</h4>
+                      <h4 className="footer-widget__title">Services</h4>
                       <ul className="footer-widget__links-list list-unstyled">
                         <li><span className="far fa-angle-right" /><a href="/website-development">Web Development</a></li>
                         <li><span className="far fa-angle-right" /><a href="/app-development">App Development</a></li>
@@ -52,7 +52,7 @@ export default function Footer() {
                             Automation</a></li>
                         <li><span className="far fa-angle-right" /><a href="/ai-ml-automation">AI &amp; ML Automation</a></li>
                         <li><span className="far fa-angle-right" /><a href="/digital-marketing-seo">Digital Marketing</a></li>
-                        <li><span className="far fa-angle-right" /><a href="/branding-design">Healthcare &amp; Branding</a></li>
+                        <li><span className="far fa-angle-right" /><a href="/branding-design">Branding &amp; Design</a></li>
                       </ul>
                     </div>
                   </div>
@@ -72,8 +72,7 @@ export default function Footer() {
                             <span className="icon-phone-call" />
                           </div>
                           <p>
-                            <a href="tel:+917303763053">+91 7303763053</a><br />
-                            <a href="tel:+917417958042">+91 7417958042</a>
+                            <a href="tel:+917303763053">+91 7303763053</a>
                           </p>
                         </li>
                         <li>
@@ -102,8 +101,6 @@ export default function Footer() {
                     </div>
                     <div className="site-footer__bottom-menu-box">
                       <ul className="list-unstyled site-footer__bottom-menu">
-                        <li><a href="/terms-of-service">Terms of Service</a></li>
-                        <li><a href="/privacy-policy">Privacy Policy</a></li>
                         <li><a href="/contact">Support</a></li>
                       </ul>
                     </div>

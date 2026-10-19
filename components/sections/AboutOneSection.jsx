@@ -26,10 +26,9 @@ export default function AboutOneSection() {
                         </div>
                         <div className="about-one__satisfied-count-box">
                           <div className="about-one__satisfied-count">
-                            <h3 className="odometer" data-count={650}>00</h3>
-                            <span>+</span>
+                            <h3 className="odometer" data-count={2}>00</h3>
                           </div>
-                          <p className="about-one__satisfied-count-text">Satisfied Clients</p>
+                          <p className="about-one__satisfied-count-text">Co-Founders, One Team</p>
                         </div>
                       </div>
                       <div className="about-one__satisfied-box-shape" />

@@ -85,10 +85,10 @@ export default function HeroSection() {
                         </ul>
                         <div className="banner-one__happy-customer-count-box">
                           <div className="banner-one__happy-customer-count-box-inner count-box">
-                            <p className="count-text" data-stop={2000} data-speed={3000}>00</p>
+                            <p className="count-text" data-stop={4} data-speed={1500}>00</p>
                             <span>+</span>
                           </div>
-                          <p className="banner-one__happy-customer-text">Growth Partners</p>
+                          <p className="banner-one__happy-customer-text">Years Building Digital Products</p>
                         </div>
                       </div>
                       <div className="banner-one__slider">

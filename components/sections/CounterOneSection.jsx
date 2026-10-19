@@ -28,65 +28,47 @@ export default function CounterOneSection() {
             <div className="counter-one__bottom">
               <div className="row">
                 {/* Counter One Single Start */}
-                <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
-                  <div className="counter-one__single">
-                    <div className="counter-one__icon">
-                      <span className="icon-project-complecte" />
-                    </div>
-                    <div className="counter-one__content">
-                      <div className="counter-one__count-box">
-                        <h3 className="odometer" data-count={300}>00</h3>
-                        <span>+</span>
-                      </div>
-                      <p className="counter-one__text">Digital Projects</p>
-                    </div>
-                  </div>
-                </div>
-                {/* Counter One Single End */}
-                {/* Counter One Single Start */}
-                <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
-                  <div className="counter-one__single">
-                    <div className="counter-one__icon">
-                      <span className="icon-happy-coustomers" />
-                    </div>
-                    <div className="counter-one__content">
-                      <div className="counter-one__count-box">
-                        <h3 className="odometer" data-count={120}>00</h3>
-                        <span>+</span>
-                      </div>
-                      <p className="counter-one__text">Business Clients</p>
-                    </div>
-                  </div>
-                </div>
-                {/* Counter One Single End */}
-                {/* Counter One Single Start */}
-                <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="100ms">
+                <div className="col-xl-4 col-lg-4 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
                   <div className="counter-one__single">
                     <div className="counter-one__icon">
                       <span className="icon-it--consultancy" />
                     </div>
                     <div className="counter-one__content">
                       <div className="counter-one__count-box">
-                        <h3 className="odometer" data-count={40}>00</h3>
+                        <h3 className="odometer" data-count={4}>00</h3>
                         <span>+</span>
                       </div>
-                      <p className="counter-one__text">Industries Served</p>
+                      <p className="counter-one__text">Years in Business</p>
                     </div>
                   </div>
                 </div>
                 {/* Counter One Single End */}
                 {/* Counter One Single Start */}
-                <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="200ms">
+                <div className="col-xl-4 col-lg-4 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
                   <div className="counter-one__single">
                     <div className="counter-one__icon">
-                      <span className="icon-meeting" />
+                      <span className="icon-project-complecte" />
                     </div>
                     <div className="counter-one__content">
                       <div className="counter-one__count-box">
-                        <h3 className="odometer" data-count={6}>00</h3>
-                        <span>+</span>
+                        <h3 className="odometer" data-count={12}>00</h3>
                       </div>
-                      <p className="counter-one__text">Years Experience</p>
+                      <p className="counter-one__text">Core Services</p>
+                    </div>
+                  </div>
+                </div>
+                {/* Counter One Single End */}
+                {/* Counter One Single Start */}
+                <div className="col-xl-4 col-lg-4 col-md-6 wow fadeInRight" data-wow-delay="100ms">
+                  <div className="counter-one__single">
+                    <div className="counter-one__icon">
+                      <span className="icon-happy-coustomers" />
+                    </div>
+                    <div className="counter-one__content">
+                      <div className="counter-one__count-box">
+                        <h3 className="odometer" data-count={2}>00</h3>
+                      </div>
+                      <p className="counter-one__text">Co-Founders, One Team</p>
                     </div>
                   </div>
                 </div>

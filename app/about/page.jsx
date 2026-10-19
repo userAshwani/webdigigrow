@@ -1,11 +1,9 @@
 import PageHeader from '@/components/common/PageHeader';
 import PageShell from '@/components/layout/PageShell';
 import AboutOneSection from '@/components/sections/AboutOneSection';
-import BrandOneSection from '@/components/sections/BrandOneSection';
 import CounterOneSection from '@/components/sections/CounterOneSection';
 import CTAOneSection from '@/components/sections/CTAOneSection';
 import ProcessOneSection from '@/components/sections/ProcessOneSection';
-import TestimonialOneSection from '@/components/sections/TestimonialOneSection';
 
 export const metadata = {
   title: 'About WebDigiGrow | Software, Marketing & Healthcare Branding',
@@ -20,8 +18,6 @@ export default function AboutPage() {
       <AboutOneSection />
       <CounterOneSection />
       <ProcessOneSection />
-      <TestimonialOneSection />
-      <BrandOneSection />
       <CTAOneSection />
     </PageShell>
   );

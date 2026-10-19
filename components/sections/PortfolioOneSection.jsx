@@ -37,7 +37,7 @@ export default function PortfolioOneSection() {
                     </div>
                     <div className="portfolio-one__content">
                       <div className="portfolio-one__content-box">
-                        <h3><a href="/project-details">Social Media Marketing</a></h3>
+                        <h3><a href="/projects">Social Media Marketing</a></h3>
                         <p>Consulting</p>
                       </div>
                       <div className="portfolio-one__icon-box">
@@ -55,7 +55,7 @@ export default function PortfolioOneSection() {
                     </div>
                     <div className="portfolio-one__content">
                       <div className="portfolio-one__content-box">
-                        <h3><a href="/project-details">Expanding Horizons</a></h3>
+                        <h3><a href="/projects">Expanding Horizons</a></h3>
                         <p>Company</p>
                       </div>
                       <div className="portfolio-one__icon-box">
@@ -73,7 +73,7 @@ export default function PortfolioOneSection() {
                     </div>
                     <div className="portfolio-one__content">
                       <div className="portfolio-one__content-box">
-                        <h3><a href="/project-details">Invest with Confidence</a></h3>
+                        <h3><a href="/projects">Invest with Confidence</a></h3>
                         <p>Consulting</p>
                       </div>
                       <div className="portfolio-one__icon-box">
@@ -91,7 +91,7 @@ export default function PortfolioOneSection() {
                     </div>
                     <div className="portfolio-one__content">
                       <div className="portfolio-one__content-box">
-                        <h3><a href="/project-details">Business Development</a></h3>
+                        <h3><a href="/projects">Business Development</a></h3>
                         <p>Consulting</p>
                       </div>
                       <div className="portfolio-one__icon-box">

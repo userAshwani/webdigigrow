@@ -21,10 +21,6 @@ export default function MobileNav() {
                 <i className="fas fa-phone" />
                 <a href="tel:+917303763053">+91 7303763053</a>
               </li>
-              <li>
-                <i className="fas fa-phone" />
-                <a href="tel:+917417958042">+91 7417958042</a>
-              </li>
             </ul>{/* /.mobile-nav__contact */}
             <div className="mobile-nav__top">
               <div className="mobile-nav__social">
