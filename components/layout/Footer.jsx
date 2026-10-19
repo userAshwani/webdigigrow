@@ -1,3 +1,5 @@
+import FindUsOnGoogle from '@/components/common/FindUsOnGoogle';
+
 export default function Footer() {
   return (
     <>
@@ -81,7 +83,15 @@ export default function Footer() {
                           </div>
                           <p>
                             <a href="mailto:info@webdigigrow.com">info@webdigigrow.com</a><br />
-                            <a href="mailto:info@webdigigrow.com">info@webdigigrow.com</a>
+                            <a href="mailto:webdigigrowsol@gmail.com">webdigigrowsol@gmail.com</a>
+                          </p>
+                        </li>
+                        <li>
+                          <div className="icon">
+                            <i className="fab fa-google" />
+                          </div>
+                          <p>
+                            <FindUsOnGoogle compact />
                           </p>
                         </li>
                       </ul>

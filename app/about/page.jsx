@@ -6,9 +6,9 @@ import CTAOneSection from '@/components/sections/CTAOneSection';
 import ProcessOneSection from '@/components/sections/ProcessOneSection';
 
 export const metadata = {
-  title: 'About WebDigiGrow | Software, Marketing & Healthcare Branding',
+  title: 'About WebDigiGrow | Digital Growth Agency in Delhi',
   description:
-    'Learn about WebDigiGrow, an enterprise software and digital marketing agency building websites, apps, CRM systems, automation, SEO and healthcare branding.'
+    'Learn about WebDigiGrow, a Delhi-based digital growth agency building websites, apps, CRM systems, automation, SEO, digital marketing and branding.'
 };
 
 export default function AboutPage() {

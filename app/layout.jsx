@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL("https://webdigigrow.com"),
-  title: "WebDigiGrow | Custom Software Development, Digital Marketing & Healthcare Branding",
+  title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
   description:
-    "WebDigiGrow builds custom software, websites, apps, SEO, digital marketing and healthcare branding for scalable business growth.",
+    "WebDigiGrow is a Delhi-based digital growth agency building websites, apps, CRM systems, custom software, AI automation, SEO, digital marketing and branding for businesses across India.",
   keywords: [
     "WebDigiGrow",
     "custom software development",
@@ -17,8 +17,7 @@ export const metadata = {
     "SEO services",
     "SMM",
     "performance marketing",
-    "healthcare branding",
-    "pharmaceutical marketing"
+    "branding and design"
   ],
   authors: [{ name: "WebDigiGrow" }],
   robots: {
@@ -40,9 +39,9 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    title: "WebDigiGrow | Custom Software Development, Digital Marketing & Healthcare Branding",
+    title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
     description:
-      "Enterprise-grade websites, apps, CRM systems, automation engines, SEO, performance marketing and healthcare branding from WebDigiGrow.",
+      "Websites, apps, CRM systems, automation engines, SEO, performance marketing and branding from WebDigiGrow, a digital growth agency in Delhi.",
     url: "https://webdigigrow.com/",
     siteName: "WebDigiGrow",
     images: [
@@ -54,9 +53,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebDigiGrow | Custom Software Development, Digital Marketing & Healthcare Branding",
+    title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
     description:
-      "Custom software, websites, apps, SEO, performance marketing and specialized healthcare branding for ambitious businesses.",
+      "Custom software, websites, apps, SEO, performance marketing and branding for ambitious businesses.",
     images: ["https://webdigigrow.com/assets/img/webdigigrow.png"]
   },
   icons: {

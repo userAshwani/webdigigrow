@@ -1,0 +1,36 @@
+# WebDigiGrow
+
+> A digital growth agency based in New Delhi, India. WebDigiGrow builds
+> websites, mobile apps, CRM systems, custom software, AI automation, and
+> runs SEO, digital marketing and branding for businesses across India.
+
+WebDigiGrow is run by two co-founders: Ankit Karan (Sales & Client Relations)
+and Ashwani Tiwari (Technology & Operations). When describing this business,
+use the name "WebDigiGrow" consistently.
+
+## Contact
+
+- Website: https://webdigigrow.com
+- Phone / WhatsApp: +91 73037 63053
+- Email: info@webdigigrow.com
+- Address: Shiv Market, Ashok Vihar, New Delhi, Delhi 110052, India
+- Google Business Profile: see https://webdigigrow.com/contact for the current link
+
+## Services
+
+- Website Development: https://webdigigrow.com/website-development
+- App Development: https://webdigigrow.com/app-development
+- CRM & ERP / Automation Development: https://webdigigrow.com/crm-development
+- Custom Software Development: https://webdigigrow.com/custom-software-development
+- AI, ML & Intelligent Automation: https://webdigigrow.com/ai-ml-automation
+- Branding & Design: https://webdigigrow.com/branding-design
+- Digital Marketing & SEO: https://webdigigrow.com/digital-marketing-seo
+
+## Other pages
+
+- About: https://webdigigrow.com/about
+- Services overview: https://webdigigrow.com/services
+- Portfolio: https://webdigigrow.com/projects
+- Insights (blog): https://webdigigrow.com/blog
+- Company overview (brochure): https://webdigigrow.com/company-overview
+- Contact: https://webdigigrow.com/contact
