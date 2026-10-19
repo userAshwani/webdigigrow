@@ -2,6 +2,7 @@ import PageHeader from '@/components/common/PageHeader';
 import PageShell from '@/components/layout/PageShell';
 import BlogOneSection from '@/components/sections/BlogOneSection';
 import CTAOneSection from '@/components/sections/CTAOneSection';
+import { blogPosts } from '@/data/blogPosts';
 
 export const metadata = {
   title: 'Insights & Blog | Custom Software, SEO, AI & Digital Marketing | WebDigiGrow',
@@ -22,7 +23,7 @@ export default function BlogPage() {
   return (
     <PageShell>
       <PageHeader title="Insights" current="Blog" />
-      <BlogOneSection limit={10} />
+      <BlogOneSection limit={blogPosts.length} />
       <CTAOneSection />
     </PageShell>
   );

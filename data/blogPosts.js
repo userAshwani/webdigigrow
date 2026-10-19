@@ -1,4 +1,6 @@
-export const blogPosts = [
+import { recentPosts } from './blogPostsRecent.js';
+
+const earlierPosts = [
   {
     slug: 'custom-software-development-india',
     title: 'Why Indian Businesses Are Choosing Custom Software Over Off-the-Shelf Tools',
@@ -7,7 +9,7 @@ export const blogPosts = [
     tag: 'Software',
     date: '12 Sep 2026',
     dateShort: '12 Sep',
-    image: '/assets/img/webdigigrow-blog-software.jpg',
+    image: '/assets/img/blog/custom-software-development-india.png',
     imageAlt: 'Custom software development for Indian businesses',
     excerpt:
       'Off-the-shelf tools save time upfront but cost more in the long run through workarounds, limitations and team frustration. Here is why growing Indian businesses are investing in custom software that fits their actual workflow.',
@@ -60,7 +62,7 @@ export const blogPosts = [
     tag: 'SEO',
     date: '05 Sep 2026',
     dateShort: '05 Sep',
-    image: '/assets/img/webdigigrow-blog-seo.jpg',
+    image: '/assets/img/blog/seo-strategy-india-2026.png',
     imageAlt: 'SEO strategy for Indian businesses 2026',
     excerpt:
       'Google ranking in India has changed significantly in the last two years. Here is what actually works in 2026 — technical foundations, content authority, Core Web Vitals and local SEO signals.',
@@ -109,7 +111,7 @@ export const blogPosts = [
     tag: 'Branding',
     date: '20 Aug 2026',
     dateShort: '20 Aug',
-    image: '/assets/img/webdigigrow-blog-healthcare.jpg',
+    image: '/assets/img/blog/healthcare-branding-india.png',
     imageAlt: 'Healthcare and pharmaceutical branding in India',
     excerpt:
       'Pharmaceutical companies, clinics and healthcare brands in India operate in a space where trust is the product. Here is how to build brand systems that communicate credibility in a regulated market.',
@@ -150,7 +152,7 @@ export const blogPosts = [
     tag: 'CRM',
     date: '10 Aug 2026',
     dateShort: '10 Aug',
-    image: '/assets/img/webdigigrow-blog-software.jpg',
+    image: '/assets/img/blog/crm-system-for-sales-team-india.png',
     imageAlt: 'Custom CRM for Indian sales teams and operations',
     excerpt:
       'Most Indian sales teams run on WhatsApp chats, Excel sheets and memory. Here is how a purpose-built CRM eliminates missed follow-ups, improves reporting and grows revenue without growing the team.',
@@ -195,7 +197,7 @@ export const blogPosts = [
     tag: 'Development',
     date: '28 Jul 2026',
     dateShort: '28 Jul',
-    image: '/assets/img/webdigigrow-blog-seo.jpg',
+    image: '/assets/img/blog/next-js-website-development-india.png',
     imageAlt: 'Next.js website development for Indian businesses',
     excerpt:
       'Next.js gives Indian businesses the performance, SEO foundation and scalability that WordPress cannot match. Here is why forward-thinking companies are switching to Next.js for their core web presence.',
@@ -236,7 +238,7 @@ export const blogPosts = [
     tag: 'AI',
     date: '15 Jul 2026',
     dateShort: '15 Jul',
-    image: '/assets/img/webdigigrow-blog-software.jpg',
+    image: '/assets/img/blog/ai-automation-for-indian-sme.png',
     imageAlt: 'AI automation for Indian SMEs and growing businesses',
     excerpt:
       'AI is no longer only for large enterprises with dedicated data science teams. Here is how Indian SMEs can deploy intelligent automation, AI chatbots and ML-powered workflows right now.',
@@ -277,7 +279,7 @@ export const blogPosts = [
     tag: 'Marketing',
     date: '02 Jul 2026',
     dateShort: '02 Jul',
-    image: '/assets/img/webdigigrow-blog-seo.jpg',
+    image: '/assets/img/blog/digital-marketing-strategy-india.png',
     imageAlt: 'Digital marketing strategy for lead generation in India',
     excerpt:
       'Most Indian businesses run digital marketing campaigns that generate clicks but not customers. Here is how to build a strategy that connects ads, landing pages, CRM and analytics into a lead generation system.',
@@ -318,7 +320,7 @@ export const blogPosts = [
     tag: 'App Dev',
     date: '18 Jun 2026',
     dateShort: '18 Jun',
-    image: '/assets/img/webdigigrow-blog-software.jpg',
+    image: '/assets/img/blog/app-development-india-guide.png',
     imageAlt: 'App development for Indian businesses guide 2026',
     excerpt:
       'Thinking about building an app for your business? Here is what Indian businesses need to know about app types, technology choices, costs, timelines and how to avoid the most common mistakes.',
@@ -359,7 +361,7 @@ export const blogPosts = [
     tag: 'Website',
     date: '05 Jun 2026',
     dateShort: '05 Jun',
-    image: '/assets/img/webdigigrow-blog-seo.jpg',
+    image: '/assets/img/blog/website-development-cost-india.png',
     imageAlt: 'Website development cost in India 2026',
     excerpt:
       'Website costs in India vary from ₹15,000 to ₹15 lakh depending on technology, design and complexity. Here is an honest breakdown of what you actually get at each price point.',
@@ -400,7 +402,7 @@ export const blogPosts = [
     tag: 'E-Commerce',
     date: '20 May 2026',
     dateShort: '20 May',
-    image: '/assets/img/webdigigrow-blog-software.jpg',
+    image: '/assets/img/blog/ecommerce-website-development-india.png',
     imageAlt: 'Ecommerce website development for Indian businesses',
     excerpt:
       'Most Indian e-commerce stores have traffic but not sales. The problem is rarely the product — it is the store design, checkout flow, mobile experience and trust signals. Here is how to fix that.',
@@ -434,6 +436,9 @@ export const blogPosts = [
     metaDescription: 'Build an e-commerce store that actually converts in India. Mobile-first design, UPI integration, trust signals and SEO optimization from WebDigiGrow.'
   }
 ];
+
+// Newest first: recent posts, then earlier ones.
+export const blogPosts = [...recentPosts, ...earlierPosts];
 
 export const blogPostList = blogPosts;
 

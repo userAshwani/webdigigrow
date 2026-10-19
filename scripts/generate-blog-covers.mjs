@@ -1,0 +1,148 @@
+// Generates a 1200x630 cover image for every blog post (also used as the
+// social sharing image). Flat design in Chrome's colours, no gradients.
+//
+// Usage:  npm run blog-covers            (all posts)
+//         npm run blog-covers -- <slug>  (one post)
+// Output: public/assets/img/blog/<slug>.png
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { blogPosts } from '../data/blogPosts.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = path.join(root, 'public', 'assets', 'img', 'blog');
+const asset = (p) => pathToFileURL(path.join(root, 'public', p)).href;
+
+const CHROME = [
+  process.env.CHROME_PATH,
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium'
+].filter(Boolean).find((p) => existsSync(p));
+
+const BLUE = '#1A73E8';
+const RED = '#EA4335';
+const YELLOW = '#FBBC04';
+const GREEN = '#34A853';
+const ORANGE = '#E8710A';
+
+const CATEGORY_COLOR = {
+  Technology: BLUE,
+  Marketing: GREEN,
+  Business: RED,
+  Design: YELLOW,
+  Healthcare: ORANGE
+};
+
+// [main icon, chip icon, chip icon]; 'b:' prefix = brand icon
+const ICONS = {
+  'local-seo-google-business-profile-delhi': ['map-marker-alt', 'star', 'store'],
+  'core-web-vitals-website-speed': ['tachometer-alt', 'bolt', 'mobile-alt'],
+  'whatsapp-business-api-lead-automation': ['b:whatsapp', 'robot', 'user-plus'],
+  'react-native-vs-flutter-business-app': ['mobile-alt', 'b:react', 'code'],
+  'erp-software-for-manufacturing-sme': ['industry', 'boxes', 'chart-bar'],
+  'social-media-marketing-small-business-india': ['hashtag', 'b:instagram', 'heart'],
+  'google-ads-vs-meta-ads': ['bullhorn', 'b:google', 'b:facebook-f'],
+  'website-redesign-checklist': ['tasks', 'sync-alt', 'globe'],
+  'ui-ux-design-that-converts': ['mouse-pointer', 'pencil-ruler', 'check'],
+  'brand-identity-for-startups': ['palette', 'font', 'rocket'],
+  'landing-page-conversion-tips': ['bullseye', 'file-alt', 'arrow-up'],
+  'ai-chatbot-for-business-website': ['robot', 'comments', 'clock'],
+  'payment-gateway-crm-api-integration': ['plug', 'credit-card', 'database'],
+  'content-marketing-b2b-india': ['pen-nib', 'book-open', 'handshake'],
+  'technical-seo-checklist': ['search', 'sitemap', 'code'],
+  'ecommerce-product-page-seo': ['shopping-cart', 'tag', 'search'],
+  'how-to-choose-software-development-company': ['handshake', 'users', 'clipboard-check'],
+  'mobile-first-website-design': ['mobile-alt', 'hand-pointer', 'th-large'],
+  'website-maintenance-and-security': ['shield-alt', 'lock', 'server'],
+  'digital-transformation-traditional-business': ['chart-line', 'store', 'laptop'],
+  'custom-software-development-india': ['code', 'cogs', 'laptop-code'],
+  'seo-strategy-india-2026': ['search', 'chart-line', 'trophy'],
+  'healthcare-branding-india': ['heartbeat', 'clinic-medical', 'user-md'],
+  'crm-system-for-sales-team-india': ['users', 'funnel-dollar', 'phone'],
+  'next-js-website-development-india': ['globe', 'bolt', 'b:react'],
+  'ai-automation-for-indian-sme': ['robot', 'cogs', 'chart-pie'],
+  'digital-marketing-strategy-india': ['bullhorn', 'chart-pie', 'users'],
+  'app-development-india-guide': ['mobile-alt', 'b:android', 'b:apple'],
+  'website-development-cost-india': ['rupee-sign', 'globe', 'calculator'],
+  'ecommerce-website-development-india': ['shopping-bag', 'credit-card', 'truck']
+};
+
+const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function coverHtml(post) {
+  const color = CATEGORY_COLOR[post.category] || BLUE;
+  const onColor = color === YELLOW ? '#202124' : '#FFFFFF';
+  const others = [BLUE, RED, YELLOW, GREEN].filter((c) => c !== color);
+  const [main, chipA, chipB] = ICONS[post.slug] || ['lightbulb', 'chart-line', 'globe'];
+
+  return `<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${asset('assets/css/font-awesome-all.css')}">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#F8F9FA;font-family:Poppins,Arial,sans-serif;color:#202124;position:relative}
+.left{position:absolute;left:72px;top:64px;width:600px;height:502px;display:flex;flex-direction:column}
+.chip{align-self:flex-start;background:${color};color:${onColor};font-weight:600;font-size:20px;padding:8px 20px;border-radius:999px}
+h1{font-weight:800;font-size:56px;line-height:1.12;margin-top:26px;letter-spacing:-0.5px}
+.bars{display:flex;gap:8px;margin-top:28px}
+.bars span{width:44px;height:8px;border-radius:4px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:18px}
+.foot img{height:58px}
+.foot div{font-size:18px;color:#5F6368;font-weight:500;line-height:1.4}
+.foot b{color:#202124;font-weight:600}
+.panel{position:absolute;right:64px;top:64px;width:420px;height:502px;border-radius:40px;background:${color}}
+.dot{position:absolute;border-radius:50%}
+.big{position:absolute;left:100px;top:141px;width:220px;height:220px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.big i{font-size:104px;color:${color === YELLOW ? '#202124' : color}}
+.mini{position:absolute;width:104px;height:104px;border-radius:28px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(32,33,36,.18)}
+.mini i{font-size:46px}
+</style></head><body>
+<div class="left">
+  <div class="chip">${escape(post.category)} &middot; ${escape(post.tag)}</div>
+  <h1>${escape(post.shortTitle)}</h1>
+  <div class="bars"><span style="background:${BLUE}"></span><span style="background:${RED}"></span><span style="background:${YELLOW}"></span><span style="background:${GREEN}"></span></div>
+  <div class="foot">
+    <img src="${asset('assets/img/webdigigrow.png')}" alt="">
+    <div><b>webdigigrow.com/blog</b><br>${escape(post.date)}</div>
+  </div>
+</div>
+<div class="panel">
+  <div class="dot" style="width:120px;height:120px;right:-30px;top:-30px;background:${others[0]}"></div>
+  <div class="dot" style="width:46px;height:46px;left:40px;bottom:46px;background:${others[1]}"></div>
+  <div class="dot" style="width:22px;height:22px;right:70px;bottom:120px;background:#FFFFFF;opacity:.55"></div>
+  <div class="big"><i class="${icon(main)}"></i></div>
+  <div class="mini" style="left:-34px;top:70px"><i class="${icon(chipA)}" style="color:${others[1]}"></i></div>
+  <div class="mini" style="right:-30px;bottom:56px"><i class="${icon(chipB)}" style="color:${others[2]}"></i></div>
+</div>
+</body></html>`;
+}
+
+if (!CHROME) {
+  console.error('Chrome or Edge not found. Set CHROME_PATH.');
+  process.exit(1);
+}
+
+mkdirSync(outDir, { recursive: true });
+const work = mkdtempSync(path.join(tmpdir(), 'covers-'));
+const only = process.argv[2];
+const posts = only ? blogPosts.filter((p) => p.slug === only) : blogPosts;
+
+for (const post of posts) {
+  const htmlPath = path.join(work, `${post.slug}.html`);
+  const outPath = path.join(outDir, `${post.slug}.png`);
+  writeFileSync(htmlPath, coverHtml(post));
+  spawnSync(CHROME, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    '--window-size=1200,630', '--force-device-scale-factor=1',
+    '--virtual-time-budget=5000', `--screenshot=${outPath}`,
+    pathToFileURL(htmlPath).href
+  ], { stdio: 'ignore', timeout: 60000 });
+  console.log(existsSync(outPath) ? 'ok  ' : 'FAIL', post.slug);
+}

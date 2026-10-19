@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3003",
     "lint": "next lint",
-    "brochure": "node scripts/generate-brochure.mjs"
+    "brochure": "node scripts/generate-brochure.mjs",
+    "blog-covers": "node scripts/generate-blog-covers.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

@@ -8,8 +8,10 @@ export async function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
+// Next.js 16: params is a Promise and must be awaited.
 export async function generateMetadata({ params }) {
-  const post = getBlogPost(params.slug);
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) return {};
   return {
     title: post.metaTitle,
@@ -26,14 +28,32 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function BlogPostPage({ params }) {
-  const post = getBlogPost(params.slug);
+export default async function BlogPostPage({ params }) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) notFound();
 
   const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.metaDescription,
+    image: `https://webdigigrow.com${post.image}`,
+    datePublished: new Date(post.date).toISOString(),
+    author: { '@type': 'Organization', name: 'WebDigiGrow', url: 'https://webdigigrow.com' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'WebDigiGrow',
+      logo: { '@type': 'ImageObject', url: 'https://webdigigrow.com/assets/img/webdigigrow.png' }
+    },
+    mainEntityOfPage: `https://webdigigrow.com/blog/${post.slug}`
+  };
+
   return (
     <PageShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <PageHeader title={post.shortTitle} current="Insights" />
       <section className="blog-details">
         <div className="container">
@@ -64,6 +84,15 @@ export default function BlogPostPage({ params }) {
                         <h2 key={i} className="blog-details__subtitle">
                           {block.text}
                         </h2>
+                      );
+                    }
+                    if (block.type === 'ul') {
+                      return (
+                        <ul key={i} className="blog-details__text" style={{ paddingLeft: '22px', listStyle: 'disc' }}>
+                          {block.items.map((item) => (
+                            <li key={item} style={{ marginBottom: '8px' }}>{item}</li>
+                          ))}
+                        </ul>
                       );
                     }
                     return (

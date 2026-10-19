@@ -1,7 +1,5 @@
 import { blogPosts } from '@/data/blogPosts';
 
-const animations = ['fadeInLeft', 'fadeInUp', 'fadeInRight'];
-
 export default function BlogOneSection({ limit = 3 }) {
   const posts = blogPosts.slice(0, limit);
 
@@ -20,12 +18,8 @@ export default function BlogOneSection({ limit = 3 }) {
               </h2>
             </div>
             <div className="row">
-              {posts.map((post, index) => (
-                <div
-                  key={post.slug}
-                  className={`col-xl-4 col-lg-6 col-md-6 wow ${animations[index % 3]}`}
-                  data-wow-delay={`${(index + 1) * 100}ms`}
-                >
+              {posts.map((post) => (
+                <div key={post.slug} className="col-xl-4 col-lg-6 col-md-6">
                   <div className="blog-one__single">
                     <div className="blog-one__single-inner">
                       <div className="blog-one__img-box">
