@@ -45,7 +45,12 @@ jobs:
             npm run build
 
             echo "== Restarting PM2 process =="
-            pm2 restart webdigigrow --update-env
+            if pm2 describe webdigigrow > /dev/null 2>&1; then
+              pm2 restart webdigigrow --update-env
+            else
+              echo "webdigigrow not found in PM2 - starting it fresh"
+              pm2 start npm --name webdigigrow -- start
+            fi
             pm2 save
 
             echo "== Deploy finished =="
