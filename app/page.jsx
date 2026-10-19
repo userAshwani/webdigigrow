@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      <PageShell showPreloader>
+      <PageShell>
         <HeroSection />
         <AboutOneSection />
         <SlidingTextOneSection />
