@@ -6,13 +6,15 @@
 // Output: public/assets/img/blog/<slug>.png
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { blogPosts } from '../data/blogPosts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Read the JSON file directly (not via data/blogPosts.js) so this script
+// works under plain Node regardless of ESM JSON-import-attribute support.
+const blogPosts = JSON.parse(readFileSync(path.join(root, 'data', 'blogPosts.json'), 'utf8'));
 const outDir = path.join(root, 'public', 'assets', 'img', 'blog');
 const asset = (p) => pathToFileURL(path.join(root, 'public', p)).href;
 
