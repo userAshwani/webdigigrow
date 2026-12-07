@@ -30,7 +30,7 @@ export default function ServiceDetailSection({ service }) {
                     <span className="icon-phone-call" />
                   </div>
                   <h3>
-                    <a href="tel:+917303763053">+91 7303763053</a>
+                    <a href="tel:+917303763053">+91 73037 63053</a>
                     <a href="mailto:info@webdigigrow.com">info@webdigigrow.com</a>
                   </h3>
                   <p>

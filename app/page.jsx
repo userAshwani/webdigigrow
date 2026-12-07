@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/data/seo';
 import { structuredData } from '@/data/structuredData';
 import PageShell from '@/components/layout/PageShell';
 import HeroSection from '@/components/sections/HeroSection';
@@ -15,10 +16,21 @@ import ServiceDeliverablesSection from '@/components/sections/ServiceDeliverable
 import CTAOneSection from '@/components/sections/CTAOneSection';
 import BlogOneSection from '@/components/sections/BlogOneSection';
 
+export const metadata = pageMetadata({
+  title: "Website & Mobile App Development Company in Delhi | WebDigiGrow",
+  description:
+    "WebDigiGrow builds fast business websites, e-commerce stores and Android & iOS apps for businesses in Delhi NCR and across India. Get a free quote: +91 73037 63053.",
+  path: "/",
+  keywords: ["website development company in Delhi", "mobile app development company in Delhi", "website designer in Delhi", "app developer in Delhi", "e-commerce website development Delhi", "web development company Delhi NCR", "WebDigiGrow"]
+});
+
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <PageShell>
         <HeroSection />
         <AboutOneSection />

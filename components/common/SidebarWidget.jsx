@@ -1,3 +1,6 @@
+import EnquiryForm from '@/components/common/EnquiryForm';
+import { business } from '@/data/business';
+
 export default function SidebarWidget() {
   return (
     <>
@@ -26,18 +29,18 @@ export default function SidebarWidget() {
                     </div>
                     <div className="form-inner">
                       <h4>Get a free quote</h4>
-                      <form action="/assets/inc/sendemail.php" method="POST" className="contact-form-validated">
+                      <EnquiryForm source="sidebar">
                         <div className="form-group">
-                          <input type="text" name="name" placeholder="Name" required />
+                          <input type="text" name="name" placeholder="Name *" autoComplete="name" required minLength={2} />
                         </div>
                         <div className="form-group">
-                          <input type="email" name="email" placeholder="Email" required />
+                          <input type="tel" name="phone" placeholder="Phone / WhatsApp *" autoComplete="tel" inputMode="tel" required />
                         </div>
                         <div className="form-group">
-                          <textarea name="message" placeholder="Message..." required defaultValue={""} />
+                          <textarea name="message" placeholder="What do you need?" />
                         </div>
                         <div className="form-group message-btn">
-                          <button className="thm-btn" data-text="Submit Now +" type="submit" data-loading-text="Please wait...">Submit Now
+                          <button className="thm-btn" type="submit">Get Free Quote
                             <span />
                             <span />
                             <span />
@@ -45,18 +48,17 @@ export default function SidebarWidget() {
                             <span />
                           </button>
                         </div>
-                        <div className="result" />
-                      </form>
+                      </EnquiryForm>
                     </div>
                     <div className="sidebar-contact-info">
                       <h4>Contact Info</h4>
                       <ul className="list-unstyled">
                         <li>
-                          <span className="icon-pin" /> Ashok vihar, Shiv Market 110052
+                          <span className="icon-pin" /> {business.serviceAreaLabel}
                         </li>
                         <li>
                           <span className="icon-phone-call-1" />
-                          <a href="tel:+917303763053">+91 7303763053</a>
+                          <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
                         </li>
                         <li>
                           <span className="icon-email-1" />

@@ -182,7 +182,7 @@ export default function CompanyOverview() {
           <span className={styles.edition}>Company Profile 2026</span>
           <h1>Company<span>Overview</span></h1>
           <p className={styles.tag}>Build Fast. Grow Smart.</p>
-          <p className={styles.sub}>A digital growth agency in New Delhi. We build websites, apps, CRM systems and the SEO and marketing that bring customers to them.</p>
+          <p className={styles.sub}>A website and app development company serving Delhi NCR. We build websites, apps, CRM systems and the SEO and marketing that bring customers to them.</p>
           <div className={styles.pills}>
             <span>SEO</span><span>Web &amp; Apps</span><span>CRM</span><span>Automation</span><span>Marketing</span><span>Branding</span>
           </div>
@@ -192,7 +192,7 @@ export default function CompanyOverview() {
         </div>
         <div className={styles.coverBar}>
           <div><small>Website</small><b>webdigigrow.com</b><span>Web, apps, CRM and marketing</span></div>
-          <div><small>Office</small><b>Ashok Vihar</b><span>Shiv Market, New Delhi 110052</span></div>
+          <div><small>Serving</small><b>Delhi NCR</b><span>and clients across India</span></div>
           <div><small>Edition</small><b>2026</b><span>Company profile</span></div>
         </div>
       </section>
@@ -207,7 +207,7 @@ export default function CompanyOverview() {
           <p className={styles.para}>From the first line of code to the first qualified lead, engineering, marketing and design work under one roof. You get one team, one plan and numbers you can track.</p>
           <div className={styles.stats}>
             <div style={{ '--c': 'var(--coral)' }}><b>4+</b><span>Years building for clients</span></div>
-            <div style={{ '--c': 'var(--teal)' }}><b>12</b><span>Services under one roof</span></div>
+            <div style={{ '--c': 'var(--teal)' }}><b>7</b><span>Services under one roof</span></div>
             <div style={{ '--c': 'var(--violet)' }}><b>2</b><span>Co-founders, one team</span></div>
           </div>
           <img className={styles.fig} src="/assets/img/webdigigrow-about-main.jpg" alt="Digital systems illustration" />
@@ -306,7 +306,7 @@ export default function CompanyOverview() {
           <div className={styles.contactGrid}>
             <div><b>Website</b><span>webdigigrow.com</span></div>
             <div><b>Email</b><span>info@webdigigrow.com</span><span>webdigigrowsol@gmail.com</span></div>
-            <div><b>Office</b><span>Shiv Market, Ashok Vihar</span><span>New Delhi 110052</span></div>
+            <div><b>Phone / WhatsApp</b><span>+91 73037 63053</span><span>Delhi NCR &amp; all of India</span></div>
           </div>
           <div className={styles.closeCta}>
             <strong>Book a free consultation today</strong>

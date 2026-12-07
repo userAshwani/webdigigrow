@@ -8,7 +8,7 @@
 // The "Download PDF" button on the page serves this file.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,4 +52,17 @@ if (result.status !== 0 || !existsSync(outFile)) {
   process.exit(1);
 }
 
+// Chrome writes the computer's user name into the PDF as its Author. Replace
+// it with the business name, padded to the same byte length so the PDF's
+// internal byte offsets stay valid.
+function scrubAuthor(file) {
+  const pdf = readFileSync(file).toString('latin1');
+  const fill = (len) => 'WebDigiGrow'.padEnd(len, ' ').slice(0, len);
+  const cleaned = pdf
+    .replace(/(<pdf:Author>)([^<]*)(<\/pdf:Author>)/g, (_, a, name, b) => a + fill(name.length) + b)
+    .replace(/(\/Author\s*\()((?:[^()\\]|\\.)*)(\))/g, (_, a, name, b) => a + fill(name.length) + b);
+  writeFileSync(file, Buffer.from(cleaned, 'latin1'));
+}
+
+scrubAuthor(outFile);
 console.log('Brochure saved to', outFile);

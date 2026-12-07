@@ -1,25 +1,20 @@
 import Script from "next/script";
 import "./globals.css";
+import Analytics from "@/components/common/Analytics";
+import { business, SITE_URL } from "@/data/business";
 
+// Site-wide defaults only. Every page sets its own title, description,
+// canonical URL and Open Graph tags through pageMetadata() in data/seo.js;
+// a canonical here would mark every page as a copy of the homepage.
 export const metadata = {
-  metadataBase: new URL("https://webdigigrow.com"),
-  title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
-  description:
-    "WebDigiGrow is a Delhi-based digital growth agency building websites, apps, CRM systems, custom software, AI automation, SEO, digital marketing and branding for businesses across India.",
-  keywords: [
-    "WebDigiGrow",
-    "custom software development",
-    "website development",
-    "app development",
-    "CRM development",
-    "automation engine development",
-    "digital marketing agency",
-    "SEO services",
-    "SMM",
-    "performance marketing",
-    "branding and design"
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: "WebDigiGrow | Website & Mobile App Development Company in Delhi",
+  description: business.shortDescription,
+  applicationName: "WebDigiGrow",
   authors: [{ name: "WebDigiGrow" }],
+  creator: "WebDigiGrow",
+  publisher: "WebDigiGrow",
+  formatDetection: { telephone: true, email: true, address: false },
   robots: {
     index: true,
     follow: true,
@@ -33,30 +28,6 @@ export const metadata = {
   },
   verification: {
     google: "83_gVg1SLQF2jhJZJPEgfjadaIs7ksIEHV8T7kPIvxA"
-  },
-  alternates: {
-    canonical: "https://webdigigrow.com/"
-  },
-  openGraph: {
-    type: "website",
-    title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
-    description:
-      "Websites, apps, CRM systems, automation engines, SEO, performance marketing and branding from WebDigiGrow, a digital growth agency in Delhi.",
-    url: "https://webdigigrow.com/",
-    siteName: "WebDigiGrow",
-    images: [
-      {
-        url: "https://webdigigrow.com/assets/img/webdigigrow.png",
-        alt: "WebDigiGrow - Enterprise Software & Digital Marketing Agency"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "WebDigiGrow | Website, App & CRM Development, SEO and Digital Marketing in Delhi",
-    description:
-      "Custom software, websites, apps, SEO, performance marketing and branding for ambitious businesses.",
-    images: ["https://webdigigrow.com/assets/img/webdigigrow.png"]
   },
   icons: {
     apple: "/assets/img/webdigigrow.png",
@@ -122,7 +93,7 @@ const stylesheets = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -136,6 +107,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="custom-cursor" suppressHydrationWarning>
         {children}
+        <Analytics />
         {scripts.map((src) => (
           <Script key={src} src={src} strategy="afterInteractive" />
         ))}

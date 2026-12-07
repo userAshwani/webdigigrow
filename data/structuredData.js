@@ -1,4 +1,4 @@
-import { business, googleMapsLink } from "./business";
+import { business, googleMapsLink, SITE_URL } from "./business";
 
 const sameAs = [
   business.social.facebook,
@@ -8,13 +8,15 @@ const sameAs = [
 ];
 if (business.googleMapsUrl) sameAs.push(business.googleMapsUrl);
 
+// Service-area business: city and region only, no street address or map pin.
 export const structuredData = {
   "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "LocalBusiness"],
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#business`,
   "name": business.legalName,
-  "url": "https://webdigigrow.com/",
-  "logo": "https://webdigigrow.com/assets/img/webdigigrow.png",
-  "image": "https://webdigigrow.com/assets/img/webdigigrow.png",
+  "url": `${SITE_URL}/`,
+  "logo": `${SITE_URL}/assets/img/webdigigrow.png`,
+  "image": `${SITE_URL}/assets/img/webdigigrow.png`,
   "description": business.shortDescription,
   "telephone": business.phone,
   "email": business.email,
@@ -22,24 +24,20 @@ export const structuredData = {
     {
       "@type": "ContactPoint",
       "telephone": business.phone,
-      "contactType": "customer service",
-      "areaServed": ["IN"],
+      "contactType": "sales",
+      "areaServed": "IN",
       "availableLanguage": ["English", "Hindi"]
     }
   ],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": business.address.street,
     "addressLocality": business.address.locality,
     "addressRegion": business.address.region,
-    "postalCode": business.address.postalCode,
     "addressCountry": business.address.country
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": business.geo.lat,
-    "longitude": business.geo.lng
-  },
+  "areaServed": business.areaServed.map((name) =>
+    name === "India" ? { "@type": "Country", "name": name } : { "@type": "City", "name": name }
+  ),
   "hasMap": googleMapsLink(),
   "openingHoursSpecification": business.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",
@@ -47,8 +45,14 @@ export const structuredData = {
     "opens": h.opens,
     "closes": h.closes
   })),
-  "areaServed": ["India", "Global"],
-  "priceRange": "$$",
+  "priceRange": "₹₹",
   "sameAs": sameAs,
-  "serviceType": business.services.map((s) => s.name)
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": business.services.map((s) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": s.name, "url": `${SITE_URL}${s.path}` }
+    }))
+  }
 };

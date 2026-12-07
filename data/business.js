@@ -1,41 +1,46 @@
-// Single source of truth for the business's name, address, phone (NAP),
-// hours, social links and Google Business Profile URL. structuredData.js,
-// the "Find us on Google" card, and llms.txt all read from here, so a
+// Single source of truth for the business's name, phone, service area, hours,
+// social links and Google Business Profile URL. structuredData.js, the
+// header, footer, forms and "Find us on Google" card all read from here, so a
 // correction only needs to be made in one place.
 //
-// ACTION NEEDED (see google-business-profile.md): fill in googleMapsUrl once
-// you have it, and confirm/correct hours and geo — both are placeholders.
+// WebDigiGrow is listed as a service-area business: it serves clients across
+// Delhi NCR and India and does not publish a street address. Keep it that way
+// here and on the Google Business Profile ("hide address" + service areas).
+
+export const SITE_URL = "https://webdigigrow.com";
 
 export const business = {
   legalName: "WebDigiGrow",
   tagline: "Build Fast. Grow Smart.",
   shortDescription:
-    "WebDigiGrow is a Delhi-based digital growth agency building websites, apps, CRM systems, custom software, AI automation, SEO, digital marketing and branding for businesses across India.",
+    "WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. We build business websites, e-commerce stores, Android and iOS apps, CRM systems and the SEO that brings customers to them.",
 
   phone: "+917303763053",
-  phoneDisplay: "+91 7303763053",
+  phoneDisplay: "+91 73037 63053",
+  whatsapp: "917303763053",
   email: "info@webdigigrow.com",
   altEmail: "webdigigrowsol@gmail.com",
 
+  // Shown wherever a street address used to be.
+  serviceAreaLabel: "Serving Delhi NCR & all of India",
   address: {
-    street: "Shiv Market, Ashok Vihar",
     locality: "New Delhi",
     region: "Delhi",
-    postalCode: "110052",
     country: "IN"
   },
+  areaServed: [
+    "Delhi",
+    "New Delhi",
+    "Noida",
+    "Gurugram",
+    "Ghaziabad",
+    "Faridabad",
+    "India"
+  ],
 
-  // Approximate coordinates for Ashok Vihar, Delhi. Replace with the exact
-  // pin from your Google Business Profile (Edit profile > the map itself
-  // shows precise lat/lng, or use a tool like latlong.net on your pin).
-  geo: { lat: 28.6950, lng: 77.1810 },
-
-  // Paste the link from Google Business Profile > Share. Leave blank and
-  // the "Find us on Google" link falls back to a plain address search,
-  // which works but won't carry your reviews/photos directly.
+  // The link from Google Business Profile > Share.
   googleMapsUrl: "https://share.google/v1S4IihhSCKWy47F9",
 
-  // Confirm these against your actual Google Business Profile hours.
   hours: [
     { day: "Monday", opens: "10:00", closes: "19:00" },
     { day: "Tuesday", opens: "10:00", closes: "19:00" },
@@ -52,10 +57,10 @@ export const business = {
     twitter: "https://twitter.com/webdigigrow"
   },
 
-  // The 7 services that actually have pages on the site today.
+  // The services that have pages on the site today.
   services: [
     { name: "Website Development", path: "/website-development" },
-    { name: "App Development", path: "/app-development" },
+    { name: "Mobile App Development", path: "/app-development" },
     { name: "CRM & Automation Development", path: "/crm-development" },
     { name: "Custom Software Development", path: "/custom-software-development" },
     { name: "AI, ML & Intelligent Automation", path: "/ai-ml-automation" },
@@ -64,13 +69,12 @@ export const business = {
   ]
 };
 
-export function fullAddress() {
-  const { street, locality, region, postalCode } = business.address;
-  return `${street}, ${locality}, ${region} ${postalCode}`;
-}
-
 export function googleMapsLink() {
   if (business.googleMapsUrl) return business.googleMapsUrl;
-  const query = encodeURIComponent(`${business.legalName}, ${fullAddress()}`);
+  const query = encodeURIComponent(`${business.legalName}, Delhi`);
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
+}
+
+export function whatsappLink(text = "Hello WebDigiGrow, I want to discuss a website or app project.") {
+  return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`;
 }

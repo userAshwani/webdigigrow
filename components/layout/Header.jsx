@@ -44,7 +44,7 @@ export default function Header() {
                     <i className="icon-phone-call-1" />
                   </div>
                   <div className="text">
-                    <p><a href="tel:+917303763053">+91 7303763053</a></p>
+                    <p><a href="tel:+917303763053">+91 73037 63053</a></p>
                   </div>
                 </li>
                 <li>
@@ -52,7 +52,7 @@ export default function Header() {
                     <i className="icon-pin" />
                   </div>
                   <div className="text">
-                    <p>Ashok vihar, Shiv Market 110052</p>
+                    <p>Serving Delhi NCR &amp; all of India</p>
                   </div>
                 </li>
               </ul>
@@ -117,8 +117,7 @@ export default function Header() {
                     </div>
                     <div className="main-menu__call-content">
                       <p className="main-menu__call-sub-title">Talk to Expert</p>
-                      <h5 className="main-menu__call-number"><a href="tel:+917303763053">+91
-                          7303763053</a>
+                      <h5 className="main-menu__call-number"><a href="tel:+917303763053">+91 73037 63053</a>
                       </h5>
                     </div>
                   </div>

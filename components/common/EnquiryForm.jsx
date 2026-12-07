@@ -1,0 +1,76 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { submitEnquiry } from "@/app/actions/enquiry";
+import { business, whatsappLink } from "@/data/business";
+import { track } from "@/lib/track";
+
+// Wraps a form's fields (passed as children) and sends them to the
+// submitEnquiry Server Action. The submit is handled here rather than through
+// <form action>, so the visitor's typing is kept if validation fails.
+export default function EnquiryForm({ source, className = "", children }) {
+  const [result, setResult] = useState(null);
+  const [pending, startTransition] = useTransition();
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    formData.set("page", window.location.pathname);
+    const summary = [formData.get("name"), formData.get("service"), formData.get("message")]
+      .filter(Boolean)
+      .join(" | ");
+
+    startTransition(async () => {
+      try {
+        const res = await submitEnquiry(formData);
+        setResult({ ...res, summary });
+        if (res.ok) track("generate_lead", { form: source });
+      } catch {
+        setResult({ ok: false, error: "Something went wrong. Please WhatsApp or call us instead.", summary });
+      }
+    });
+  }
+
+  const waText = `Hello WebDigiGrow, ${result?.summary || "I want to discuss a project."}`;
+
+  if (result?.ok) {
+    return (
+      <div className="enquiry-result enquiry-result--ok" role="status">
+        <h4>Thank you{result.name ? `, ${result.name}` : ""}! Your enquiry has been sent.</h4>
+        <p>We will call you back shortly. For a faster reply, message us on WhatsApp.</p>
+        <div className="enquiry-result__actions">
+          <a className="enquiry-result__btn enquiry-result__btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
+            <i className="fab fa-whatsapp" /> Continue on WhatsApp
+          </a>
+          <a className="enquiry-result__btn" href={`tel:${business.phone}`}>
+            <i className="fas fa-phone" /> {business.phoneDisplay}
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form className={`enquiry-form ${className}`.trim()} onSubmit={handleSubmit} aria-busy={pending}>
+      <input type="hidden" name="source" value={source} />
+      <div className="enquiry-form__trap" aria-hidden="true">
+        <label>
+          Leave this empty
+          <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      <fieldset className="enquiry-form__fields" disabled={pending}>
+        {children}
+      </fieldset>
+      {pending ? <p className="enquiry-form__status" role="status">Sending your enquiry…</p> : null}
+      {result && !result.ok ? (
+        <p className="enquiry-form__status enquiry-form__status--error" role="alert">
+          {result.error}{" "}
+          <a href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+          {" or call "}
+          <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>.
+        </p>
+      ) : null}
+    </form>
+  );
+}

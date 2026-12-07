@@ -21,7 +21,7 @@ export default function FindUsOnGoogle({ compact = false }) {
       </div>
       <div className="find-us-on-google__content">
         <h4>Find us on Google</h4>
-        <p>See our Google Business Profile for reviews, photos and directions.</p>
+        <p>Read our Google reviews and see our latest updates.</p>
         <a href={href} target="_blank" rel="noopener noreferrer" className="thm-btn find-us-on-google__btn">
           Open on Google Maps
         </a>

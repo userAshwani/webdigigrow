@@ -1,3 +1,5 @@
+import EnquiryForm from '@/components/common/EnquiryForm';
+
 export default function ContactOneSection() {
   return (
     <>
@@ -18,44 +20,44 @@ export default function ContactOneSection() {
                     </div>
                     <h2 className="section-title__title title-animation">Create Success With Us</h2>
                   </div>
-                  <form className="contact-form-validated contact-one__form" action="/assets/inc/sendemail.php" method="post" noValidate="novalidate">
+                  <EnquiryForm source="contact-section" className="contact-one__form">
                     <div className="row">
                       <div className="col-xl-6 col-lg-6 col-md-6">
                         <div className="contact-one__input-box">
-                          <input type="text" name="name" placeholder="Your Name" required />
+                          <input type="text" name="name" placeholder="Your Name *" autoComplete="name" required minLength={2} />
                         </div>
                       </div>
                       <div className="col-xl-6 col-lg-6 col-md-6">
                         <div className="contact-one__input-box">
-                          <input type="email" name="email" placeholder="Email Address" required />
+                          <input type="tel" name="phone" placeholder="Phone / WhatsApp Number *" autoComplete="tel" inputMode="tel" required />
                         </div>
                       </div>
                       <div className="col-xl-6 col-lg-6 col-md-6">
                         <div className="contact-one__input-box">
-                          <input type="text" name="Phone" placeholder="Phone Number" required />
+                          <input type="email" name="email" placeholder="Email Address (optional)" autoComplete="email" />
                         </div>
                       </div>
                       <div className="col-xl-6 col-lg-6 col-md-6">
                         <div className="contact-one__input-box">
                           <div className="select-box">
-                            <select className="selectmenu wide" defaultValue="">
-                              <option value="">Service Type
-                              </option>
-                              <option>Website &amp; App Development</option>
-                              <option>CRM &amp; Automation Development</option>
-                              <option>Custom Software Development</option>
-                              <option>Healthcare Branding &amp; Marketing</option>
-                              <option>SEO, SMM &amp; Performance Marketing</option>
+                            <select name="service" className="selectmenu wide" defaultValue="">
+                              <option value="">What do you need?</option>
+                              <option value="Website Development">Website Development</option>
+                              <option value="E-commerce Website">E-commerce Website</option>
+                              <option value="Mobile App Development">Mobile App (Android / iOS)</option>
+                              <option value="CRM / Custom Software">CRM / Custom Software</option>
+                              <option value="SEO & Digital Marketing">SEO &amp; Digital Marketing</option>
+                              <option value="Other">Something else</option>
                             </select>
                           </div>
                         </div>
                       </div>
                       <div className="col-xl-12">
                         <div className="contact-one__input-box text-message-box">
-                          <textarea name="message" placeholder="Message" defaultValue={""} />
+                          <textarea name="message" placeholder="Tell us briefly about your project" />
                         </div>
                         <div className="contact-one__btn-box">
-                          <button type="submit" className="thm-btn contact-one__btn"> send a message
+                          <button type="submit" className="thm-btn contact-one__btn">Get Free Quote
                             <span />
                             <span />
                             <span />
@@ -65,8 +67,7 @@ export default function ContactOneSection() {
                         </div>
                       </div>
                     </div>
-                  </form>
-                  <div className="result" />
+                  </EnquiryForm>
                 </div>
               </div>
             </div>

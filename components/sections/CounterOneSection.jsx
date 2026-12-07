@@ -51,7 +51,7 @@ export default function CounterOneSection() {
                     </div>
                     <div className="counter-one__content">
                       <div className="counter-one__count-box">
-                        <h3 className="odometer" data-count={12}>00</h3>
+                        <h3 className="odometer" data-count={7}>00</h3>
                       </div>
                       <p className="counter-one__text">Core Services</p>
                     </div>

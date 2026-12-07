@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { pageMetadata } from '@/data/seo';
 import PageHeader from '@/components/common/PageHeader';
 import PageShell from '@/components/layout/PageShell';
 import CTAOneSection from '@/components/sections/CTAOneSection';
@@ -13,19 +14,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
-  return {
+  const meta = pageMetadata({
     title: post.metaTitle,
     description: post.metaDescription,
-    alternates: {
-      canonical: `https://webdigigrow.com/blog/${post.slug}`
-    },
-    openGraph: {
-      title: post.metaTitle,
-      description: post.metaDescription,
-      url: `https://webdigigrow.com/blog/${post.slug}`,
-      images: [{ url: `https://webdigigrow.com${post.image}`, alt: post.imageAlt }]
-    }
-  };
+    path: `/blog/${post.slug}`,
+    image: { url: post.image, alt: post.imageAlt },
+    type: "article"
+  });
+  return { ...meta, openGraph: { ...meta.openGraph, publishedTime: new Date(post.date).toISOString() } };
 }
 
 export default async function BlogPostPage({ params }) {
@@ -146,7 +142,7 @@ export default async function BlogPostPage({ params }) {
                       <span className="icon-phone-call" />
                     </div>
                     <h3>
-                      <a href="tel:+917303763053">+91 7303763053</a>
+                      <a href="tel:+917303763053">+91 73037 63053</a>
                     </h3>
                     <p>Talk to our team about your project</p>
                     <a className="thm-btn" href="/contact">

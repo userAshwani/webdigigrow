@@ -66,15 +66,15 @@ export default function Footer() {
                           <div className="icon">
                             <span className="icon-pin" />
                           </div>
-                          <p>Ashok vihar, Shiv Market
-                            <br /> 110052</p>
+                          <p>Serving Delhi NCR
+                            <br /> &amp; all of India</p>
                         </li>
                         <li>
                           <div className="icon">
                             <span className="icon-phone-call" />
                           </div>
                           <p>
-                            <a href="tel:+917303763053">+91 7303763053</a>
+                            <a href="tel:+917303763053">+91 73037 63053</a>
                           </p>
                         </li>
                         <li>

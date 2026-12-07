@@ -1,14 +1,16 @@
+import { pageMetadata } from '@/data/seo';
 import PageHeader from '@/components/common/PageHeader';
 import PageShell from '@/components/layout/PageShell';
 import ContactOneSection from '@/components/sections/ContactOneSection';
 import FaqOneSection from '@/components/sections/FaqOneSection';
 import FindUsOnGoogle from '@/components/common/FindUsOnGoogle';
 
-export const metadata = {
-  title: 'Contact WebDigiGrow | Get A Quote',
+export const metadata = pageMetadata({
+  title: "Contact WebDigiGrow | Free Website & App Quote in Delhi",
   description:
-    'Contact WebDigiGrow for website development, app development, CRM automation, custom software, SEO, digital marketing and branding.'
-};
+    "Call or WhatsApp +91 73037 63053 or send your requirement for a free website, e-commerce or mobile app development quote. Serving Delhi NCR and all of India.",
+  path: "/contact"
+});
 
 export default function ContactPage() {
   return (
