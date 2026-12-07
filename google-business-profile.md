@@ -79,13 +79,11 @@ Categories are one of the strongest ranking signals after the business name.
 
 📋
 ```
-WebDigiGrow is a digital growth agency based in New Delhi, run by
-co-founders Ankit Karan (Sales & Client Relations) and Ashwani Tiwari
-(Technology & Operations).
+WebDigiGrow is a website and mobile app development company serving
+Delhi NCR and businesses across India.
 
 We build websites, mobile apps, CRM and ERP systems, and custom software,
-and run AI automation, SEO, digital marketing and branding for businesses
-across Delhi NCR and remote clients across India.
+and run AI automation, SEO, digital marketing and branding.
 
 Every project runs on a clear scope, a fixed quote, and full ownership of
 your code, domain and accounts. Call or WhatsApp to discuss your project.
@@ -139,7 +137,7 @@ the product photo. Set the button to **Learn more**.
 
 ### 3.7 Photos (add 2–3 a week)
 
-Real photos only: you and Ankit at work, screens showing real projects
+Real photos only: screens showing real projects (no faces or personal details)
 (with client permission, or use the generated demo screens from the
 `/company-overview` brochure page as placeholders), your workspace. Add a
 clear **logo** (use `/assets/img/webdigigrow.png`) and a **cover photo**.

@@ -40,6 +40,10 @@ export const business = {
 
   // The link from Google Business Profile > Share.
   googleMapsUrl: "https://share.google/v1S4IihhSCKWy47F9",
+  // Shown on the site as a trust badge. Update when the profile changes.
+  googleRating: 5.0,
+  googleReviewCount: 27,
+  yearsInBusiness: 4,
 
   hours: [
     { day: "Monday", opens: "10:00", closes: "19:00" },

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { business, whatsappLink } from "@/data/business";
 import { track } from "@/lib/track";
+import Icon from "@/components/ui/Icon";
 
 // Wraps a form's fields (passed as children) and sends them to the
 // submitEnquiry Server Action. The submit is handled here rather than through
@@ -39,11 +40,11 @@ export default function EnquiryForm({ source, className = "", children }) {
         <h4>Thank you{result.name ? `, ${result.name}` : ""}! Your enquiry has been sent.</h4>
         <p>We will call you back shortly. For a faster reply, message us on WhatsApp.</p>
         <div className="enquiry-result__actions">
-          <a className="enquiry-result__btn enquiry-result__btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-whatsapp" /> Continue on WhatsApp
+          <a className="btn btn--wa btn--sm enquiry-result__btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={16} /> Continue on WhatsApp
           </a>
-          <a className="enquiry-result__btn" href={`tel:${business.phone}`}>
-            <i className="fas fa-phone" /> {business.phoneDisplay}
+          <a className="btn btn--dark btn--sm" href={`tel:${business.phone}`}>
+            <Icon name="phone" size={16} /> {business.phoneDisplay}
           </a>
         </div>
       </div>

@@ -1,6 +1,6 @@
-import { pageMetadata } from '@/data/seo';
-import PageShell from '@/components/layout/PageShell';
-import CompanyOverview from '@/components/brochure/CompanyOverview';
+import CompanyOverview from "@/components/brochure/CompanyOverview";
+import PageShell from "@/components/site/PageShell";
+import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
   title: "Company Overview & Brochure | WebDigiGrow",

@@ -17,6 +17,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blogPosts = JSON.parse(readFileSync(path.join(root, 'data', 'blogPosts.json'), 'utf8'));
 const outDir = path.join(root, 'public', 'assets', 'img', 'blog');
 const asset = (p) => pathToFileURL(path.join(root, 'public', p)).href;
+// Font Awesome is only used to draw the covers, so it lives outside public/.
+const coverAsset = (p) => pathToFileURL(path.join(root, 'scripts', 'cover-assets', p)).href;
 
 const CHROME = [
   process.env.CHROME_PATH,
@@ -85,7 +87,7 @@ function coverHtml(post) {
 
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${asset('assets/css/font-awesome-all.css')}">
+<link rel="stylesheet" href="${coverAsset('css/font-awesome-all.css')}">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
@@ -111,7 +113,7 @@ h1{font-weight:800;font-size:56px;line-height:1.12;margin-top:26px;letter-spacin
   <h1>${escape(post.shortTitle)}</h1>
   <div class="bars"><span style="background:${BLUE}"></span><span style="background:${RED}"></span><span style="background:${YELLOW}"></span><span style="background:${GREEN}"></span></div>
   <div class="foot">
-    <img src="${asset('assets/img/webdigigrow.png')}" alt="">
+    <img src="${asset('brand/webdigigrow-logo.png')}" alt="">
     <div><b>webdigigrow.com/blog</b><br>${escape(post.date)}</div>
   </div>
 </div>

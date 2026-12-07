@@ -1,9 +1,10 @@
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import FaqOneSection from '@/components/sections/FaqOneSection';
-import ProcessOneSection from '@/components/sections/ProcessOneSection';
+import CtaBand from "@/components/blocks/CtaBand";
+import Faq from "@/components/blocks/Faq";
+import Process from "@/components/blocks/Process";
+import PageHero from "@/components/site/PageHero";
+import PageShell from "@/components/site/PageShell";
+import { generalFaqs } from "@/data/content";
+import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
   title: "Website & App Development FAQs: Cost & Timeline | WebDigiGrow",
@@ -15,10 +16,15 @@ export const metadata = pageMetadata({
 export default function FaqPage() {
   return (
     <PageShell>
-      <PageHeader title="Process & FAQs" current="FAQs" />
-      <ProcessOneSection />
-      <FaqOneSection />
-      <CTAOneSection />
+      <PageHero
+        eyebrow="FAQs"
+        title="Website & app development: your questions answered"
+        intro="Cost, timelines, ownership, Google rankings and support. If your question isn't here, call or WhatsApp us."
+        current="FAQs"
+      />
+      <Faq faqs={generalFaqs} title="Frequently asked questions" eyebrow="Before you start" />
+      <Process />
+      <CtaBand />
     </PageShell>
   );
 }

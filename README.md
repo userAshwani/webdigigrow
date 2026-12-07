@@ -1,94 +1,43 @@
-# WebDigiGrow Next.js Page Conversion Plan
+# WebDigiGrow website
 
-This project has been converted from a single static `index.html` into a Next.js App Router project. The remaining HTML templates in `themes/` are reference files only and should be converted into React pages step by step.
+The marketing site for WebDigiGrow, a website and mobile app development company serving Delhi NCR and clients across India. It is built with Next.js (App Router) and plain CSS, with no jQuery or theme bundle.
 
-## Conversion Rules
+## Run it
 
-- Build each route in Next.js using `app/` pages and shared React components.
-- Keep the existing `Header` and `Footer` on every public page.
-- Reuse the current assets from `public/assets`.
-- Do not add new `.html` files.
-- Do not copy full HTML pages directly into JSX without cleaning attributes and splitting reusable sections.
-- Convert and push one page at a time after confirmation.
-- Keep heavy/generated folders out of Git: `.next`, `node_modules`, `out`, `themes`.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production server on port 3003
+```
 
-## Phase 1: Main Navbar Pages
+Pushing to `main` deploys to the VPS through `.github/workflows/deploy.yml`, and PM2 serves the site on port 3003.
 
-These are the first pages to create because they are visible directly in the header and footer.
+## Where things live
 
-| Priority | Route | Source Template | Status |
-| --- | --- | --- | --- |
-| 1 | `/` | `themes/index.html` | Done |
-| 2 | `/about` | `themes/about.html` | Done |
-| 3 | `/services` | `themes/services.html` | Done |
-| 4 | `/projects` | `themes/projects.html` | Done |
-| 5 | `/faq` | `themes/faq.html` | Done |
-| 6 | `/blog` | `themes/blog.html` | Done |
-| 7 | `/contact` | `themes/contact.html` | Done |
-
-## Phase 2: Services Dropdown Pages
-
-These pages come from the Services dropdown in the header and service links in the footer.
-
-| Route | Source Template | Menu Label | Status |
-| --- | --- | --- | --- |
-| `/business-consulting` | `themes/business-consulting.html` | Website Development | Done |
-| `/boost-productivity` | `themes/boost-productivity.html` | App Development | Done |
-| `/data-analysis` | `themes/data-analysis.html` | CRM Development | Done |
-| `/financial-growth-consulting` | `themes/financial-growth-consulting.html` | Custom Software Development | Done |
-| `/creative-brand-strategy` | `themes/creative-brand-strategy.html` | Branding & Design | Done |
-| `/digital-marketing-solutions` | `themes/digital-marketing-solutions.html` | Digital Marketing & SEO | Done |
-
-## Phase 3: Industries Dropdown Pages
-
-The current header points all Industries dropdown items to `/projects`. These can be split into dedicated pages later if you want separate industry landing pages.
-
-| Proposed Route | Current Route | Menu Label | Status |
-| --- | --- | --- | --- |
-| `/industries/healthcare-pharma` | `/projects` | Healthcare & Pharma | Pending confirmation |
-| `/industries/retail-ecommerce` | `/projects` | Retail & Ecommerce | Pending confirmation |
-| `/industries/education-learning` | `/projects` | Education & Learning | Pending confirmation |
-| `/industries/real-estate` | `/projects` | Real Estate | Pending confirmation |
-| `/industries/b2b-services` | `/projects` | B2B Services | Pending confirmation |
-
-## Phase 4: Detail And Utility Pages
-
-These pages exist in `themes/` and can be converted after the main navigation pages.
-
-| Route | Source Template | Status |
-| --- | --- | --- |
-| `/blog-details` | `themes/blog-details.html` | Pending |
-| `/blog-left-sidebar` | `themes/blog-left-sidebar.html` | Pending |
-| `/blog-right-sidebar` | `themes/blog-right-sidebar.html` | Pending |
-| `/blog-standard` | `themes/blog-standard.html` | Pending |
-| `/project-details` | `themes/project-details.html` | Pending |
-| `/team` | `themes/team.html` | Pending |
-| `/team-details` | `themes/team-details.html` | Pending |
-| `/testimonials` | `themes/testimonials.html` | Pending |
-| `/history` | `themes/history.html` | Pending |
-| `/pricing` | `themes/pricing.html` | Pending |
-| `/products` | `themes/products.html` | Pending |
-| `/product-details` | `themes/product-details.html` | Pending |
-| `/cart` | `themes/cart.html` | Pending |
-| `/checkout` | `themes/checkout.html` | Pending |
-| `/wishlist` | `themes/wishlist.html` | Pending |
-| `/login` | `themes/login.html` | Pending |
-| `/sign-up` | `themes/sign-up.html` | Pending |
-| `/404` | `themes/404.html` | Pending |
-
-## Theme Home Variants
-
-These templates are alternate demos. They should not become public routes unless we decide to reuse sections from them.
-
-| Source Template | Use |
+| Path | What it holds |
 | --- | --- |
-| `themes/index-dark.html` | Reference only |
-| `themes/index-one-page.html` | Reference only |
-| `themes/index2.html` | Reference only |
-| `themes/index2-one-page.html` | Reference only |
-| `themes/index3.html` | Reference only |
-| `themes/index3-one-page.html` | Reference only |
+| `data/business.js` | Phone, WhatsApp, emails, service area, hours, social links. Change contact details here only. |
+| `data/services.js` | The service list behind the menu, footer and home cards. |
+| `data/servicePages.js` | Copy and FAQs for each service page. |
+| `data/content.js` | Process steps, reasons, showcase and general FAQs. |
+| `data/blogPosts.json` | Blog posts (loaded by `data/blogPosts.js`). |
+| `data/seo.js` | `pageMetadata()`: title, description, canonical, Open Graph and Twitter tags for a page. |
+| `data/structuredData.js` | Business JSON-LD. |
+| `components/site/` | Header, footer, contact dock, quote dialog, page shell. |
+| `components/home/`, `components/blocks/` | Home hero and reusable page sections. |
+| `components/ui/` | Logo, icons, JSON-LD and small helpers. |
+| `app/actions/enquiry.js` | Server action that saves and emails enquiries. |
+| `styles/`, `app/globals.css` | Design tokens and section styles. |
 
-## Next Step
+## Enquiries
 
-Phase 2 is complete. Next conversion should start with Phase 3 industry pages after confirmation.
+Each form submission is appended to `ENQUIRY_LOG_FILE` (default `~/webdigigrow-enquiries.jsonl`). It is also emailed when the SMTP variables are set. Copy `.env.example` to `.env.production` on the server and fill it in. Never commit real values.
+
+## Scripts
+
+- `npm run brochure -- <url>/company-overview/print` regenerates `public/downloads/webdigigrow-company-overview.pdf`. The script also replaces the PDF author.
+- `npm run blog-covers` regenerates the blog cover images.
+
+## Privacy rules
+
+The site shows a service area only, with no street address or GST number. It names no individual person in its pages, schema or files.

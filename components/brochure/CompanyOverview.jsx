@@ -3,7 +3,7 @@ import styles from './brochure.module.css';
 export const BROCHURE_PDF = '/downloads/webdigigrow-company-overview.pdf';
 
 // logo.jpg has a white background, so it sits in a white rounded badge on the yellow bands
-const LOGO = '/assets/img/logo.jpg';
+const LOGO = '/brand/webdigigrow-logo.png';
 
 const services = {
   web: {
@@ -203,7 +203,7 @@ export default function CompanyOverview() {
         <div className={styles.body}>
           <div className={styles.eyebrow}>Who we are</div>
           <h1>A growth partner, not just a web vendor</h1>
-          <p className={styles.lead}>WebDigiGrow is a digital growth agency based in Delhi. For over four years we have helped startups, local businesses and growing brands build fast, scalable and result-driven digital presences.</p>
+          <p className={styles.lead}>WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. For over four years we have helped startups, local businesses and growing brands build fast websites, useful apps and the systems behind them.</p>
           <p className={styles.para}>From the first line of code to the first qualified lead, engineering, marketing and design work under one roof. You get one team, one plan and numbers you can track.</p>
           <div className={styles.stats}>
             <div style={{ '--c': 'var(--coral)' }}><b>4+</b><span>Years building for clients</span></div>

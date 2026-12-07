@@ -1,9 +1,15 @@
-import { notFound } from 'next/navigation';
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import { getBlogPost, blogPosts } from '@/data/blogPosts';
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import BlogGrid from "@/components/blocks/BlogGrid";
+import CtaBand from "@/components/blocks/CtaBand";
+import PageHero from "@/components/site/PageHero";
+import PageShell from "@/components/site/PageShell";
+import Icon from "@/components/ui/Icon";
+import JsonLd from "@/components/ui/JsonLd";
+import { blogPosts, getBlogPost } from "@/data/blogPosts";
+import { business, SITE_URL, whatsappLink } from "@/data/business";
+import { pageMetadata } from "@/data/seo";
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -24,170 +30,125 @@ export async function generateMetadata({ params }) {
   return { ...meta, openGraph: { ...meta.openGraph, publishedTime: new Date(post.date).toISOString() } };
 }
 
+function readingMinutes(post) {
+  const words = post.content
+    .map((b) => (b.type === "ul" ? b.items.join(" ") : b.text))
+    .join(" ")
+    .split(/\s+/).length;
+  return Math.max(2, Math.round(words / 200));
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
 
-  const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const others = blogPosts.filter((p) => p.slug !== post.slug);
+  const recent = others.slice(0, 4);
+  const related = others.filter((p) => p.category === post.category).slice(0, 3);
+  const url = `${SITE_URL}/blog/${post.slug}`;
 
   const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.metaDescription,
-    image: `https://webdigigrow.com${post.image}`,
+    image: `${SITE_URL}${post.image}`,
     datePublished: new Date(post.date).toISOString(),
-    author: { '@type': 'Organization', name: 'WebDigiGrow', url: 'https://webdigigrow.com' },
-    publisher: {
-      '@type': 'Organization',
-      name: 'WebDigiGrow',
-      logo: { '@type': 'ImageObject', url: 'https://webdigigrow.com/assets/img/webdigigrow.png' }
-    },
-    mainEntityOfPage: `https://webdigigrow.com/blog/${post.slug}`
+    dateModified: new Date(post.date).toISOString(),
+    author: { "@type": "Organization", name: "WebDigiGrow", url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: url
   };
 
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <PageHeader title={post.shortTitle} current="Insights" />
-      <section className="blog-details">
-        <div className="container">
-          <div className="row">
-            {/* Main Content */}
-            <div className="col-xl-8 col-lg-8">
-              <div className="blog-details__left">
-                <div className="blog-details__img">
-                  <img src={post.image} alt={post.imageAlt} />
-                </div>
-                <div className="blog-details__content">
-                  <ul className="blog-details__meta list-unstyled">
-                    <li>
-                      <span className="fas fa-user" /> Admin
-                    </li>
-                    <li>
-                      <span className="fas fa-calendar" /> {post.date}
-                    </li>
-                    <li>
-                      <span className="fas fa-tag" /> {post.category}
-                    </li>
-                  </ul>
-                  <h1 className="blog-details__title">{post.title}</h1>
-                  <p className="blog-details__text">{post.excerpt}</p>
-                  {post.content.map((block, i) => {
-                    if (block.type === 'h2') {
-                      return (
-                        <h2 key={i} className="blog-details__subtitle">
-                          {block.text}
-                        </h2>
-                      );
-                    }
-                    if (block.type === 'ul') {
-                      return (
-                        <ul key={i} className="blog-details__text" style={{ paddingLeft: '22px', listStyle: 'disc' }}>
-                          {block.items.map((item) => (
-                            <li key={item} style={{ marginBottom: '8px' }}>{item}</li>
-                          ))}
-                        </ul>
-                      );
-                    }
-                    return (
-                      <p key={i} className="blog-details__text">
-                        {block.text}
-                      </p>
-                    );
-                  })}
-                </div>
-                {/* Share + Tags */}
-                <div className="blog-details__bottom">
-                  <p className="blog-details__tags">
-                    <span>Tags: </span>
-                    <a href="/blog">{post.tag}</a>
-                    <a href="/blog">{post.category}</a>
-                  </p>
-                  <div className="blog-details__social-list">
-                    <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=https://webdigigrow.com/blog/${post.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <i className="fab fa-facebook-f" />
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=https://webdigigrow.com/blog/${post.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <i className="fab fa-linkedin-in" />
-                    </a>
-                    <a
-                      href={`https://twitter.com/intent/tweet?url=https://webdigigrow.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <i className="fab fa-twitter" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+      <JsonLd data={articleSchema} />
+      <PageHero
+        eyebrow={post.category}
+        title={post.title}
+        intro={post.excerpt}
+        crumbs={[{ href: "/blog", label: "Blog" }]}
+        current={post.shortTitle}
+      >
+        <div className="article__meta">
+          <span>
+            <Icon name="calendar" size={16} /> <time dateTime={new Date(post.date).toISOString().slice(0, 10)}>{post.date}</time>
+          </span>
+          <span>
+            <Icon name="clock" size={16} /> {readingMinutes(post)} min read
+          </span>
+          <span>
+            <Icon name="users" size={16} /> WebDigiGrow Team
+          </span>
+        </div>
+      </PageHero>
+
+      <section className="section">
+        <div className="container article-layout">
+          <article>
+            <div className="article__cover">
+              <Image src={post.image} alt={post.imageAlt} width={1200} height={630} sizes="(max-width: 960px) 100vw, 800px" preload />
             </div>
-            {/* Sidebar */}
-            <div className="col-xl-4 col-lg-4">
-              <div className="blog-details__sidebar">
-                {/* CTA */}
-                <div className="sidebar__single sidebar__cta-box">
-                  <div className="sidebar__cta-bg" style={{ backgroundImage: 'url(/assets/images/backgrounds/service-details-sidebar-contact-bg.jpg)' }} />
-                  <div className="sidebar__cta-content">
-                    <div className="icon">
-                      <span className="icon-phone-call" />
-                    </div>
-                    <h3>
-                      <a href="tel:+917303763053">+91 73037 63053</a>
-                    </h3>
-                    <p>Talk to our team about your project</p>
-                    <a className="thm-btn" href="/contact">
-                      Get A Quote<span /><span /><span /><span /><span />
-                    </a>
-                  </div>
-                </div>
-                {/* Recent Posts */}
-                <div className="sidebar__single sidebar__post">
-                  <h3 className="sidebar__title">Recent Posts</h3>
-                  <ul className="sidebar__post-list list-unstyled">
-                    {otherPosts.map((p) => (
-                      <li key={p.slug}>
-                        <div className="sidebar__post-image">
-                          <img src={p.image} alt={p.imageAlt} />
-                        </div>
-                        <div className="sidebar__post-content">
-                          <h4>
-                            <a href={`/blog/${p.slug}`}>{p.shortTitle}</a>
-                          </h4>
-                          <p className="sidebar__post-date">
-                            <span className="fas fa-calendar" /> {p.date}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {/* Categories */}
-                <div className="sidebar__single sidebar__category">
-                  <h3 className="sidebar__title">Categories</h3>
-                  <ul className="sidebar__category-list list-unstyled">
-                    <li><a href="/blog">Technology</a></li>
-                    <li><a href="/blog">Marketing</a></li>
-                    <li><a href="/blog">Healthcare</a></li>
-                    <li><a href="/blog">Business</a></li>
-                  </ul>
-                </div>
-              </div>
+            <div className="prose">
+              {post.content.map((block, i) => {
+                if (block.type === "h2") return <h2 key={i}>{block.text}</h2>;
+                if (block.type === "ul") {
+                  return (
+                    <ul key={i}>
+                      {block.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+                return <p key={i}>{block.text}</p>;
+              })}
             </div>
-          </div>
+            <div className="pill-row" style={{ marginTop: 32 }}>
+              <span className="pill">{post.category}</span>
+              <span className="pill">{post.tag}</span>
+              <a className="pill" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+                <Icon name="linkedin" size={14} /> Share
+              </a>
+              <a className="pill" href={`https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={14} /> Share
+              </a>
+            </div>
+          </article>
+
+          <aside className="article__aside">
+            <div className="aside-card">
+              <h3>Need a website or app for your business?</h3>
+              <p>Talk to our team for a free consultation and a fixed quote.</p>
+              <button type="button" className="btn btn--primary btn--block" data-quote>
+                Get a Free Quote
+              </button>
+              <a className="btn btn--dark btn--block" href={`tel:${business.phone}`}>
+                <Icon name="phone" size={18} /> {business.phoneDisplay}
+              </a>
+              <a className="btn btn--wa btn--block" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={18} /> WhatsApp
+              </a>
+            </div>
+            <nav className="recent-posts" aria-label="Recent articles">
+              <h3>Recent articles</h3>
+              {recent.map((p) => (
+                <Link key={p.slug} href={`/blog/${p.slug}`}>
+                  <Image src={p.image} alt="" width={168} height={88} />
+                  <span>
+                    <strong>{p.shortTitle}</strong>
+                    <small>{p.date}</small>
+                  </span>
+                </Link>
+              ))}
+            </nav>
+          </aside>
         </div>
       </section>
-      <CTAOneSection />
+
+      {related.length ? <BlogGrid posts={related} /> : null}
+      <CtaBand />
     </PageShell>
   );
 }
-

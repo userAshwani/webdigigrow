@@ -1,11 +1,9 @@
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import ServiceDetailSection from '@/components/sections/ServiceDetailSection';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import { servicePages } from '@/data/servicePages';
+import ServiceDetail from "@/components/blocks/ServiceDetail";
+import PageShell from "@/components/site/PageShell";
+import { pageMetadata } from "@/data/seo";
+import { servicePages } from "@/data/servicePages";
 
-const service = servicePages['custom-software-development'];
+const service = servicePages["custom-software-development"];
 
 export const metadata = pageMetadata({
   title: "Custom Software Development Company in Delhi | WebDigiGrow",
@@ -15,12 +13,10 @@ export const metadata = pageMetadata({
   keywords: ["custom software development company Delhi", "software development company India", "web portal development", "business software development"]
 });
 
-export default function CustomSoftwareDevelopmentPage() {
+export default function CustomSoftwarePage() {
   return (
     <PageShell>
-      <PageHeader title={service.title} current={service.shortTitle} />
-      <ServiceDetailSection service={service} />
-      <CTAOneSection />
+      <ServiceDetail service={service} />
     </PageShell>
   );
 }

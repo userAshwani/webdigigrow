@@ -1,11 +1,9 @@
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import ServiceDetailSection from '@/components/sections/ServiceDetailSection';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import { servicePages } from '@/data/servicePages';
+import ServiceDetail from "@/components/blocks/ServiceDetail";
+import PageShell from "@/components/site/PageShell";
+import { pageMetadata } from "@/data/seo";
+import { servicePages } from "@/data/servicePages";
 
-const service = servicePages['ai-ml-automation'];
+const service = servicePages["ai-ml-automation"];
 
 export const metadata = pageMetadata({
   title: "AI & Automation Development Company in India | WebDigiGrow",
@@ -15,13 +13,10 @@ export const metadata = pageMetadata({
   keywords: ["AI development company India", "AI chatbot development", "business automation India", "AI automation agency Delhi", "OpenAI integration India"]
 });
 
-export default function AiMlAutomationPage() {
+export default function AiAutomationPage() {
   return (
     <PageShell>
-      <PageHeader title={service.title} current={service.shortTitle} />
-      <ServiceDetailSection service={service} />
-      <CTAOneSection />
+      <ServiceDetail service={service} />
     </PageShell>
   );
 }
-

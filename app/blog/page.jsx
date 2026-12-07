@@ -1,9 +1,9 @@
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import BlogOneSection from '@/components/sections/BlogOneSection';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import { blogPosts } from '@/data/blogPosts';
+import BlogGrid from "@/components/blocks/BlogGrid";
+import CtaBand from "@/components/blocks/CtaBand";
+import PageHero from "@/components/site/PageHero";
+import PageShell from "@/components/site/PageShell";
+import { blogPosts } from "@/data/blogPosts";
+import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
   title: "Website, App & SEO Guides for Businesses | WebDigiGrow Blog",
@@ -15,9 +15,13 @@ export const metadata = pageMetadata({
 export default function BlogPage() {
   return (
     <PageShell>
-      <PageHeader title="Insights" current="Blog" />
-      <BlogOneSection limit={blogPosts.length} />
-      <CTAOneSection />
+      <PageHero
+        eyebrow="Blog"
+        title="Guides on websites, apps and getting more customers online"
+        intro="Straightforward advice for business owners in India: what things cost, what actually works, and what to avoid."
+      />
+      <BlogGrid posts={blogPosts} heading={false} />
+      <CtaBand />
     </PageShell>
   );
 }

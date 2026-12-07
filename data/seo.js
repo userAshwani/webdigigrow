@@ -1,7 +1,9 @@
 import { SITE_URL } from "./business";
 
 const DEFAULT_IMAGE = {
-  url: `${SITE_URL}/assets/img/webdigigrow.png`,
+  url: `${SITE_URL}/brand/og-image.png`,
+  width: 1200,
+  height: 630,
   alt: "WebDigiGrow - Website & Mobile App Development Company"
 };
 

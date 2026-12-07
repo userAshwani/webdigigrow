@@ -1,11 +1,9 @@
-import { pageMetadata } from '@/data/seo';
-import PageHeader from '@/components/common/PageHeader';
-import PageShell from '@/components/layout/PageShell';
-import ServiceDetailSection from '@/components/sections/ServiceDetailSection';
-import CTAOneSection from '@/components/sections/CTAOneSection';
-import { servicePages } from '@/data/servicePages';
+import ServiceDetail from "@/components/blocks/ServiceDetail";
+import PageShell from "@/components/site/PageShell";
+import { pageMetadata } from "@/data/seo";
+import { servicePages } from "@/data/servicePages";
 
-const service = servicePages['website-development'];
+const service = servicePages["website-development"];
 
 export const metadata = pageMetadata({
   title: "Website Development Company in Delhi NCR | WebDigiGrow",
@@ -18,9 +16,7 @@ export const metadata = pageMetadata({
 export default function WebsiteDevelopmentPage() {
   return (
     <PageShell>
-      <PageHeader title={service.title} current={service.shortTitle} />
-      <ServiceDetailSection service={service} />
-      <CTAOneSection />
+      <ServiceDetail service={service} />
     </PageShell>
   );
 }

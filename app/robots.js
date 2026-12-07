@@ -15,7 +15,7 @@ export default function robots() {
       },
       {
         userAgent: "Googlebot-Image",
-        allow: ["/", "/assets/img/", "/assets/images/"]
+        allow: ["/", "/assets/img/", "/brand/"]
       }
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
