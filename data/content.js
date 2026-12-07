@@ -108,3 +108,121 @@ export const generalFaqs = [
     "Yes. We fix issues, keep things updated and secure, and add new pages, features or app screens as your business grows."
   ]
 ];
+
+// Homepage services showcase: one tab per service. `scene` picks the small
+// illustration drawn next to the text (components/home/ServiceTabs.jsx).
+export const serviceTabs = [
+  {
+    path: "/website-development",
+    label: "Website",
+    icon: "globe",
+    scene: "web",
+    title: "Website Development",
+    text: "Fast, mobile-first business websites and landing pages built with Next.js, React or WordPress, ready for Google from day one.",
+    points: ["Designed to bring calls & enquiries", "Technical SEO & Core Web Vitals", "Easy admin panel to update content"],
+    chips: ["Next.js", "SEO ready", "Fast loads"]
+  },
+  {
+    path: "/app-development",
+    label: "Mobile App",
+    icon: "smartphone",
+    scene: "app",
+    title: "Mobile App Development",
+    text: "Android and iOS apps for bookings, orders, delivery and loyalty, built with React Native or Flutter and published on both stores.",
+    points: ["One codebase for Android & iOS", "Admin panel & push notifications", "Play Store & App Store launch"],
+    chips: ["Android", "iOS", "Push alerts"]
+  },
+  {
+    path: "/website-development",
+    label: "E-commerce",
+    icon: "cart",
+    scene: "shop",
+    title: "E-commerce Websites",
+    text: "Online stores on Shopify, WooCommerce or fully custom, with Razorpay/UPI payments, shipping and stock that stays in sync.",
+    points: ["UPI, cards & COD with Razorpay", "Product, order & stock management", "WhatsApp order updates"],
+    chips: ["Razorpay", "UPI", "COD"]
+  },
+  {
+    path: "/crm-development",
+    label: "CRM",
+    icon: "layers",
+    scene: "crm",
+    title: "CRM Development",
+    text: "A CRM built around how your team sells: every lead from your website, ads and WhatsApp in one place, with follow-ups that never slip.",
+    points: ["Leads from website, ads & WhatsApp", "Pipelines, tasks & reminders", "Reports your team will actually use"],
+    chips: ["Lead captured", "Follow-up today", "Won"]
+  },
+  {
+    path: "/custom-software-development",
+    label: "Software",
+    icon: "code",
+    scene: "software",
+    title: "Custom Software",
+    text: "Portals, dashboards and internal tools that replace spreadsheets and manual work with one secure system made for your business.",
+    points: ["Customer & vendor portals", "Dashboards & reports", "Integrations with tools you use"],
+    chips: ["Secure", "Cloud", "Role access"]
+  },
+  {
+    path: "/ai-ml-automation",
+    label: "AI & Automation",
+    icon: "cpu",
+    scene: "ai",
+    title: "AI & Automation",
+    text: "AI chatbots and workflow automation that answer customers instantly and take repetitive tasks off your team's plate.",
+    points: ["Website & WhatsApp chatbots", "Automatic follow-ups & reports", "Connects to your CRM and sheets"],
+    chips: ["24/7 replies", "Auto follow-up", "Smart routing"]
+  },
+  {
+    path: "/digital-marketing-seo",
+    label: "SEO",
+    icon: "trendingUp",
+    scene: "seo",
+    title: "SEO & Digital Marketing",
+    text: "Local SEO, Google Business Profile and Google Ads that put you in front of people already searching for what you sell.",
+    points: ["Local SEO & Google Business Profile", "Google Ads that track calls", "Monthly reports in plain words"],
+    chips: ["Top results", "Map pack", "More calls"]
+  },
+  {
+    path: "/branding-design",
+    label: "Branding",
+    icon: "penTool",
+    scene: "brand",
+    title: "Branding & UI/UX Design",
+    text: "Logos, brand identity and clean interface design that make your website and app look credible from the first glance.",
+    points: ["Logo & brand guidelines", "Website & app UI design", "Clickable prototypes before build"],
+    chips: ["Logo", "Palette", "UI kit"]
+  }
+];
+
+// Homepage "who we build for" grid.
+export const industries = [
+  { icon: "heartPulse", name: "Clinics & Doctors", text: "Appointment booking websites, patient apps and Google Maps visibility." },
+  { icon: "bookOpen", name: "Schools & Coaching", text: "Admission enquiry sites, student apps, fee and attendance portals." },
+  { icon: "home", name: "Real Estate", text: "Property listing websites with lead capture straight into a CRM." },
+  { icon: "coffee", name: "Restaurants & Cafés", text: "Menu websites, online ordering and delivery apps without commissions." },
+  { icon: "shoppingBag", name: "Retail & Online Stores", text: "E-commerce websites and shopping apps with UPI and COD payments." },
+  { icon: "scissors", name: "Salons, Spas & Gyms", text: "Booking apps, memberships and WhatsApp reminders for your clients." },
+  { icon: "plane", name: "Travel & Hotels", text: "Tour and stay booking websites with enquiry forms that convert." },
+  { icon: "truck", name: "Logistics & Delivery", text: "Driver apps, live order tracking and dispatch dashboards." },
+  { icon: "briefcase", name: "B2B & Manufacturers", text: "Catalogue websites, dealer portals and quote request systems." }
+];
+
+// Places we serve, shown on the homepage and used for local SEO copy.
+export const serviceAreas = ["Delhi", "New Delhi", "Noida", "Greater Noida", "Gurugram", "Ghaziabad", "Faridabad", "Remote across India"];
+
+export const techStack = [
+  "Next.js",
+  "React",
+  "React Native",
+  "Flutter",
+  "Node.js",
+  "WordPress",
+  "Shopify",
+  "WooCommerce",
+  "Firebase",
+  "Razorpay",
+  "Android",
+  "iOS",
+  "Google Analytics",
+  "Search Console"
+];

@@ -1,36 +1,35 @@
-const items = [
-  "Next.js",
-  "React",
-  "React Native",
-  "Flutter",
-  "Node.js",
-  "WordPress",
-  "Shopify",
-  "WooCommerce",
-  "Firebase",
-  "Razorpay",
-  "Google Analytics",
-  "Search Console"
-];
+import { techStack } from "@/data/content";
 
-// Scrolling strip of the technologies we build with.
-export default function TechStrip() {
-  const row = items.map((t) => (
-    <span key={t} className="tech-strip__item">
+const TONES = ["blue", "red", "amber", "green"];
+
+function Row({ items, reverse = false }) {
+  const chips = items.map((t, i) => (
+    <span key={t} className={`tech-chip tech-chip--${TONES[i % TONES.length]}`}>
+      <i aria-hidden="true" />
       {t}
     </span>
   ));
   return (
-    <section className="tech-strip" aria-label="Technologies we work with">
-      <p className="tech-strip__label">Technologies we build with</p>
-      <div className="tech-strip__viewport">
-        <div className="tech-strip__track">
-          <div className="tech-strip__group">{row}</div>
-          <div className="tech-strip__group" aria-hidden="true">
-            {row}
-          </div>
+    <div className={`tech-row${reverse ? " tech-row--reverse" : ""}`}>
+      <div className="tech-row__track">
+        <div className="tech-row__group">{chips}</div>
+        <div className="tech-row__group" aria-hidden="true">
+          {chips}
         </div>
       </div>
+    </div>
+  );
+}
+
+// Two marquee rows of the technologies we build with, moving in opposite
+// directions. Pauses on hover; static for reduced-motion users.
+export default function TechStrip() {
+  const half = Math.ceil(techStack.length / 2);
+  return (
+    <section className="tech-strip" aria-label="Technologies we build with">
+      <p className="tech-strip__label">Built with modern, proven technology</p>
+      <Row items={techStack.slice(0, half)} />
+      <Row items={techStack.slice(half)} reverse />
     </section>
   );
 }

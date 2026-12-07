@@ -208,7 +208,7 @@ export default function CompanyOverview() {
           <div className={styles.stats}>
             <div style={{ '--c': 'var(--coral)' }}><b>4+</b><span>Years building for clients</span></div>
             <div style={{ '--c': 'var(--teal)' }}><b>7</b><span>Services under one roof</span></div>
-            <div style={{ '--c': 'var(--violet)' }}><b>2</b><span>Co-founders, one team</span></div>
+            <div style={{ '--c': 'var(--violet)' }}><b>100%</b><span>Code &amp; domain ownership</span></div>
           </div>
           <img className={styles.fig} src="/assets/img/webdigigrow-about-main.jpg" alt="Digital systems illustration" />
           <div className={styles.pillars}>

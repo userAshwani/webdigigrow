@@ -1,27 +1,25 @@
-// WebDigiGrow logo: a "W" whose last stroke rises into a growth arrow, in the
-// brand red and blue, followed by the wordmark. `tone="light"` is for dark
-// backgrounds.
-export function LogoMark({ size = 40, className }) {
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} className={className} aria-hidden="true" focusable="false">
-      <path d="M5 11 14.5 37 24 17" fill="none" stroke="#E5383B" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M24 17 33.5 37 41.6 13" fill="none" stroke="#1E5EFF" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M44.6 3.6 47 13.4 37.6 10.2z" fill="#1E5EFF" stroke="#1E5EFF" strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx="24" cy="17" r="2.6" fill="#fff" stroke="#0B1220" strokeWidth="1.6" />
-    </svg>
-  );
-}
+// WebDigiGrow logo: the original red and blue "W" with circuit nodes and a
+// grey growth arrow, plus the serif wordmark and tagline. The artwork lives in
+// public/brand/*.svg as cached image files, so it is not repeated in every
+// page's HTML. The gaps in the mark are transparent, so it sits on any
+// background; use tone="light" on dark backgrounds.
 
-export default function Logo({ tone = "dark", size = 40, tagline = false }) {
+// Horizontal lockup: viewBox 3819 x 670.
+const LOCKUP_RATIO = 3819 / 670;
+
+export default function Logo({ tone = "dark", height = 46, priority = false }) {
   return (
-    <span className={`logo logo--${tone}`}>
-      <LogoMark size={size} className="logo__mark" />
-      <span className="logo__text">
-        <span className="logo__name">
-          WebDigi<em>Grow</em>
-        </span>
-        {tagline ? <span className="logo__tagline">Build Fast. Grow Smart.</span> : null}
-      </span>
-    </span>
+    <img
+      className={`logo logo--${tone}`}
+      src={`/brand/webdigigrow-logo-${tone}.svg`}
+      alt="WebDigiGrow"
+      width={Math.round(height * LOCKUP_RATIO)}
+      height={height}
+      // The SVG has no intrinsic size, so the height is set here (CSS may
+      // override it per breakpoint) and the width follows its aspect ratio.
+      style={{ "--logo-h": `${height}px` }}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+    />
   );
 }

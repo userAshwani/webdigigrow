@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
-import { LogoMark } from "@/components/ui/Logo";
 import { business, whatsappLink } from "@/data/business";
 
 // One quote form for the whole site. Any element with a `data-quote`
@@ -48,8 +47,10 @@ export default function QuoteDialog() {
       </button>
       <div className="quote-dialog__grid">
         <div className="quote-dialog__side">
-          <LogoMark size={44} />
-          <h2>Tell us what you want to build</h2>
+          <span className="quote-dialog__badge">Usually replies the same day</span>
+          <h2>
+            Tell us what you want to <em>build.</em>
+          </h2>
           <p>A website, an online store or a mobile app: we will reply with a clear plan, timeline and fixed quote.</p>
           <ul className="checklist">
             {["Free consultation, no obligation", "Fixed quote before any work starts", "You own the code, domain and data", "Support after launch"].map((t) => (
@@ -69,7 +70,9 @@ export default function QuoteDialog() {
           </div>
         </div>
         <div className="quote-dialog__form">
-          <h3 id="quote-dialog-title">Get a free quote</h3>
+          <h3 id="quote-dialog-title">
+            Get a <em>free</em> quote
+          </h3>
           <p>Takes 30 seconds. We usually reply the same working day.</p>
           <EnquiryForm key={formKey} source="quote-popup">
             <EnquiryFields idPrefix="qd" />

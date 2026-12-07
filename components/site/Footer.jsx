@@ -6,7 +6,6 @@ import { services } from "@/data/services";
 
 const company = [
   { href: "/about", label: "About Us" },
-  { href: "/projects", label: "Our Work" },
   { href: "/services", label: "All Services" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQs" },
@@ -22,24 +21,18 @@ export default function Footer() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" aria-label="WebDigiGrow home">
-            <Logo tone="light" tagline />
+            <Logo height={52} />
           </Link>
           <p>
             Website and mobile app development for businesses in Delhi NCR and across India. Fast sites, useful apps and the SEO
             that brings customers to them.
           </p>
-          <div className="footer-social">
-            <a href={business.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <Icon name="facebook" size={16} />
+          <div className="footer-mail">
+            <a href={`mailto:${business.email}`}>
+              {business.email} <Icon name="arrowUpRight" size={15} />
             </a>
-            <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <Icon name="instagram" size={16} />
-            </a>
-            <a href={business.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <Icon name="linkedin" size={16} />
-            </a>
-            <a href={business.social.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-              <Icon name="twitter" size={16} />
+            <a href={`tel:${business.phone}`}>
+              {business.phoneDisplay} <Icon name="arrowUpRight" size={15} />
             </a>
           </div>
         </div>
@@ -113,8 +106,21 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {year} WebDigiGrow. All rights reserved.</p>
-        <p>Website &amp; Mobile App Development · Delhi NCR, India</p>
+        <p>© {year} WebDigiGrow. Website &amp; Mobile App Development, Delhi NCR.</p>
+        <div className="footer-social">
+          <a href={business.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <Icon name="facebook" size={16} />
+          </a>
+          <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <Icon name="instagram" size={16} />
+          </a>
+          <a href={business.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <Icon name="linkedin" size={16} />
+          </a>
+          <a href={business.social.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <Icon name="twitter" size={16} />
+          </a>
+        </div>
       </div>
     </footer>
   );

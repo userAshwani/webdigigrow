@@ -15,7 +15,7 @@ export default function CtaBand({
           </div>
           <div className="cta__actions">
             <button type="button" className="btn btn--primary" data-quote>
-              Get a Free Quote <Icon name="arrowRight" size={18} className="btn__arrow" />
+              Get a Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
             </button>
             <a className="btn btn--outline-light" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}

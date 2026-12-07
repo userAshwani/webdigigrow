@@ -25,7 +25,7 @@ export default function ServicesGrid({ heading = true, exclude }) {
             intro="Our main work is website and app development. Everything else we offer exists to help those bring in more customers."
           >
             <Link className="btn btn--ghost" href="/services">
-              All services <Icon name="arrowRight" size={18} className="btn__arrow" />
+              All services <Icon name="arrowUpRight" className="btn__arrow" />
             </Link>
           </SectionHead>
         ) : null}
@@ -69,7 +69,7 @@ export default function ServicesGrid({ heading = true, exclude }) {
             <h3>Not sure what you need?</h3>
             <p>Tell us about your business and we will suggest the simplest way to get more customers online.</p>
             <button type="button" className="btn btn--light btn--sm" data-quote>
-              Get free advice <Icon name="arrowRight" size={16} className="btn__arrow" />
+              Get free advice <Icon name="arrowUpRight" className="btn__arrow" />
             </button>
           </div>
         </div>

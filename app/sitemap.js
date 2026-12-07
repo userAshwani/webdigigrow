@@ -6,7 +6,6 @@ const routes = [
   { path: "/",                           priority: 1,   changeFrequency: "weekly"  },
   { path: "/about",                      priority: 0.8, changeFrequency: "monthly" },
   { path: "/services",                   priority: 0.9, changeFrequency: "weekly"  },
-  { path: "/projects",                   priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq",                        priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog",                       priority: 0.7, changeFrequency: "weekly"  },
   { path: "/contact",                    priority: 0.8, changeFrequency: "monthly" },

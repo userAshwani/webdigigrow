@@ -1,4 +1,4 @@
-import { Manrope, Sora } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import Analytics from "@/components/common/Analytics";
 import { business, SITE_URL } from "@/data/business";
 import "./globals.css";
@@ -7,8 +7,7 @@ import "@/styles/home.css";
 import "@/styles/blocks.css";
 
 // Self-hosted by Next.js: no request goes to Google when a page loads.
-const sora = Sora({ subsets: ["latin"], variable: "--font-head", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 // Site-wide defaults only. Every page sets its own title, description,
 // canonical URL and Open Graph tags through pageMetadata() in data/seo.js;
@@ -39,14 +38,14 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${sora.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={dmSans.variable}>
       <body>
         {children}
         <Analytics />

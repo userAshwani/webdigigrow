@@ -11,6 +11,8 @@ const nextConfig = {
       { source: '/financial-growth-consulting',destination: '/custom-software-development',permanent: true },
       { source: '/creative-brand-strategy',    destination: '/branding-design',           permanent: true },
       { source: '/digital-marketing-solutions',destination: '/digital-marketing-seo',     permanent: true },
+      // The portfolio page is retired; send old links to the services overview.
+      { source: '/projects',                   destination: '/services',                  permanent: true },
     ];
   },
 };

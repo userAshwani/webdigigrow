@@ -63,8 +63,8 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
           <textarea id={id("message")} name="message" placeholder="e.g. A website for my clinic with online appointment booking" />
         </div>
       </div>
-      <button type="submit" className="btn btn--primary btn--block" style={{ marginTop: 18 }}>
-        {submitLabel} <Icon name="arrowRight" size={18} className="btn__arrow" />
+      <button type="submit" className="btn btn--blue btn--block" style={{ marginTop: 18 }}>
+        {submitLabel} <Icon name="arrowUpRight" className="btn__arrow" />
       </button>
       <p className="form-note">
         <Icon name="shield" size={16} /> No spam. We reply within working hours, usually the same day.
