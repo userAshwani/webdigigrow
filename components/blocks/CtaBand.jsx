@@ -8,16 +8,16 @@ export default function CtaBand({
   return (
     <section className="section section--tight-top cta-wrap">
       <div className="container">
-        <div className="cta" data-reveal="zoom">
+        <div className="cta" data-reveal="scale">
           <div className="cta__text">
             <h2>{title}</h2>
             <p>{text}</p>
           </div>
           <div className="cta__actions">
             <button type="button" className="btn btn--primary" data-quote>
-              Get a Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
+              Get a free quote
             </button>
-            <a className="btn btn--outline-light" href={`tel:${business.phone}`}>
+            <a className="btn btn--ghost" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
             </a>
             <a className="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

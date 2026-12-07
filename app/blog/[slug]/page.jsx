@@ -122,7 +122,7 @@ export default async function BlogPostPage({ params }) {
               <h3>Need a website or app for your business?</h3>
               <p>Talk to our team for a free consultation and a fixed quote.</p>
               <button type="button" className="btn btn--primary btn--block" data-quote>
-                Get a Free Quote
+                Get a free quote
               </button>
               <a className="btn btn--dark btn--block" href={`tel:${business.phone}`}>
                 <Icon name="phone" size={18} /> {business.phoneDisplay}

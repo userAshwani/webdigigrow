@@ -38,7 +38,7 @@ export default function BlogGrid({ posts, heading = true, soft = true }) {
             intro="Practical advice on websites, apps, SEO and marketing for Indian businesses."
           >
             <Link className="btn btn--ghost" href="/blog">
-              All articles <Icon name="arrowUpRight" className="btn__arrow" />
+              All articles
             </Link>
           </SectionHead>
         ) : null}

@@ -2,79 +2,63 @@ import EnquiryForm from "@/components/common/EnquiryForm";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
-import { services } from "@/data/services";
 
-// Blue "let's talk" panel: contact details beside the enquiry form, with a
-// strip of services scrolling along the bottom.
+// Ways to reach us beside the enquiry form.
 export default function ContactBlock({ id = "contact", heading = "Let's talk about your project", as: Tag = "h2" }) {
-  const strip = services.map((s) => (
-    <span key={s.path} className="talk__chip">
-      <Icon name={s.icon} size={16} /> {s.name}
-    </span>
-  ));
+  const ways = [
+    { icon: "phone", tone: "blue", label: "Call us", value: business.phoneDisplay, href: `tel:${business.phone}` },
+    { icon: "whatsapp", tone: "green", label: "WhatsApp", value: "Chat with us now", href: whatsappLink(), external: true },
+    { icon: "mail", tone: "amber", label: "Email", value: business.email, href: `mailto:${business.email}` }
+  ];
 
   return (
-    <section className="section talk-wrap" id={id}>
-      <div className="container">
-        <div className="talk" data-reveal="zoom">
-          <div className="talk__grid">
-            <div className="talk__info">
-              <span className="talk__badge">Free consultation</span>
-              <Tag>{heading}</Tag>
-              <p className="talk__lead">
-                Share a few details and we will call you back with ideas, a timeline and a fixed quote. Prefer to talk now? Call or
-                WhatsApp us.
-              </p>
-              <div className="btn-row">
-                <a className="btn btn--light" href={`tel:${business.phone}`}>
-                  <Icon name="phone" size={18} /> {business.phoneDisplay}
+    <section className="section contact" id={id}>
+      <div className="container contact__grid">
+        <div className="contact__info" data-reveal>
+          <span className="eyebrow">Free consultation</span>
+          <Tag>{heading}</Tag>
+          <p className="lead">
+            Share a few details and we will call you back with ideas, a timeline and a fixed quote. Prefer to talk now? Call or
+            WhatsApp us.
+          </p>
+          <ul className="contact__ways">
+            {ways.map((w) => (
+              <li key={w.label}>
+                <a href={w.href} {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <span className={`icon-badge icon-badge--${w.tone}`}>
+                    <Icon name={w.icon} size={20} />
+                  </span>
+                  <span>
+                    <small>{w.label}</small>
+                    <strong>{w.value}</strong>
+                  </span>
+                  <Icon name="arrowRight" size={18} />
                 </a>
-                <a className="btn btn--outline-light" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={18} /> WhatsApp us
-                </a>
-              </div>
-              <ul className="talk__list">
-                <li>
-                  <Icon name="mail" size={18} />
-                  <a href={`mailto:${business.email}`}>{business.email}</a>
-                </li>
-                <li>
-                  <Icon name="clock" size={18} />
-                  Mon–Sat, 10am–7pm
-                </li>
-                <li>
-                  <Icon name="mapPin" size={18} />
-                  {business.serviceAreaLabel}
-                </li>
-              </ul>
-              <a className="talk__google" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-                <Icon name="google" size={20} />
-                <span>
-                  <strong>
-                    {business.googleRating.toFixed(1)} ★ on Google · {business.googleReviewCount} reviews
-                  </strong>
-                  <small>Read our reviews</small>
-                </span>
-                <Icon name="arrowUpRight" size={16} />
+              </li>
+            ))}
+          </ul>
+          <ul className="contact__meta">
+            <li>
+              <Icon name="clock" size={18} /> Mon–Sat, 10am–7pm
+            </li>
+            <li>
+              <Icon name="mapPin" size={18} /> {business.serviceAreaLabel}
+            </li>
+            <li>
+              <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
+                <Icon name="google" size={18} /> {business.googleRating.toFixed(1)} ★ from {business.googleReviewCount} Google
+                reviews
               </a>
-            </div>
-            <div className="talk__form">
-              <p className="talk__form-label">Project enquiry</p>
-              <h3>
-                Get a <em>free</em> quote
-              </h3>
-              <p>We usually reply the same working day.</p>
-              <EnquiryForm source={`${id}-section`}>
-                <EnquiryFields idPrefix={id} />
-              </EnquiryForm>
-            </div>
-          </div>
-          <div className="talk__strip" aria-hidden="true">
-            <div className="talk__track">
-              <div className="talk__group">{strip}</div>
-              <div className="talk__group">{strip}</div>
-            </div>
-          </div>
+            </li>
+          </ul>
+        </div>
+
+        <div className="contact__form" data-reveal="scale">
+          <h3>Get a free quote</h3>
+          <p>We usually reply the same working day.</p>
+          <EnquiryForm source={`${id}-section`}>
+            <EnquiryFields idPrefix={id} />
+          </EnquiryForm>
         </div>
       </div>
     </section>

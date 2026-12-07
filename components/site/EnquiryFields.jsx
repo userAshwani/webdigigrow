@@ -14,7 +14,7 @@ export const BUDGET_OPTIONS = ["Not sure yet", "Under ₹25,000", "₹25,000 –
 
 // The fields shared by every enquiry form; wrap them in <EnquiryForm>.
 // `idPrefix` keeps label/input ids unique when two forms are on one page.
-export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "Get My Free Quote" }) {
+export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "Get my free quote" }) {
   const id = (name) => `${idPrefix}-${name}`;
   return (
     <>
@@ -63,8 +63,8 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
           <textarea id={id("message")} name="message" placeholder="e.g. A website for my clinic with online appointment booking" />
         </div>
       </div>
-      <button type="submit" className="btn btn--blue btn--block" style={{ marginTop: 18 }}>
-        {submitLabel} <Icon name="arrowUpRight" className="btn__arrow" />
+      <button type="submit" className="btn btn--primary btn--block" style={{ marginTop: 18 }}>
+        {submitLabel}
       </button>
       <p className="form-note">
         <Icon name="shield" size={16} /> No spam. We reply within working hours, usually the same day.

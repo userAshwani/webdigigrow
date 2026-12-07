@@ -22,29 +22,13 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
-  const headerRef = useRef(null);
 
-  // Sticky shadow plus the reading-progress line, written as a CSS variable
-  // once per frame so scrolling never re-renders the header.
+  // A thin border appears under the header once the page is scrolled.
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      headerRef.current?.style.setProperty("--progress", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
-      setScrolled(window.scrollY > 8);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Close the drawer whenever the page changes.
@@ -72,11 +56,10 @@ export default function Header() {
 
   return (
     <>
-      <header ref={headerRef} className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-        <span className="scroll-progress" aria-hidden="true" />
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container site-header__inner">
           <Link href="/" className="site-header__brand" aria-label="WebDigiGrow home">
-            <Logo height={50} priority />
+            <Logo height={44} priority />
           </Link>
 
           <nav className="nav" aria-label="Main">
@@ -111,16 +94,11 @@ export default function Header() {
 
           <div className="header-actions">
             <a className="header-call" href={`tel:${business.phone}`}>
-              <span className="header-call__icon">
-                <Icon name="phone" size={18} />
-              </span>
-              <span>
-                <small>Call or WhatsApp</small>
-                <strong>{business.phoneDisplay}</strong>
-              </span>
+              <Icon name="phone" size={18} />
+              {business.phoneDisplay}
             </a>
             <button type="button" className="btn btn--primary btn--sm" data-quote>
-              Get Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
+              Get a free quote
             </button>
             <button
               ref={toggleRef}
@@ -142,7 +120,7 @@ export default function Header() {
         <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="drawer__head">
             <Link href="/" aria-label="WebDigiGrow home">
-              <Logo height={40} />
+              <Logo height={38} />
             </Link>
             <button type="button" className="menu-toggle" style={{ display: "grid" }} aria-label="Close menu" onClick={() => setOpen(false)}>
               <Icon name="close" size={22} />
@@ -175,9 +153,9 @@ export default function Header() {
           </nav>
           <div className="drawer__foot">
             <button type="button" className="btn btn--primary btn--block" data-quote onClick={() => setOpen(false)}>
-              Get Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
+              Get a free quote
             </button>
-            <a className="btn btn--blue btn--block" href={`tel:${business.phone}`}>
+            <a className="btn btn--ghost btn--block" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
             </a>
             <a className="btn btn--wa btn--block" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

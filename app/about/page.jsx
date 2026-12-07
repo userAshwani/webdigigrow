@@ -50,7 +50,7 @@ export default function AboutPage() {
             </p>
             <div className="btn-row" style={{ marginTop: 28 }}>
               <button type="button" className="btn btn--primary" data-quote>
-                Start a project <Icon name="arrowUpRight" className="btn__arrow" />
+                Start a project
               </button>
               <a className="btn btn--ghost" href="/services">
                 Our services

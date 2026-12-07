@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" aria-label="WebDigiGrow home">
-            <Logo height={52} />
+            <Logo height={44} />
           </Link>
           <p>
             Website and mobile app development for businesses in Delhi NCR and across India. Fast sites, useful apps and the SEO

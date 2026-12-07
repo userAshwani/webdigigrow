@@ -49,7 +49,7 @@ export default function ServicesPage() {
       >
         <div className="btn-row">
           <button type="button" className="btn btn--primary" data-quote>
-            Get a Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
+            Get a free quote
           </button>
         </div>
       </PageHero>

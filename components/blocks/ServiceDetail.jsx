@@ -37,7 +37,7 @@ export default function ServiceDetail({ service }) {
       >
         <div className="btn-row">
           <button type="button" className="btn btn--primary" data-quote>
-            Get a Free Quote <Icon name="arrowUpRight" className="btn__arrow" />
+            Get a free quote
           </button>
           <a className="btn btn--ghost" href={whatsappLink(`Hello WebDigiGrow, I want to discuss ${service.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={18} /> WhatsApp Us
@@ -79,7 +79,7 @@ export default function ServiceDetail({ service }) {
               <h3>Get a quote for your {service.shortTitle.toLowerCase()} project</h3>
               <p>Free consultation and a fixed, written quote. We usually reply the same working day.</p>
               <button type="button" className="btn btn--primary btn--block" data-quote>
-                Get a Free Quote
+                Get a free quote
               </button>
               <a className="btn btn--dark btn--block" href={`tel:${business.phone}`}>
                 <Icon name="phone" size={18} /> {business.phoneDisplay}

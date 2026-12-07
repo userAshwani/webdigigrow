@@ -4,8 +4,8 @@
 // page's HTML. The gaps in the mark are transparent, so it sits on any
 // background; use tone="light" on dark backgrounds.
 
-// Horizontal lockup: viewBox 3819 x 670.
-const LOCKUP_RATIO = 3819 / 670;
+// Horizontal lockup: viewBox 3407 x 670.
+const LOCKUP_RATIO = 3407 / 670;
 
 export default function Logo({ tone = "dark", height = 46, priority = false }) {
   return (

@@ -42,41 +42,42 @@ export default function QuoteDialog() {
       onClick={onDialogClick}
       onClose={() => setFormKey((k) => k + 1)}
     >
-      <button type="button" className="quote-dialog__close" aria-label="Close" onClick={() => ref.current?.close()}>
+      <button
+        type="button"
+        className="quote-dialog__close"
+        aria-label="Close"
+        onClick={() => ref.current?.close()}
+      >
         <Icon name="close" size={20} />
       </button>
-      <div className="quote-dialog__grid">
-        <div className="quote-dialog__side">
-          <span className="quote-dialog__badge">Usually replies the same day</span>
-          <h2>
-            Tell us what you want to <em>build.</em>
-          </h2>
-          <p>A website, an online store or a mobile app: we will reply with a clear plan, timeline and fixed quote.</p>
-          <ul className="checklist">
-            {["Free consultation, no obligation", "Fixed quote before any work starts", "You own the code, domain and data", "Support after launch"].map((t) => (
-              <li key={t}>
-                <Icon name="check" />
-                <span>{t}</span>
-              </li>
-            ))}
+      <div className="quote-dialog__body">
+        <div className="quote-dialog__head">
+          <h2 id="quote-dialog-title">Get a free quote</h2>
+          <p>
+            Tell us what you want to build. We reply with a plan, a timeline and
+            a fixed quote, usually the same working day.
+          </p>
+          <ul className="quote-dialog__perks">
+            {["Free consultation", "Fixed quote", "You own the code"].map(
+              (t) => (
+                <li key={t}>
+                  <Icon name="check" size={16} /> {t}
+                </li>
+              ),
+            )}
           </ul>
-          <div className="btn-row">
-            <a className="btn btn--wa btn--sm" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              <Icon name="whatsapp" size={16} /> WhatsApp
-            </a>
-            <a className="btn btn--outline-light btn--sm" href={`tel:${business.phone}`}>
-              <Icon name="phone" size={16} /> Call
-            </a>
-          </div>
         </div>
-        <div className="quote-dialog__form">
-          <h3 id="quote-dialog-title">
-            Get a <em>free</em> quote
-          </h3>
-          <p>Takes 30 seconds. We usually reply the same working day.</p>
-          <EnquiryForm key={formKey} source="quote-popup">
-            <EnquiryFields idPrefix="qd" />
-          </EnquiryForm>
+        <EnquiryForm key={formKey} source="quote-popup">
+          <EnquiryFields idPrefix="qd" />
+        </EnquiryForm>
+        <div className="quote-dialog__alt">
+          <span>Prefer to talk?</span>
+          <a href={`tel:${business.phone}`}>
+            <Icon name="phone" size={16} /> {business.phoneDisplay}
+          </a>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={16} /> WhatsApp
+          </a>
         </div>
       </div>
     </dialog>

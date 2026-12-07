@@ -1,45 +1,33 @@
 import Icon from "@/components/ui/Icon";
-import SplitHeading from "@/components/ui/SplitHeading";
-import Spotlight from "@/components/ui/Spotlight";
+import SectionHead from "@/components/ui/SectionHead";
 import { industries } from "@/data/content";
 
-const tones = ["blue", "red", "amber", "green"];
+const tones = ["blue", "green", "amber", "red"];
 
+// "Who we build for": the kinds of businesses we make websites and apps for.
 export default function Industries() {
   return (
-    <section className="section section--soft industries">
+    <section className="section section--soft">
       <div className="container">
-        <div className="section-head section-head--row">
-          <div>
-            <span className="eyebrow" data-reveal>
-              Who we build for
-            </span>
-            <SplitHeading parts={[{ text: "Websites & apps for" }, { text: "every kind of business", accent: true }]} dot />
-          </div>
-          <p className="industries__intro" data-reveal>
-            From a single clinic to a growing online store, we know what your customers expect to find and how to make them
-            call.
-          </p>
-        </div>
-        <Spotlight className="industries__grid">
+        <SectionHead
+          align="center"
+          eyebrow="Who we build for"
+          title="Websites and apps for every kind of business"
+          intro="From a single clinic to a growing online store, we know what your customers expect to find and how to make them call."
+        />
+        <ul className="industries">
           {industries.map((item, i) => (
-            <article
-              key={item.name}
-              className={`industry industry--${tones[i % tones.length]}`}
-              data-spotlight
-              data-reveal
-              style={{ "--delay": `${(i % 3) * 80}ms` }}
-            >
-              <span className="industry__icon">
+            <li key={item.name} className="industry" data-reveal style={{ "--delay": `${(i % 3) * 70}ms` }}>
+              <span className={`icon-badge icon-badge--${tones[i % tones.length]}`}>
                 <Icon name={item.icon} size={22} />
               </span>
-              <div>
+              <span>
                 <h3>{item.name}</h3>
                 <p>{item.text}</p>
-              </div>
-            </article>
+              </span>
+            </li>
           ))}
-        </Spotlight>
+        </ul>
       </div>
     </section>
   );

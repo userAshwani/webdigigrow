@@ -1,4 +1,4 @@
-import { DM_Sans } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import Analytics from "@/components/common/Analytics";
 import { business, SITE_URL } from "@/data/business";
 import "./globals.css";
@@ -7,7 +7,14 @@ import "@/styles/home.css";
 import "@/styles/blocks.css";
 
 // Self-hosted by Next.js: no request goes to Google when a page loads.
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+  // Next.js has no size-matched fallback for this font yet.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+});
 
 // Site-wide defaults only. Every page sets its own title, description,
 // canonical URL and Open Graph tags through pageMetadata() in data/seo.js;
@@ -45,7 +52,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={dmSans.variable}>
+    <html lang="en-IN" className={googleSans.variable}>
       <body>
         {children}
         <Analytics />

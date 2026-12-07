@@ -1,26 +1,45 @@
+import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import CountUp from "@/components/ui/CountUp";
 import { business, googleMapsLink } from "@/data/business";
 import { reasons } from "@/data/content";
-import { services } from "@/data/services";
 
 const stats = [
   { value: business.yearsInBusiness, suffix: "+", label: "Years building websites & apps" },
   { value: business.googleRating, decimals: 1, suffix: "★", label: "Average Google rating" },
-  { value: business.googleReviewCount, label: "Google reviews from clients" },
-  { value: services.length, label: "Services under one roof" }
+  { value: 100, suffix: "%", label: "Code & domain ownership for you" }
 ];
 
 export default function WhyUs({ title }) {
   return (
     <section className="section">
       <div className="container split why">
-        <div data-reveal="left">
+        <div className="why__visual" data-reveal="scale">
+          <Image
+            src="/assets/img/webdigigrow-about-main.jpg"
+            alt="Website, app, CRM and marketing tools connected into one system"
+            width={455}
+            height={470}
+            sizes="(max-width: 900px) 90vw, 560px"
+          />
+          <div className="why__stats">
+            {stats.map((s) => (
+              <div key={s.label} className="stat">
+                <span className="stat__value">
+                  <CountUp value={s.value} decimals={s.decimals || 0} suffix={s.suffix || ""} />
+                </span>
+                <span className="stat__label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div data-reveal>
           <span className="eyebrow">Why WebDigiGrow</span>
           <h2>
             {title || (
               <>
-                A website is only worth it if it <span className="highlight">brings you customers</span>
+                Built to bring you <span className="highlight">customers</span>, not just compliments
               </>
             )}
           </h2>
@@ -39,24 +58,10 @@ export default function WhyUs({ title }) {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="why__stats" data-reveal="right">
-          {stats.map((s) => (
-            <div key={s.label} className="stat">
-              <span className="stat__value">
-                <CountUp value={s.value} decimals={s.decimals || 0} suffix={s.suffix || ""} />
-              </span>
-              <span className="stat__label">{s.label}</span>
-            </div>
-          ))}
           <a className="why__review" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-            <Icon name="google" size={22} />
-            <span>
-              <strong>Read our Google reviews</strong>
-              <small>See what clients say about working with us</small>
-            </span>
-            <Icon name="arrowUpRight" size={18} />
+            <Icon name="google" size={20} />
+            Read our {business.googleReviewCount} reviews on Google
+            <Icon name="arrowUpRight" size={16} />
           </a>
         </div>
       </div>
