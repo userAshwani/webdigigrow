@@ -1,13 +1,13 @@
 import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
-import Process from "@/components/blocks/Process";
 import ServicesGrid from "@/components/blocks/ServicesGrid";
-import WhyUs from "@/components/blocks/WhyUs";
+import Compare from "@/components/home/Compare";
 import Engineering from "@/components/home/Engineering";
 import Hero from "@/components/home/Hero";
 import Industries from "@/components/home/Industries";
 import LocalArea from "@/components/home/LocalArea";
+import ProjectTimeline from "@/components/home/ProjectTimeline";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
@@ -38,9 +38,9 @@ export default function Home() {
       <Hero />
       <ServicesGrid />
       <Engineering />
-      <Process dark={false} />
+      <ProjectTimeline />
       <Industries />
-      <WhyUs />
+      <Compare />
       <LocalArea />
       <Faq faqs={generalFaqs} />
       <BlogGrid posts={blogPosts.slice(0, 3)} />

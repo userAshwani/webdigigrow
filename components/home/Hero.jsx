@@ -1,17 +1,25 @@
-import Image from "next/image";
+import HeroVisual from "@/components/home/HeroVisual";
 import Icon from "@/components/ui/Icon";
 import { business, googleMapsLink } from "@/data/business";
 
-// Homepage hero: the promise and the two main actions on the left, an
-// illustration of the websites and apps we build on the right.
+// Homepage hero: the promise and the two main actions on the left, the
+// animated illustration of what we build on the right.
 export default function Hero() {
   return (
     <section className="hero">
+      <div className="hero__aurora" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="container hero__grid">
         <div className="hero__copy">
           <h1 className="hero__title">
             <span className="hero__kicker">Website &amp; Mobile App Development Company in Delhi NCR</span>
-            Websites and apps that <span className="highlight">grow your business</span>
+            <span className="hero__line">Websites and apps</span>{" "}
+            <span className="hero__line">
+              that <span className="hero__grad">grow your business</span>
+            </span>
           </h1>
           <p className="hero__lead">
             We design and build fast business websites, online stores and Android &amp; iOS apps, and set them up to be found on
@@ -19,7 +27,7 @@ export default function Hero() {
           </p>
           <div className="btn-row hero__actions">
             <button type="button" className="btn btn--primary" data-quote>
-              Get a free quote
+              Get a free quote <Icon name="arrowRight" size={18} className="btn__go" />
             </button>
             <a className="btn btn--ghost" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
@@ -47,16 +55,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="hero__media">
-          <Image
-            src="/assets/img/webdigigrow-hero-slide-1.jpg"
-            alt="Website dashboard, mobile app and analytics screens built by WebDigiGrow"
-            width={850}
-            height={995}
-            sizes="(max-width: 900px) 80vw, 480px"
-            preload
-          />
-        </div>
+        <HeroVisual />
       </div>
     </section>
   );

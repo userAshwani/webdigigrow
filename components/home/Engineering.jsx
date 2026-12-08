@@ -31,6 +31,43 @@ const scores = [
   { label: "SEO", value: 100 }
 ];
 
+const K = ({ children }) => <span className="c-k">{children}</span>;
+const T = ({ children }) => <span className="c-t">{children}</span>;
+const A = ({ children }) => <span className="c-a">{children}</span>;
+const S = ({ children }) => <span className="c-s">{children}</span>;
+
+// The code shown in the editor, one entry per line; it types itself in
+// line by line when the section scrolls into view.
+const code = [
+  <>
+    <K>export default function</K> <span className="c-f">HomePage</span>() {"{"}
+  </>,
+  <>
+    {"  "}
+    <K>return</K> (
+  </>,
+  <>
+    {"    "}&lt;<T>Page</T> <A>speed</A>=<S>&quot;fast&quot;</S> <A>seo</A>=<S>&quot;ready&quot;</S>&gt;
+  </>,
+  <>
+    {"      "}&lt;<T>Hero</T> <A>cta</A>=<S>&quot;Call now&quot;</S> /&gt;
+  </>,
+  <>
+    {"      "}&lt;<T>Services</T> /&gt;
+  </>,
+  <>
+    {"      "}&lt;<T>WhatsAppButton</T> /&gt;
+  </>,
+  <>
+    {"      "}&lt;<T>EnquiryForm</T> <A>reply</A>=<S>&quot;same day&quot;</S> /&gt;
+  </>,
+  <>
+    {"    "}&lt;/<T>Page</T>&gt;
+  </>,
+  <>{"  "});</>,
+  <>{"}"}</>
+];
+
 // Dark "how we build" section: what makes our websites and apps work, next
 // to a code editor and the quality scores we aim for on every launch.
 export default function Engineering() {
@@ -70,30 +107,17 @@ export default function Engineering() {
             </div>
             <pre className="eng__code">
               <code>
-                <span className="c-k">export default</span> <span className="c-k">function</span>{" "}
-                <span className="c-f">HomePage</span>() {"{"}
-                {"\n  "}
-                <span className="c-k">return</span> (
-                {"\n    "}&lt;<span className="c-t">Page</span> <span className="c-a">speed</span>=
-                <span className="c-s">&quot;fast&quot;</span> <span className="c-a">seo</span>=
-                <span className="c-s">&quot;ready&quot;</span>&gt;
-                {"\n      "}&lt;<span className="c-t">Hero</span> <span className="c-a">cta</span>=
-                <span className="c-s">&quot;Call now&quot;</span> /&gt;
-                {"\n      "}&lt;<span className="c-t">Services</span> /&gt;
-                {"\n      "}&lt;<span className="c-t">WhatsAppButton</span> /&gt;
-                {"\n      "}&lt;<span className="c-t">EnquiryForm</span> <span className="c-a">reply</span>=
-                <span className="c-s">&quot;same day&quot;</span> /&gt;
-                {"\n    "}&lt;/<span className="c-t">Page</span>&gt;
-                {"\n  "});
-                {"\n}"}
+                {code.map((line, i) => (
+                  <span key={i} className="ln" style={{ "--l": i }}>
+                    {line}
+                  </span>
+                ))}
               </code>
             </pre>
             <div className="eng__scores">
               {scores.map((s) => (
                 <div key={s.label} className="eng__score">
-                  <span className="eng__ring" style={{ "--v": s.value }}>
-                    {s.value}
-                  </span>
+                  <span className="eng__ring" style={{ "--v": s.value }} />
                   <small>{s.label}</small>
                 </div>
               ))}
@@ -104,8 +128,10 @@ export default function Engineering() {
         <div className="eng__stack" data-reveal>
           <span>Built with</span>
           <ul>
-            {techStack.map((t) => (
-              <li key={t}>{t}</li>
+            {techStack.map((t, i) => (
+              <li key={t} style={{ "--i": i }}>
+                {t}
+              </li>
             ))}
           </ul>
         </div>

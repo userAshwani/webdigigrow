@@ -22,8 +22,8 @@ export default function ContactBlock({ id = "contact", heading = "Let's talk abo
             WhatsApp us.
           </p>
           <ul className="contact__ways">
-            {ways.map((w) => (
-              <li key={w.label}>
+            {ways.map((w, i) => (
+              <li key={w.label} style={{ "--i": i }}>
                 <a href={w.href} {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className={`icon-badge icon-badge--${w.tone}`}>
                     <Icon name={w.icon} size={20} />

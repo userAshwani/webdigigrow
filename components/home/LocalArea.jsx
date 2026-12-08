@@ -1,3 +1,4 @@
+import CountUp from "@/components/ui/CountUp";
 import Icon from "@/components/ui/Icon";
 import { business, googleMapsLink } from "@/data/business";
 import { serviceAreas } from "@/data/content";
@@ -20,8 +21,8 @@ export default function LocalArea() {
             before work begins.
           </p>
           <ul className="local__areas" aria-label="Areas we serve">
-            {serviceAreas.map((a) => (
-              <li key={a}>
+            {serviceAreas.map((a, i) => (
+              <li key={a} style={{ "--i": i }}>
                 <Icon name="mapPin" size={16} /> {a}
               </li>
             ))}
@@ -32,7 +33,9 @@ export default function LocalArea() {
           <span className="rating-card__head">
             <Icon name="google" size={24} /> Google reviews
           </span>
-          <span className="rating-card__score">{business.googleRating.toFixed(1)}</span>
+          <span className="rating-card__score">
+            <CountUp value={business.googleRating} decimals={1} />
+          </span>
           <span className="stars" aria-hidden="true">
             {[0, 1, 2, 3, 4].map((i) => (
               <Icon key={i} name="star" size={24} />
