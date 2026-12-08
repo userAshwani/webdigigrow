@@ -22,7 +22,7 @@ export const privacySections = [
         "Enquiry details you send us through a form on this website: your name, phone number, email address, the service you are interested in, your budget range, your message and the page you sent it from.",
         "Messages and details you share when you call us, chat with us on WhatsApp or email us.",
         "Project information you give us once we work together, such as content, logins to accounts you ask us to set up, and business details needed for the work.",
-        "Basic technical information, such as your IP address, which we use briefly to stop spam and abuse of our enquiry form.",
+        "Basic technical information, such as your IP address and the time you sent a form, which we use to limit repeated submissions and stop spam and abuse of our enquiry form.",
         "Website usage information collected by analytics tools, such as pages viewed, device and browser type, and approximate location (city level). See the cookies section below."
       ],
       "We do not ask for, and you should not send us, sensitive information such as bank card numbers, passwords to personal accounts or health records through our website forms."
@@ -42,6 +42,14 @@ export const privacySections = [
         "To meet our legal, tax and accounting obligations."
       ],
       "We do not sell or rent your personal information to anyone, and we do not add you to marketing lists without your permission."
+    ]
+  },
+  {
+    id: "consent",
+    title: "Your consent",
+    body: [
+      "When you send us an enquiry, call us, message us on WhatsApp or email us, you agree that we may use the details you share to reply to you and to discuss your project, as described in this policy. We use your information only for these purposes, and for the legal, tax and security purposes listed above.",
+      `You can withdraw your consent at any time by emailing ${business.email}. We will then stop using your information, except where we must keep it by law. Withdrawing consent does not affect anything we did with your information before you withdrew it, and if you are a client it may mean we cannot continue the work that needs that information.`
     ]
   },
   {
@@ -69,7 +77,14 @@ export const privacySections = [
     id: "retention",
     title: "How long we keep information",
     body: [
-      "We keep enquiry details for as long as we need them to respond to you and follow up on your request. If you become a client, we keep project and billing records for as long as needed to provide support and to meet legal and tax requirements. When information is no longer needed, we delete it or make it anonymous."
+      "We keep enquiry details for as long as we need them to respond to you and follow up on your request. Enquiries that do not lead to a project are usually deleted within two years of our last contact with you. If you become a client, we keep project and billing records for as long as needed to provide support and to meet legal and tax requirements. When information is no longer needed, we delete it or make it anonymous."
+    ]
+  },
+  {
+    id: "where-stored",
+    title: "Where your information is stored",
+    body: [
+      "Enquiries sent through our website are stored on our web server and delivered to our business email account. Our hosting, email and analytics providers may store and process information in India or in other countries. Where information is processed outside India, we do so only as permitted under Indian law."
     ]
   },
   {
@@ -83,14 +98,23 @@ export const privacySections = [
     id: "your-rights",
     title: "Your choices and rights",
     body: [
-      "Under Indian law, including the Digital Personal Data Protection Act, 2023, you can ask us to:",
+      "Under Indian law, including the Digital Personal Data Protection Act, 2023 and the rules made under it, you can ask us to:",
       [
-        "Tell you what personal information we hold about you.",
-        "Correct or update information that is wrong or incomplete.",
-        "Delete your information, where we are not required to keep it.",
-        "Stop contacting you about your enquiry or our services."
+        "Tell you what personal information we hold about you, how we use it and who we have shared it with.",
+        "Correct, complete or update information that is wrong or incomplete.",
+        "Delete your information, where we are not required to keep it by law.",
+        "Stop contacting you about your enquiry or our services.",
+        "Accept a person you nominate to use these rights for you if you die or become unable to act yourself."
       ],
-      `To make a request, email ${business.email}. We will reply within a reasonable time and may need to confirm your identity first.`
+      `To make a request, email ${business.email}. We may need to confirm your identity first, and we will reply within 30 days.`
+    ]
+  },
+  {
+    id: "grievances",
+    title: "Questions and complaints",
+    body: [
+      `If you have a question or complaint about how we handle your personal information, write to the Grievance Officer, WebDigiGrow, at ${business.email}. We will acknowledge your message within 7 days and aim to resolve it within 30 days.`,
+      "If you are not satisfied with our reply, you have the right to complain to the Data Protection Board of India."
     ]
   },
   {
@@ -208,10 +232,38 @@ export const termsSections = [
     ]
   },
   {
+    id: "your-content",
+    title: "Content you give us",
+    body: [
+      "You are responsible for the text, images, logos, product details and other material you give us to use in your project. If a claim is made against us because that material breaks someone else's rights or the law, you agree to cover the reasonable costs and losses that result."
+    ]
+  },
+  {
+    id: "events-outside-our-control",
+    title: "Events outside anyone's control",
+    body: [
+      "Neither side is responsible for a delay or failure caused by events beyond reasonable control, such as natural disasters, epidemics, government orders, power or internet outages, or failures of third-party platforms. If this happens, we will tell you as soon as we can and agree a new timeline with you."
+    ]
+  },
+  {
     id: "ending-a-project",
     title: "Ending a project",
     body: [
       "Either side may end a project by giving written notice. You pay for the work completed up to that point and for any third-party costs already incurred, and we hand over the work completed for which payment has been received."
+    ]
+  },
+  {
+    id: "notices",
+    title: "Notices and messages",
+    body: [
+      `Approvals, change requests and notices about a project can be given by email or WhatsApp and count as written notice. Our email address for notices is ${business.email}. Please send yours from the email address or phone number you use for the project.`
+    ]
+  },
+  {
+    id: "privacy",
+    title: "Privacy",
+    body: [
+      "Our Privacy Policy explains how we collect and use personal information, including the details you send us through this website and during a project."
     ]
   },
   {
@@ -226,6 +278,13 @@ export const termsSections = [
     title: "Changes to these terms",
     body: [
       "We may update these terms from time to time. The latest version will always be on this page. Changes do not affect projects already agreed under an earlier quote unless both sides agree."
+    ]
+  },
+  {
+    id: "contact",
+    title: "Contact us",
+    body: [
+      `If you have any question about these terms, email us at ${business.email} or call us on ${business.phoneDisplay}.`
     ]
   }
 ];
