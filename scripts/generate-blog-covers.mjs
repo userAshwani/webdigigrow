@@ -79,7 +79,24 @@ const ICONS = {
   'custom-crm-development-cost': ['users', 'calculator', 'sliders-h'],
   'website-developer-delhi-ncr': ['laptop-code', 'map-marker-alt', 'globe'],
   'app-developer-delhi-ncr': ['mobile-alt', 'map-marker-alt', 'code'],
-  'seo-company-near-me-delhi-ncr': ['search', 'map-marker-alt', 'chart-line']
+  'seo-company-near-me-delhi-ncr': ['search', 'map-marker-alt', 'chart-line'],
+  'website-development-company-delhi': ['laptop-code', 'building', 'check'],
+  'shopify-vs-custom-website': ['shopping-bag', 'shopping-cart', 'code'],
+  'wordpress-vs-custom-website': ['b:wordpress', 'code', 'bolt'],
+  'static-vs-dynamic-website': ['server', 'file-code', 'bolt'],
+  'pages-for-business-website': ['sitemap', 'th-large', 'globe'],
+  'homepage-content-guide': ['home', 'pen-fancy', 'mouse-pointer'],
+  'domain-hosting-ssl-explained': ['globe', 'server', 'lock'],
+  'get-more-enquiries-from-website': ['inbox', 'phone', 'b:whatsapp'],
+  'clinic-website-development': ['clinic-medical', 'user-md', 'calendar-check'],
+  'real-estate-website-development': ['city', 'map-marked-alt', 'key'],
+  'school-coaching-website-development': ['school', 'graduation-cap', 'chalkboard-teacher'],
+  'restaurant-website-online-ordering': ['utensils', 'concierge-bell', 'motorcycle'],
+  'manufacturer-exporter-website': ['industry', 'ship', 'file-invoice'],
+  'multilingual-website-hindi-english': ['language', 'globe', 'font'],
+  'website-accessibility-basics': ['universal-access', 'eye', 'keyboard'],
+  'progressive-web-app-business': ['mobile-alt', 'download', 'wifi'],
+  'website-handover-checklist': ['clipboard-check', 'key', 'user-shield']
 };
 
 const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);
