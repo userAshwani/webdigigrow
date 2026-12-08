@@ -61,13 +61,13 @@ export const generalFaqs = [
 
 // Homepage "who we build for" grid.
 export const industries = [
-  { icon: "heartPulse", name: "Clinics & Doctors", text: "Appointment booking websites, patient apps and Google Maps visibility." },
-  { icon: "bookOpen", name: "Schools & Coaching", text: "Admission enquiry sites, student apps, fee and attendance portals." },
-  { icon: "home", name: "Real Estate", text: "Property listing websites with lead capture straight into a CRM." },
-  { icon: "coffee", name: "Restaurants & Cafés", text: "Menu websites, online ordering and delivery apps without commissions." },
-  { icon: "shoppingBag", name: "Retail & Online Stores", text: "E-commerce websites and shopping apps with UPI and COD payments." },
-  { icon: "scissors", name: "Salons, Spas & Gyms", text: "Booking apps, memberships and WhatsApp reminders for your clients." },
-  { icon: "plane", name: "Travel & Hotels", text: "Tour and stay booking websites with enquiry forms that convert." },
-  { icon: "truck", name: "Logistics & Delivery", text: "Driver apps, live order tracking and dispatch dashboards." },
-  { icon: "briefcase", name: "B2B & Manufacturers", text: "Catalogue websites, dealer portals and quote request systems." }
+  { icon: "heartPulse", name: "Clinics & Doctors", image: "/assets/img/home/ind-clinic.webp", imageAlt: "Illustration of a clinic with an online appointment calendar", text: "Appointment booking websites, patient apps and Google Maps visibility." },
+  { icon: "bookOpen", name: "Schools & Coaching", image: "/assets/img/home/ind-school.webp", imageAlt: "Illustration of a school with a graduation cap and an open book", text: "Admission enquiry sites, student apps, fee and attendance portals." },
+  { icon: "home", name: "Real Estate", image: "/assets/img/home/ind-real-estate.webp", imageAlt: "Illustration of a house for sale with keys and a map pin", text: "Property listing websites with lead capture straight into a CRM." },
+  { icon: "coffee", name: "Restaurants & Cafés", image: "/assets/img/home/ind-restaurant.webp", imageAlt: "Illustration of an Indian thali with an online food order", text: "Menu websites, online ordering and delivery apps without commissions." },
+  { icon: "shoppingBag", name: "Retail & Online Stores", image: "/assets/img/home/ind-retail.webp", imageAlt: "Illustration of a shop front with shopping bags", text: "E-commerce websites and shopping apps with UPI and COD payments." },
+  { icon: "scissors", name: "Salons, Spas & Gyms", image: "/assets/img/home/ind-salon.webp", imageAlt: "Illustration of a salon mirror, scissors and gym weights", text: "Booking apps, memberships and WhatsApp reminders for your clients." },
+  { icon: "plane", name: "Travel & Hotels", image: "/assets/img/home/ind-travel.webp", imageAlt: "Illustration of a palace, an aeroplane and a suitcase", text: "Tour and stay booking websites with enquiry forms that convert." },
+  { icon: "truck", name: "Logistics & Delivery", image: "/assets/img/home/ind-logistics.webp", imageAlt: "Illustration of a delivery truck with parcels and route pins", text: "Driver apps, live order tracking and dispatch dashboards." },
+  { icon: "briefcase", name: "B2B & Manufacturers", image: "/assets/img/home/ind-manufacturing.webp", imageAlt: "Illustration of a factory with gears and boxes", text: "Catalogue websites, dealer portals and quote request systems." }
 ];

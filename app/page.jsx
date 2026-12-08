@@ -3,6 +3,7 @@ import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
 import LpHero from "@/components/landing/LpHero";
 import LpIndustries from "@/components/landing/LpIndustries";
+import LpJourney from "@/components/landing/LpJourney";
 import LpLocal from "@/components/landing/LpLocal";
 import LpProcess from "@/components/landing/LpProcess";
 import LpServices from "@/components/landing/LpServices";
@@ -39,6 +40,7 @@ export default function Home() {
         <LpHero />
         <LpServices />
         <LpShowcase />
+        <LpJourney />
         <LpProcess />
         <LpWhy />
         <LpIndustries />

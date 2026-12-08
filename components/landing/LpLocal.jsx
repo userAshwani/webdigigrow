@@ -1,18 +1,22 @@
+import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { business, whatsappLink } from "@/data/business";
 
-// City pins on the stylised Delhi NCR map, positioned roughly as they sit.
+// City pins floating over the Delhi NCR skyline illustration, placed
+// roughly as the cities sit around Delhi.
 const pins = [
-  { name: "Delhi", x: 46, y: 34, main: true },
-  { name: "Gurugram", x: 26, y: 62 },
-  { name: "Noida", x: 70, y: 52 },
-  { name: "Ghaziabad", x: 78, y: 28 },
-  { name: "Faridabad", x: 56, y: 78 }
+  { name: "Delhi", x: 48, y: 17, main: true },
+  { name: "Gurugram", x: 18, y: 36 },
+  { name: "Noida", x: 76, y: 30 },
+  { name: "Ghaziabad", x: 86, y: 11 },
+  { name: "Faridabad", x: 58, y: 44 }
 ];
+const main = pins[0];
 
 const areas = ["Delhi", "New Delhi", "Noida", "Greater Noida", "Gurugram", "Ghaziabad", "Faridabad", "All of India"];
 
-// Local section for Delhi NCR searches, with an animated map of the area.
+// Local section for Delhi NCR searches, with an illustrated skyline
+// (India Gate, Qutub Minar, Lotus Temple, NCR offices) and animated pins.
 // Service pages pass their own title and paragraphs.
 export default function LpLocal({ title, paragraphs }) {
   return (
@@ -59,7 +63,8 @@ export default function LpLocal({ title, paragraphs }) {
           </div>
         </div>
 
-        <div className="lp-map" data-reveal="scale" aria-hidden="true">
+        <div className="lp-map" data-reveal="scale" aria-hidden="true" style={{ "--mx": `${main.x}%`, "--my": `${main.y}%` }}>
+          <Image className="lp-map__art" src="/assets/img/home/delhi-ncr.webp" alt="" fill sizes="(max-width: 900px) 92vw, 600px" />
           <span className="lp-map__ring lp-map__ring--1" />
           <span className="lp-map__ring lp-map__ring--2" />
           <span className="lp-map__ring lp-map__ring--3" />
@@ -67,7 +72,7 @@ export default function LpLocal({ title, paragraphs }) {
             {pins
               .filter((p) => !p.main)
               .map((p) => (
-                <line key={p.name} x1="46" y1="34" x2={p.x} y2={p.y} />
+                <line key={p.name} x1={main.x} y1={main.y} x2={p.x} y2={p.y} />
               ))}
           </svg>
           {pins.map((p, i) => (

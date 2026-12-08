@@ -16,8 +16,8 @@ const tabs = [
     points: ["Custom design that matches your brand", "Fast on mid-range phones and slow networks", "Call, WhatsApp and enquiry tracking", "Easy content updates without a developer"],
     href: "/website-development",
     cta: "Website development",
-    image: "/assets/img/webdigigrow-service-web-app.jpg",
-    alt: "Business website shown on a laptop and a phone",
+    image: "/assets/img/home/web-laptop.webp",
+    alt: "Sample clinic website with online booking on a laptop and a phone",
     badge: { icon: "gauge", title: "Built for speed", text: "Pages load fast on mobile data" }
   },
   {
@@ -30,8 +30,8 @@ const tabs = [
     points: ["One codebase for Android and iOS", "OTP login, UPI payments and notifications", "Admin panel to manage everything", "Store launch and updates after release"],
     href: "/app-development",
     cta: "App development",
-    image: "/assets/img/webdigigrow-project-web-app.jpg",
-    alt: "Mobile app screens next to a matching admin dashboard",
+    image: "/assets/img/home/app-phones.webp",
+    alt: "Sample food ordering and appointment booking apps on two phones",
     badge: { icon: "rocket", title: "Store-ready launch", text: "Play Store and App Store" }
   },
   {
@@ -44,8 +44,8 @@ const tabs = [
     points: ["Product pages designed to sell", "UPI, cards, wallets and COD", "Courier and inventory integration", "SEO-ready categories and products"],
     href: "/website-development",
     cta: "E-commerce websites",
-    image: "/assets/img/webdigigrow-service-marketing.jpg",
-    alt: "Online store dashboard with sales and marketing charts",
+    image: "/assets/img/home/store-phone.webp",
+    alt: "Sample online store app with products, cart, UPI payment and delivery tracking",
     badge: { icon: "shoppingBag", title: "Smooth checkout", text: "Fewer abandoned carts" }
   },
   {
@@ -58,8 +58,8 @@ const tabs = [
     points: ["Lead capture from every channel", "Follow-up reminders and pipelines", "WhatsApp and payment integrations", "Reports your managers will actually use"],
     href: "/crm-development",
     cta: "CRM development",
-    image: "/assets/img/webdigigrow-service-crm.jpg",
-    alt: "CRM pipeline with leads, tasks and automated follow-ups",
+    image: "/assets/img/home/crm-dashboard.webp",
+    alt: "Sample CRM dashboard with leads, follow-ups and a sales pipeline",
     badge: { icon: "zap", title: "Automated follow-ups", text: "No lead left waiting" }
   }
 ];
@@ -161,7 +161,7 @@ export default function LpShowcase() {
               </div>
               <div className="lp-panel__visual">
                 <span className="lp-panel__glow" aria-hidden="true" />
-                <Image src={t.image} alt={t.alt} width={520} height={390} sizes="(max-width: 900px) 90vw, 520px" />
+                <Image src={t.image} alt={t.alt} width={1240} height={900} sizes="(max-width: 900px) 90vw, 560px" />
                 <span className="lp-panel__badge">
                   <span className={`lp-icon lp-icon--${t.tone} lp-icon--sm`}>
                     <Icon name={t.badge.icon} size={16} />
