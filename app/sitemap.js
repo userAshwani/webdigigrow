@@ -30,10 +30,10 @@ export default function sitemap() {
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));
-  // Every blog post is listed automatically, dated by its publish date.
+  // Every blog post is listed automatically, dated by its last update.
   const posts = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated || post.date),
     changeFrequency: "monthly",
     priority: 0.7
   }));

@@ -12,9 +12,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// Read the JSON file directly (not via data/blogPosts.js) so this script
-// works under plain Node regardless of ESM JSON-import-attribute support.
-const blogPosts = JSON.parse(readFileSync(path.join(root, 'data', 'blogPosts.json'), 'utf8'));
+// Same reader the website uses: posts come from content/blog/*.md.
+const { readBlogPosts } = await import(pathToFileURL(path.join(root, 'lib', 'blog-source.mjs')).href);
+const blogPosts = readBlogPosts(root);
 const outDir = path.join(root, 'public', 'assets', 'img', 'blog');
 const asset = (p) => pathToFileURL(path.join(root, 'public', p)).href;
 // Font Awesome is only used to draw the covers, so it lives outside public/.
@@ -72,8 +72,14 @@ const ICONS = {
   'ai-automation-for-indian-sme': ['robot', 'cogs', 'chart-pie'],
   'digital-marketing-strategy-india': ['bullhorn', 'chart-pie', 'users'],
   'app-development-india-guide': ['mobile-alt', 'b:android', 'b:apple'],
-  'website-development-cost-india': ['rupee-sign', 'globe', 'calculator'],
-  'ecommerce-website-development-india': ['shopping-bag', 'credit-card', 'truck']
+  'website-development-cost-india': ['calculator', 'globe', 'clipboard-list'],
+  'ecommerce-website-development-india': ['shopping-bag', 'credit-card', 'truck'],
+  'app-development-cost-india': ['mobile-alt', 'calculator', 'layer-group'],
+  'ecommerce-website-cost-india': ['shopping-cart', 'calculator', 'boxes'],
+  'custom-crm-development-cost': ['users', 'calculator', 'sliders-h'],
+  'website-developer-delhi-ncr': ['laptop-code', 'map-marker-alt', 'globe'],
+  'app-developer-delhi-ncr': ['mobile-alt', 'map-marker-alt', 'code'],
+  'seo-company-near-me-delhi-ncr': ['search', 'map-marker-alt', 'chart-line']
 };
 
 const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);

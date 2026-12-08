@@ -1,9 +1,9 @@
-// All blog content lives in blogPosts.json. This file only loads that JSON
-// and provides small helpers. To add, edit or remove a post, edit the JSON
-// file directly — nothing else needs to change.
-import blogPostsData from './blogPosts.json';
+// Blog posts live in content/blog/<slug>.md (see lib/blog-source.mjs for the
+// format). They are read once when the site is built. To add a post, add a
+// Markdown file there and run `npm run blog-covers -- <slug>` for its image.
+import { readBlogPosts } from "@/lib/blog-source.mjs";
 
-export const blogPosts = blogPostsData;
+export const blogPosts = readBlogPosts();
 
 export const blogPostList = blogPosts;
 
