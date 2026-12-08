@@ -742,8 +742,10 @@ main {
   overflow-x: clip;
 }
 
-/* Native dropdown lists use the system font, so characters such as the rupee
-   sign in the budget options do not download an extra web font file. */
-option {
+/* Native dropdown lists, and the budget dropdown (its options contain the
+   rupee sign), use the system font, so the rupee sign does not download an
+   extra web font file on every page. */
+option,
+select[name="budget"] {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
