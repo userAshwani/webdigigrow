@@ -1,5 +1,5 @@
-// Shared copy used by several pages: process steps, reasons to choose us,
-// the general FAQs, industries, service areas and the technology we use.
+// Shared copy used by several pages: process steps, the general FAQs and
+// the industries we build for.
 
 export const processSteps = [
   {
@@ -21,25 +21,6 @@ export const processSteps = [
     title: "Launch & grow",
     text: "We go live, connect Google Search Console, Analytics and your Business Profile, and stay with you for support.",
     icon: "trendingUp"
-  }
-];
-
-export const reasons = [
-  {
-    title: "Built to bring enquiries",
-    text: "Every page has clear Call, WhatsApp and quote buttons, with tracking so you can see which pages bring customers."
-  },
-  {
-    title: "Fast on every phone",
-    text: "Most of your customers browse on mobile. We build for mid-range Android phones on 4G, not just office laptops."
-  },
-  {
-    title: "Ready for Google from day one",
-    text: "Clean URLs, page titles, structured data, sitemap and Google Business Profile setup are part of every build."
-  },
-  {
-    title: "One team, start to finish",
-    text: "Website, mobile app, hosting and marketing handled by one team, so you never chase three different freelancers."
   }
 ];
 
@@ -89,24 +70,4 @@ export const industries = [
   { icon: "plane", name: "Travel & Hotels", text: "Tour and stay booking websites with enquiry forms that convert." },
   { icon: "truck", name: "Logistics & Delivery", text: "Driver apps, live order tracking and dispatch dashboards." },
   { icon: "briefcase", name: "B2B & Manufacturers", text: "Catalogue websites, dealer portals and quote request systems." }
-];
-
-// Places we serve, shown on the homepage and used for local SEO copy.
-export const serviceAreas = ["Delhi", "New Delhi", "Noida", "Greater Noida", "Gurugram", "Ghaziabad", "Faridabad", "Remote across India"];
-
-export const techStack = [
-  "Next.js",
-  "React",
-  "React Native",
-  "Flutter",
-  "Node.js",
-  "WordPress",
-  "Shopify",
-  "WooCommerce",
-  "Firebase",
-  "Razorpay",
-  "Android",
-  "iOS",
-  "Google Analytics",
-  "Search Console"
 ];

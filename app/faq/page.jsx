@@ -46,16 +46,18 @@ export default function FaqPage() {
       <JsonLd data={schema} />
       <PageHero
         eyebrow="FAQs"
+        icon="lightbulb"
+        tone="violet"
         title="Website & app development: your questions answered"
         intro={`${count} answers on cost, timelines, ownership, Google rankings and support. If your question isn't here, call or WhatsApp us.`}
         current="FAQs"
       />
-      <section className="section section--tight-top">
+      <section className="section faq-page">
         <div className="container">
           <FaqExplorer groups={groups} whatsappHref={whatsappLink("Hello WebDigiGrow, I have a question.")} />
         </div>
       </section>
-      <CtaBand title="Still have a question?" text="Talk to us directly. We will answer honestly, even if the answer is that you don't need us." />
+      <CtaBand title="Still have a question?" text="Talk to us directly. We will answer honestly, even if the answer is that you don't need us." tone="violet" />
     </PageShell>
   );
 }

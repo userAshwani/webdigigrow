@@ -17,6 +17,8 @@ export default function BlogPage() {
     <PageShell>
       <PageHero
         eyebrow="Blog"
+        icon="bookOpen"
+        tone="teal"
         title="Guides on websites, apps and getting more customers online"
         current="Blog"
         intro="Straightforward advice for business owners in India: what things cost, what actually works, and what to avoid."

@@ -7,7 +7,7 @@ date: 02 Jul 2026
 updated: 08 Dec 2026
 imageAlt: Digital marketing strategy for lead generation in India
 excerpt: Posting on social media and running a few ads is not a strategy. Here is a practical, step-by-step approach to digital marketing that brings real enquiries for Indian businesses, from defining customers to tracking every lead.
-metaTitle: Digital Marketing Strategy for Lead Generation India | WebDigiGrow
+metaTitle: Digital Marketing Strategy for Leads in India | WebDigiGrow
 metaDescription: A practical digital marketing plan for Indian businesses: define customers, fix your website, choose channels, follow up fast and measure what brings enquiries.
 service: /digital-marketing-seo
 ---

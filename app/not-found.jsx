@@ -34,10 +34,10 @@ export default function NotFound() {
             help.
           </p>
           <div className="btn-row nf__actions">
-            <Link className="btn btn--primary" href="/">
+            <Link className="btn btn--grad" href="/">
               <Icon name="home" size={18} /> Back to home
             </Link>
-            <a className="btn btn--ghost" href={`tel:${business.phone}`}>
+            <a className="btn btn--tonal" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
             </a>
           </div>

@@ -4,11 +4,12 @@ import Icon from "@/components/ui/Icon";
 import { services } from "@/data/services";
 
 // Colour for each service card, in the same order as data/services.js.
-const tones = ["blue", "green", "violet", "orange", "pink", "teal", "amber"];
+const tones = ["blue", "green", "violet", "teal", "pink", "orange", "amber"];
 
 // Colourful bento grid of every service: website and app development as the
 // two large gradient cards, the supporting services as tinted cards.
-export default function LpServices() {
+// On the Services page itself (`standalone`), the link to /services is hidden.
+export default function LpServices({ standalone = false }) {
   return (
     <section className="section lp-services" id="services">
       <div className="container">
@@ -23,9 +24,11 @@ export default function LpServices() {
               that turn a good-looking product into a steady source of business.
             </p>
           </div>
-          <Link className="btn btn--ghost" href="/services">
-            Explore all services <Icon name="arrowRight" size={16} />
-          </Link>
+          {standalone ? null : (
+            <Link className="btn btn--ghost" href="/services">
+              Explore all services <Icon name="arrowRight" size={16} />
+            </Link>
+          )}
         </div>
 
         <div className="lp-bento">

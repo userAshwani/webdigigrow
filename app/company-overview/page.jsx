@@ -1,5 +1,7 @@
 import CompanyOverview from "@/components/brochure/CompanyOverview";
 import PageShell from "@/components/site/PageShell";
+import JsonLd from "@/components/ui/JsonLd";
+import { SITE_URL } from "@/data/business";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
@@ -9,9 +11,19 @@ export const metadata = pageMetadata({
   path: "/company-overview"
 });
 
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Company Overview" }
+  ]
+};
+
 export default function CompanyOverviewPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumb} />
       <CompanyOverview />
     </PageShell>
   );

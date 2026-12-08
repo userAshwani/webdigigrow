@@ -8,7 +8,7 @@ const service = servicePages["ai-ml-automation"];
 export const metadata = pageMetadata({
   title: "AI & Automation Development Company in India | WebDigiGrow",
   description:
-    "AI chatbots, workflow automation, machine learning models and smart dashboards for Indian businesses. Practical AI from WebDigiGrow that saves time and wins more leads.",
+    "AI chatbots, workflow automation and smart dashboards for businesses in Delhi NCR and India. Practical AI from WebDigiGrow that saves time and wins more leads.",
   path: "/ai-ml-automation",
   keywords: ["AI development company India", "AI chatbot development", "business automation India", "AI automation agency Delhi", "OpenAI integration India"]
 });

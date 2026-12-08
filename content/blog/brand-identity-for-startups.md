@@ -7,7 +7,7 @@ date: 30 Sep 2026
 updated: 08 Dec 2026
 imageAlt: Brand identity design for startups
 excerpt: A logo is only one piece of a brand. Here is what a complete brand identity includes, why it matters for startups and small businesses, and how to build one that looks professional and stays consistent as you grow.
-metaTitle: Brand Identity for Startups | Logo, Colours, Guidelines | WebDigiGrow
+metaTitle: Brand Identity for Startups: Logo & Colours | WebDigiGrow
 metaDescription: What a startup brand identity includes beyond the logo: positioning, name, colours, typography, voice and guidelines, plus how to build one that grows with you.
 service: /branding-design
 ---

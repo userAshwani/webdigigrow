@@ -162,6 +162,8 @@ export default async function BlogPostPage({ params }) {
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
       <PageHero
         eyebrow={post.category}
+        icon="bookOpen"
+        art={false}
         title={post.title}
         intro={post.excerpt}
         crumbs={[{ href: "/blog", label: "Blog" }]}

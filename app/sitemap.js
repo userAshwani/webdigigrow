@@ -2,6 +2,10 @@ import { blogPosts } from "@/data/blogPosts";
 
 const siteUrl = "https://webdigigrow.com";
 
+// When the site's pages last changed in a meaningful way. Update this when
+// page content is revised, so Google can trust the dates it sees here.
+const SITE_UPDATED = new Date("2026-12-08");
+
 const routes = [
   { path: "/",                           priority: 1,   changeFrequency: "weekly"  },
   { path: "/about",                      priority: 0.8, changeFrequency: "monthly" },
@@ -23,7 +27,7 @@ const routes = [
 ];
 
 export default function sitemap() {
-  const lastModified = new Date();
+  const lastModified = SITE_UPDATED;
   const pages = routes.map((route) => ({
     url: `${siteUrl}${route.path}`,
     lastModified,

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CtaBand from "@/components/blocks/CtaBand";
 import Faq from "@/components/blocks/Faq";
 import LpLocal from "@/components/landing/LpLocal";
 import ServiceTypeTabs from "@/components/service/ServiceTypeTabs";
@@ -531,27 +532,11 @@ export default function ServiceDetail({ service }) {
         </div>
       </section>
 
-      <section className="section sp-cta-wrap">
-        <div className="container">
-          <div className="sp-cta" data-reveal="scale">
-            <div className="sp-cta__text">
-              <h2>Ready to start your {inSentence(service.shortTitle)} project?</h2>
-              <p>Tell us what you need. We will reply with a clear plan, timeline and fixed quote, free of charge.</p>
-            </div>
-            <div className="sp-cta__actions">
-              <button type="button" className="btn btn--grad lp-btn-lg" data-quote>
-                Get a free quote <Icon name="arrowRight" size={18} />
-              </button>
-              <a className="btn btn--light lp-btn-lg" href={`tel:${business.phone}`}>
-                <Icon name="phone" size={18} /> {business.phoneDisplay}
-              </a>
-              <a className="btn btn--wa lp-btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={18} /> WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        tone={look.tone}
+        title={`Ready to start your ${inSentence(service.shortTitle)} project?`}
+        text="Tell us what you need. We will reply with a clear plan, timeline and fixed quote, free of charge."
+      />
     </div>
   );
 }

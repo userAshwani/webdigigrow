@@ -15,7 +15,7 @@ export const structuredData = {
   "@id": `${SITE_URL}/#business`,
   "name": business.legalName,
   "url": `${SITE_URL}/`,
-  "logo": `${SITE_URL}/brand/webdigigrow-logo.png`,
+  "logo": `${SITE_URL}/logo.png`,
   "image": `${SITE_URL}/brand/og-image.png`,
   "description": business.shortDescription,
   "telephone": business.phone,

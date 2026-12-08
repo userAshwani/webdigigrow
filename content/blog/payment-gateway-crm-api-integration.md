@@ -7,7 +7,7 @@ date: 26 Sep 2026
 updated: 08 Dec 2026
 imageAlt: API integration connecting payment gateway CRM and website
 excerpt: When your website, payment gateway, CRM, accounting and WhatsApp work in isolation, staff end up copying data by hand. API integration connects them so information flows automatically. Here is what that means in plain language.
-metaTitle: API Integration for Businesses | Payments, CRM, Website | WebDigiGrow
+metaTitle: API Integration: Payments, CRM & Website | WebDigiGrow
 metaDescription: API integration in plain language: how connecting your website, payment gateway, CRM, accounting and WhatsApp removes manual work, plus common integrations and tips.
 service: /custom-software-development
 ---

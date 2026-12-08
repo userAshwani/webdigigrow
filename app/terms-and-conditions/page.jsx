@@ -16,6 +16,8 @@ export default function TermsPage() {
     <PageShell>
       <PageHero
         eyebrow="Legal"
+        icon="shield"
+        art={false}
         title="Terms & Conditions"
         intro="The terms for using this website and working with us, written in plain language."
       />

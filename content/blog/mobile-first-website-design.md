@@ -7,7 +7,7 @@ date: 17 Sep 2026
 updated: 08 Dec 2026
 imageAlt: Mobile-first website design on smartphones
 excerpt: Most of your visitors are on a phone, yet many business websites are still designed on a big screen and squeezed down afterwards. Here is what mobile-first design really means and the details that turn mobile visitors into enquiries.
-metaTitle: Mobile-First Website Design | Better Phone Experience | WebDigiGrow
+metaTitle: Mobile-First Website Design Guide | WebDigiGrow
 metaDescription: What mobile-first website design means, why it matters for Indian businesses, and the practical details (tap targets, forms, speed, call buttons) that win enquiries.
 service: /website-development
 ---

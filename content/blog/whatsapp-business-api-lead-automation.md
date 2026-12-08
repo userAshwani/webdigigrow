@@ -7,7 +7,7 @@ date: 14 Oct 2026
 updated: 08 Dec 2026
 imageAlt: WhatsApp Business API lead follow-up automation
 excerpt: Your customers already live on WhatsApp. The WhatsApp Business API lets you respond to every enquiry instantly, send reminders and updates automatically and keep every conversation connected to your CRM. Here is how it works and how to use it well.
-metaTitle: WhatsApp Business API Automation India | Lead Follow-Up | WebDigiGrow
+metaTitle: WhatsApp Business API Lead Automation in India | WebDigiGrow
 metaDescription: How Indian businesses use the WhatsApp Business API to reply to leads instantly, send reminders and updates, connect chats to a CRM and follow up without spamming.
 service: /ai-ml-automation
 ---

@@ -7,7 +7,7 @@ date: 04 Oct 2026
 updated: 08 Dec 2026
 imageAlt: Website redesign checklist to protect SEO and traffic
 excerpt: A redesign should bring more enquiries, not a sudden drop in Google traffic. This step-by-step checklist covers planning, URL mapping, 301 redirects, content, testing and the first weeks after launch.
-metaTitle: Website Redesign Checklist | Relaunch Without Losing SEO | WebDigiGrow
+metaTitle: Website Redesign Checklist Without Losing SEO | WebDigiGrow
 metaDescription: Redesign your website without losing Google rankings: a step-by-step checklist for planning, URL mapping, 301 redirects, content, testing and post-launch checks.
 service: /website-development
 ---

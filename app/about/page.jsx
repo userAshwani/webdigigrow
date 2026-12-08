@@ -1,17 +1,16 @@
 import Link from "next/link";
 import CtaBand from "@/components/blocks/CtaBand";
-import Process from "@/components/blocks/Process";
-import WhyUs from "@/components/blocks/WhyUs";
+import LpProcess from "@/components/landing/LpProcess";
+import LpWhy from "@/components/landing/LpWhy";
 import PageHero from "@/components/site/PageHero";
 import PageShell from "@/components/site/PageShell";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
-import SectionHead from "@/components/ui/SectionHead";
-import { business, googleMapsLink } from "@/data/business";
+import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: "About WebDigiGrow | Website & App Development Company in Delhi NCR",
+  title: "About WebDigiGrow | Website & App Developers in Delhi NCR",
   description:
     "WebDigiGrow is a website and mobile app development company serving Delhi NCR and India. Learn how we work, what we build and why businesses choose us.",
   path: "/about"
@@ -53,10 +52,10 @@ const teams = [
 ];
 
 const values = [
-  { icon: "message", title: "Plain talk", text: "We explain options in simple words, tell you what you don't need, and put everything in writing." },
-  { icon: "shield", title: "No lock-in", text: "Your domain, hosting, code and app store accounts are in your name. You are always free to leave." },
-  { icon: "zap", title: "Speed matters", text: "Fast pages rank better and sell more, so performance is part of every build, not an extra." },
-  { icon: "headphones", title: "Here after launch", text: "Updates, fixes and new features when you need them, from the same team that built it." }
+  { icon: "message", tone: "blue", title: "Plain talk", text: "We explain options in simple words, tell you what you don't need, and put everything in writing." },
+  { icon: "shield", tone: "green", title: "No lock-in", text: "Your domain, hosting, code and app store accounts are in your name. You are always free to leave." },
+  { icon: "zap", tone: "orange", title: "Speed matters", text: "Fast pages rank better and sell more, so performance is part of every build, not an extra." },
+  { icon: "headphones", tone: "violet", title: "Here after launch", text: "Updates, fixes and new features when you need them, from the same team that built it." }
 ];
 
 // "Company at a glance" card shown beside the page heading.
@@ -99,29 +98,30 @@ export default function AboutPage() {
     <PageShell>
       <PageHero
         eyebrow="About us"
+        icon="users"
         title="A website and app development company built around your growth"
         intro="WebDigiGrow designs and builds websites, Android and iOS apps and business software for companies across Delhi NCR and India, along with the SEO and marketing that bring customers to them."
         current="About us"
         media={<CompanyCard />}
       >
-        <div className="btn-row">
-          <button type="button" className="btn btn--primary" data-quote>
-            Start a project <Icon name="arrowRight" size={18} className="btn__go" />
+        <div className="sp-hero__actions">
+          <button type="button" className="btn btn--grad lp-btn-lg" data-quote>
+            Start a project <Icon name="arrowRight" size={18} />
           </button>
-          <Link className="btn btn--ghost" href="/services">
-            Our services
-          </Link>
+          <a className="btn btn--wa lp-btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} /> WhatsApp us
+          </a>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="container about-story">
           <div data-reveal="left">
-            <span className="eyebrow">Who we are</span>
+            <span className="lp-eyebrow">Who we are</span>
             <h2>
-              We build for <span className="highlight">results</span>, not just for launch day
+              We build for <span className="grad-text">results</span>, not just for launch day
             </h2>
-            <p className="lead">
+            <p className="sp-lead">
               For more than {business.yearsInBusiness} years we have built websites, online stores, mobile apps and business software
               for clinics, retailers, schools, service companies and startups.
             </p>
@@ -139,9 +139,9 @@ export default function AboutPage() {
           <div className="teams" data-reveal="right">
             <p className="teams__label">Three teams, one partner</p>
             {teams.map((t, i) => (
-              <Link key={t.title} href={t.href} className="team" style={{ "--i": i }}>
-                <span className={`icon-badge icon-badge--${t.tone}`}>
-                  <Icon name={t.icon} size={22} />
+              <Link key={t.title} href={t.href} className={`team lp-ind__card lp-ind__card--${t.tone}`} style={{ "--i": i }}>
+                <span className="lp-ind__icon">
+                  <Icon name={t.icon} size={24} />
                 </span>
                 <span>
                   <h3>{t.title}</h3>
@@ -156,26 +156,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--soft values">
+      <section className="section sp-included sp--blue">
         <div className="container">
-          <SectionHead align="center" eyebrow="How we work with you" title="What you can expect from us" />
-          <div className="grid grid-4">
+          <div className="lp-head lp-head--center" data-reveal>
+            <span className="lp-eyebrow">How we work with you</span>
+            <h2>
+              What you can <span className="grad-text">expect from us</span>
+            </h2>
+            <p>The same promises on every project, whether it is a five-page website or a full mobile app.</p>
+          </div>
+          <ul className="sp-bento">
             {values.map((v, i) => (
-              <div key={v.title} className="card" data-reveal style={{ "--delay": `${i * 90}ms` }}>
-                <span className="icon-badge icon-badge--blue">
+              <li key={v.title} className={`sp-bento__item lp-icon--${v.tone}`} data-reveal style={{ "--delay": `${i * 90}ms` }}>
+                <span className={`lp-icon lp-icon--${v.tone}`}>
                   <Icon name={v.icon} size={22} />
                 </span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <WhyUs title="Why businesses choose WebDigiGrow" />
-      <Process />
-      <CtaBand />
+      <LpWhy />
+      <LpProcess />
+      <CtaBand title="Let's build something your customers love" />
     </PageShell>
   );
 }
