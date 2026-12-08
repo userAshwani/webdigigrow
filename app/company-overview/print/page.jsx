@@ -2,7 +2,7 @@ import CompanyOverview from '@/components/brochure/CompanyOverview';
 
 // Used only by `npm run brochure` to print the PDF. Not linked from the site.
 export const metadata = {
-  title: 'Company Overview (print)',
+  title: 'WebDigiGrow Company Overview',
   robots: { index: false, follow: false }
 };
 

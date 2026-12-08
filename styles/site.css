@@ -401,6 +401,22 @@
   white-space: nowrap;
 }
 
+/* On phones a long page name wraps onto a second line (then stops)
+   instead of being cut to a few words. */
+@media (max-width: 640px) {
+  .breadcrumb [aria-current="page"] {
+    display: -webkit-box;
+    max-width: 100%;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .breadcrumb [aria-current="page"]::before {
+    margin-right: 6px;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {

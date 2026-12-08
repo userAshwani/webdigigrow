@@ -107,6 +107,10 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {year} WebDigiGrow. Website &amp; Mobile App Development, Delhi NCR.</p>
+        <nav className="footer-legal" aria-label="Legal">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+        </nav>
         <div className="footer-social">
           <a href={business.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <Icon name="facebook" size={16} />

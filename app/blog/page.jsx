@@ -18,6 +18,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Blog"
         title="Guides on websites, apps and getting more customers online"
+        current="Blog"
         intro="Straightforward advice for business owners in India: what things cost, what actually works, and what to avoid."
       />
       <BlogGrid posts={blogPosts} heading={false} />

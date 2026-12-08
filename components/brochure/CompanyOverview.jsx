@@ -1,159 +1,128 @@
-import styles from './brochure.module.css';
+import Icon from "@/components/ui/Icon";
+import { business } from "@/data/business";
+import { industries, processSteps } from "@/data/content";
+import { servicePages } from "@/data/servicePages";
+import { services } from "@/data/services";
+import styles from "./brochure.module.css";
 
-export const BROCHURE_PDF = '/downloads/webdigigrow-company-overview.pdf';
+export const BROCHURE_PDF = "/downloads/webdigigrow-company-overview.pdf";
 
-// logo.jpg has a white background, so it sits in a white rounded badge on the yellow bands
-const LOGO = '/brand/webdigigrow-logo.png';
+// Company overview brochure. Each <section class=sheet> is one A4 page; the
+// same markup is the on-screen page and, through /company-overview/print,
+// the PDF. Text comes from the same data files as the website.
 
-const services = {
-  web: {
-    num: '01', title: 'Website Development', img: '/assets/img/webdigigrow-service-web-app.jpg',
-    desc: 'Fast, SEO-ready business websites and web platforms that turn visitors into enquiries.',
-    items: ['Responsive pages for mobile, tablet and desktop', 'Enquiry forms and WhatsApp chat', 'Technical SEO and fast load times', 'Admin panel for content updates'],
-    tech: ['Next.js', 'React', 'Node.js', 'Tailwind'],
-    ideal: 'startups, clinics, shops and service businesses.'
-  },
-  mobile: {
-    num: '02', title: 'Mobile App Development', img: '/assets/img/webdigigrow-project-web-app.jpg',
-    desc: 'Android and iOS apps from one codebase, with secure APIs and store-ready releases.',
-    items: ['One codebase for Android and iOS', 'Login, payments and push notifications', 'Screens designed for daily use', 'Play Store and App Store submission'],
-    tech: ['React Native', 'Node.js'],
-    ideal: 'brands that sell or book through an app.'
-  },
-  crm: {
-    num: '03', title: 'CRM & ERP Development', img: '/assets/img/webdigigrow-service-crm.jpg',
-    desc: 'Custom CRM and ERP software shaped around how your team sells, operates and reports.',
-    items: ['Lead and deal pipeline', 'Role-based access and audit trails', 'Automated follow-ups and reminders', 'Dashboards and custom reports'],
-    tech: ['React', 'Node.js', 'MERN stack'],
-    ideal: 'sales teams that have outgrown spreadsheets.'
-  },
-  custom: {
-    num: '04', title: 'Custom Software Development', img: '/assets/img/webdigigrow-service-software.jpg',
-    desc: 'Enterprise-grade internal tools, portals and business platforms built for performance and security.',
-    items: ['Internal tools and admin panels', 'Client and partner portals', 'Permissions for every user role', 'Integrations with existing systems'],
-    tech: ['React', 'Node.js', 'MERN stack'],
-    ideal: 'businesses with unique internal workflows.'
-  },
-  ai: {
-    num: '05', title: 'AI & ML Automation', img: '/assets/img/webdigigrow-team-development.png',
-    desc: 'AI chatbots, document processing and workflow automation that remove repetitive manual work.',
-    items: ['Chatbots for website and WhatsApp', 'Invoice and document extraction', 'Automated follow-ups and weekly reports', 'Smart routing of enquiries'],
-    tech: [],
-    ideal: 'teams that handle many enquiries, invoices or reports.'
-  },
-  ecom: {
-    num: '06', title: 'E-Commerce Solutions', img: '/assets/img/webdigigrow-hero-slide-4.jpg',
-    desc: 'Online stores and retail platforms with secure payments, inventory and order management.',
-    items: ['Product catalogue and search', 'Secure checkout and payment gateways', 'Coupons, carts and order tracking', 'Inventory and stock alerts'],
-    tech: ['Next.js', 'Node.js', 'Razorpay'],
-    ideal: 'shops and brands selling online in India.'
-  },
-  api: {
-    num: '07', title: 'API Integration', img: '/assets/img/webdigigrow-blog-software.jpg',
-    desc: 'Connect your website, apps and third-party systems so data flows reliably between them.',
-    items: ['Payments, maps and CRM connections', 'Signed webhooks with automatic retries', 'Authentication and rate limiting', 'Monitoring and error alerts'],
-    tech: [],
-    ideal: 'businesses joining several tools into one flow.'
-  },
-  seo: {
-    num: '08', title: 'SEO Growth Systems', img: '/assets/img/webdigigrow-service-seo.jpg',
-    desc: 'Technical SEO, on-page authority and local search visibility, so the right customers find you first.',
-    items: ['Keyword and competitor research', 'Technical audits and speed fixes', 'Monthly content plan', 'Google Business and local search'],
-    tech: [],
-    ideal: 'businesses that want steady organic enquiries.'
-  },
-  perf: {
-    num: '09', title: 'Digital & Performance Marketing', img: '/assets/img/webdigigrow-service-marketing.jpg',
-    desc: 'Targeted campaigns engineered for qualified leads, stronger return on ad spend and a bigger share of your market.',
-    items: ['Google and Meta ad campaigns', 'Landing pages built to convert', 'Conversion tracking', 'Weekly ROAS reports'],
-    tech: [],
-    ideal: 'brands ready to scale paid enquiries.'
-  },
-  social: {
-    num: '10', title: 'Social Media Management', img: '/assets/img/webdigigrow-team-marketing.png',
-    desc: 'Consistent, on-brand content and community management that keeps your audience engaged month after month.',
-    items: ['Monthly content calendar', 'Posts, reels and stories', 'Community replies', 'Monthly performance report'],
-    tech: [],
-    ideal: 'brands that want a steady, active presence.'
-  },
-  design: {
-    num: '11', title: 'Graphic Designing', img: '/assets/img/webdigigrow-team-creative.png',
-    desc: 'Posters, social creatives, presentations and marketing collateral that look sharp on every screen.',
-    items: ['Social posts and banners', 'Posters and brochures', 'Presentations and decks', 'Print-ready and digital files'],
-    tech: [],
-    ideal: 'businesses that need consistent, sharp creatives.'
-  },
-  brand: {
-    num: '12', title: 'Branding & UI/UX Design', img: '/assets/img/webdigigrow-service-brand-strategy.jpg',
-    desc: 'Logos, brand identity and user interfaces that give your business a strong, premium presence.',
-    items: ['Logo and brand guidelines', 'Colour and type system', 'Website and app interface design', 'Clickable prototypes'],
-    tech: [],
-    ideal: 'new brands and businesses refreshing their identity.'
-  }
-};
+const svc = Object.fromEntries(services.map((s) => [s.path.slice(1), s]));
+const tones = ["blue", "green", "amber", "red"];
 
-const shortLabel = {
-  web: 'Next.js, React, Node.js', mobile: 'Android and iOS', crm: 'Sales and operations',
-  custom: 'Internal tools and portals', ai: 'Chatbots and workflows', ecom: 'Stores and checkout',
-  api: 'Connected systems', seo: 'Rankings and local search', perf: 'Ads and lead generation',
-  social: 'Content and community', design: 'Posters and creatives', brand: 'Identity and interfaces'
-};
-
-const pairs = [['web', 'mobile'], ['crm', 'custom'], ['ai', 'ecom'], ['api', 'seo'], ['perf', 'social'], ['design', 'brand']];
-const pairTitles = ['Websites and mobile apps', 'Software that runs your business', 'Automate the work, sell online',
-  'Connected systems, higher rankings', 'Campaigns that bring leads', 'Design that makes you memorable'];
-const pairKickers = ['Development', 'Business software', 'Automation & commerce', 'Integration & search', 'Marketing', 'Creative'];
-
-const devKeys = ['web', 'mobile', 'crm', 'custom', 'ai', 'ecom', 'api'];
-const marketKeys = [['seo', 'var(--coral)'], ['perf', 'var(--coral)'], ['social', 'var(--coral)'], ['design', 'var(--violet)'], ['brand', 'var(--violet)']];
-
-// Yellow header band (logo in a white rounded badge) and yellow footer band
-function Band({ section, page }) {
+function Sheet({ section, page, children, className = "" }) {
   return (
-    <>
-      <div className={styles.band}>
-        <div className={styles.bandLogo}><img src={LOGO} alt="WebDigiGrow" /></div>
-        <div className={styles.bandSec}>{section}</div>
-      </div>
-      <div className={styles.foot}>
-        <span>webdigigrow.com</span>
+    <section className={`${styles.sheet} ${className}`}>
+      <header className={styles.head}>
+        <img src="/brand/webdigigrow-logo-dark.svg" alt="WebDigiGrow" className={styles.headLogo} />
+        <span>{section}</span>
+      </header>
+      <div className={styles.body}>{children}</div>
+      <footer className={styles.foot}>
+        <span>webdigigrow.com · {business.phoneDisplay}</span>
         <b>{page}</b>
-      </div>
-    </>
+      </footer>
+    </section>
   );
 }
 
-function Svc({ s, color }) {
+function Badge({ icon, tone = "blue", size = 18 }) {
   return (
-    <div className={styles.svc} style={{ '--c': color }}>
-      <div className={styles.imgWrap}><img className={styles.demo} src={s.img} alt={s.title} /></div>
-      <div className={styles.svcHead}>
-        <span className={styles.num}>{s.num}</span>
-        <h3>{s.title}</h3>
-      </div>
-      <p className={styles.desc}>{s.desc}</p>
-      <div className={styles.k}>What&apos;s included</div>
-      <ul>
-        {s.items.map((i) => <li key={i}>{i}</li>)}
-      </ul>
-      {s.tech.length > 0 && (
-        <>
-          <div className={styles.k}>Built with</div>
-          <div className={styles.chips}>{s.tech.map((t) => <span key={t}>{t}</span>)}</div>
-        </>
-      )}
-      <div className={styles.ideal}><b>Ideal for:</b> {s.ideal}</div>
-    </div>
+    <span className={`${styles.badge} ${styles[tone]}`}>
+      <Icon name={icon} size={size} />
+    </span>
   );
 }
 
-function Tile({ k }) {
+// A full page for one of the two main services.
+function MainService({ slug, page, kicker }) {
+  const s = servicePages[slug];
+  const info = svc[slug];
   return (
-    <div className={styles.tile}>
-      <img src={services[k].img} alt="" />
-      <div className={styles.tileText}>
-        <b>{services[k].title}</b>
-        <small>{shortLabel[k]}</small>
+    <Sheet section={kicker} page={page}>
+      <div className={styles.svcTop}>
+        <div>
+          <p className={styles.eyebrow}>{s.title}</p>
+          <h2 className={styles.h2}>{s.overview.title}</h2>
+          <p className={styles.lead}>{s.intro}</p>
+          <ul className={styles.checks}>
+            {s.highlights.map((h) => (
+              <li key={h}>
+                <Icon name="check" size={14} /> {h}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.svcImg}>
+          <img src={info.image} alt={info.imageAlt} />
+        </div>
+      </div>
+
+      <h3 className={styles.h3}>{s.included.title}</h3>
+      <div className={styles.grid3}>
+        {s.included.items.map((item, i) => (
+          <div key={item.title} className={styles.card}>
+            <Badge icon={item.icon} tone={tones[i % 4]} />
+            <b>{item.title}</b>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 className={styles.h3}>{s.types.title}</h3>
+      <div className={styles.types}>
+        {s.types.items.map((t, i) => (
+          <div key={t.title} className={styles.type}>
+            <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <b>{t.title}</b>
+              <div className={styles.tags}>
+                {t.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.tech}>
+        <span>Built with</span>
+        {s.quality.tech.slice(0, 7).map((t) => (
+          <i key={t}>{t}</i>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
+// A compact block for the other services, three or two to a page.
+function SmallService({ slug, tone }) {
+  const s = servicePages[slug];
+  const info = svc[slug];
+  return (
+    <div className={styles.small}>
+      <div className={styles.smallImg}>
+        <img src={info.image} alt={info.imageAlt} />
+      </div>
+      <div className={styles.smallText}>
+        <p className={`${styles.eyebrow} ${styles[`t_${tone}`]}`}>{s.title}</p>
+        <h3>{s.overview.title}</h3>
+        <p>{info.short}</p>
+        <ul className={styles.dots}>
+          {s.included.items.slice(0, 4).map((item) => (
+            <li key={item.title}>{item.title}</li>
+          ))}
+        </ul>
+        <div className={styles.tags}>
+          {s.types.items.slice(0, 4).map((t) => (
+            <span key={t.title}>{t.title}</span>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -163,155 +132,292 @@ export default function CompanyOverview() {
   return (
     <div className={styles.wrap}>
       <div className={styles.topbar}>
-        <a className={styles.back} href="/">&larr; Back to website</a>
-        <a className={styles.download} href={BROCHURE_PDF} download>Download PDF</a>
+        <a className={styles.back} href="/">
+          &larr; Back to website
+        </a>
+        <a className={styles.download} href={BROCHURE_PDF} download>
+          <Icon name="download" size={18} /> Download PDF
+        </a>
       </div>
 
-      {/* 1. COVER */}
+      {/* 1. Cover */}
       <section className={`${styles.sheet} ${styles.cover}`}>
-        <div className={styles.coverGlow} />
-        <svg className={styles.coverChart} viewBox="0 0 800 1123" aria-hidden="true">
-          <polyline points="0,900 120,840 230,860 340,760 450,700 560,600 670,520 800,380" fill="none" stroke="#F9B20B" strokeWidth="3" opacity="0.35" />
-          <polyline points="0,980 150,930 260,950 380,850 500,800 620,700 800,560" fill="none" stroke="#7FA0FF" strokeWidth="2" opacity="0.3" />
-          {[[120, 840], [340, 760], [560, 600], [800, 380]].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="7" fill="#F9B20B" opacity="0.5" />
-          ))}
-        </svg>
-        <div className={styles.coverTop}>
-          <div className={styles.logoCard}><img src={LOGO} alt="WebDigiGrow logo" /></div>
-          <span className={styles.edition}>Company Profile 2026</span>
-          <h1>Company<span>Overview</span></h1>
-          <p className={styles.tag}>Build Fast. Grow Smart.</p>
-          <p className={styles.sub}>A website and app development company serving Delhi NCR. We build websites, apps, CRM systems and the SEO and marketing that bring customers to them.</p>
+        <div className={styles.aurora} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className={styles.coverInner}>
+          <img src="/brand/webdigigrow-logo-dark.svg" alt="WebDigiGrow - Website & App Development" className={styles.coverLogo} />
+          <span className={styles.edition}>Company Overview · 2026</span>
+          <h1 className={styles.coverTitle}>
+            Websites and apps
+            <br />
+            that <span>grow your business</span>
+          </h1>
+          <p className={styles.coverSub}>
+            WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. We build
+            fast websites, Android and iOS apps, CRM and custom software, and the SEO that brings customers to them.
+          </p>
           <div className={styles.pills}>
-            <span>SEO</span><span>Web &amp; Apps</span><span>CRM</span><span>Automation</span><span>Marketing</span><span>Branding</span>
+            {services.map((s, i) => (
+              <span key={s.path} className={styles[tones[i % 4]]}>
+                <Icon name={s.icon} size={14} /> {s.name}
+              </span>
+            ))}
           </div>
         </div>
-        <div className={styles.coverFrame}>
-          <img src="/assets/img/webdigigrow-hero-slide-1.jpg" alt="Digital growth systems illustration" />
+        <div className={styles.coverArt}>
+          <img src="/assets/img/webdigigrow-hero-slide-1.jpg" alt="Website, mobile app and dashboard screens" />
         </div>
         <div className={styles.coverBar}>
-          <div><small>Website</small><b>webdigigrow.com</b><span>Web, apps, CRM and marketing</span></div>
-          <div><small>Serving</small><b>Delhi NCR</b><span>and clients across India</span></div>
-          <div><small>Edition</small><b>2026</b><span>Company profile</span></div>
-        </div>
-      </section>
-
-      {/* 2. ABOUT */}
-      <section className={styles.sheet}>
-        <Band section="About us" page="02" />
-        <div className={styles.body}>
-          <div className={styles.eyebrow}>Who we are</div>
-          <h1>A growth partner, not just a web vendor</h1>
-          <p className={styles.lead}>WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. For over four years we have helped startups, local businesses and growing brands build fast websites, useful apps and the systems behind them.</p>
-          <p className={styles.para}>From the first line of code to the first qualified lead, engineering, marketing and design work under one roof. You get one team, one plan and numbers you can track.</p>
-          <div className={styles.stats}>
-            <div style={{ '--c': 'var(--coral)' }}><b>4+</b><span>Years building for clients</span></div>
-            <div style={{ '--c': 'var(--teal)' }}><b>7</b><span>Services under one roof</span></div>
-            <div style={{ '--c': 'var(--violet)' }}><b>100%</b><span>Code &amp; domain ownership</span></div>
+          <div>
+            <small>Website</small>
+            <b>webdigigrow.com</b>
           </div>
-          <img className={styles.fig} src="/assets/img/webdigigrow-about-main.jpg" alt="Digital systems illustration" />
-          <div className={styles.pillars}>
-            <div style={{ '--c': 'var(--teal)' }}><h3>Strategy first</h3><p>Every build starts with your goals, your customers and the numbers you want to move.</p></div>
-            <div style={{ '--c': 'var(--indigo)' }}><h3>Built to scale</h3><p>Modern stacks such as Next.js, React and Node.js, so your product grows with the business.</p></div>
-            <div style={{ '--c': 'var(--coral)' }}><h3>Support after launch</h3><p>Updates, fixes and a team that picks up the phone long after go-live.</p></div>
+          <div>
+            <small>Call / WhatsApp</small>
+            <b>{business.phoneDisplay}</b>
           </div>
-          <div className={styles.quote}>
-            <span>&ldquo;</span>
-            We do not just build websites. We build growth engines that bring customers back.
+          <div>
+            <small>Serving</small>
+            <b>Delhi NCR &amp; all of India</b>
           </div>
         </div>
       </section>
 
-      {/* 3. SERVICES AT A GLANCE */}
-      <section className={styles.sheet}>
-        <Band section="Services at a glance" page="03" />
-        <div className={styles.body}>
-          <div className={styles.eyebrow}>What we do</div>
-          <h2>Twelve services, one accountable team</h2>
-          <div className={styles.group} style={{ '--c': 'var(--teal)' }}><h3>Development</h3><span>7 services</span></div>
-          <div className={styles.grid4}>
-            {devKeys.map((k) => <Tile key={k} k={k} />)}
-            <div className={`${styles.tile} ${styles.tileCta}`}>
-              <b>Not sure which one you need?</b>
-              <small>Book a free consultation and we will suggest the right route.</small>
+      {/* 2. About */}
+      <Sheet section="About us" page="02">
+        <p className={styles.eyebrow}>Who we are</p>
+        <h2 className={styles.h2}>A website and app development company built around your growth</h2>
+        <p className={styles.lead}>
+          For more than {business.yearsInBusiness} years WebDigiGrow has built websites, online stores, mobile apps and business
+          software for clinics, retailers, schools, service companies and startups across Delhi NCR and India.
+        </p>
+        <p className={styles.para}>
+          Most businesses don&apos;t need a complicated product. They need a website that loads fast and makes it easy to call or
+          enquire, an app that makes ordering or booking simple, and a reliable partner to keep it all running. Design,
+          development and marketing work under one roof, so you get one team, one plan and results you can measure.
+        </p>
+
+        <div className={styles.stats}>
+          <div>
+            <b>{business.yearsInBusiness}+</b>
+            <span>Years building websites &amp; apps</span>
+          </div>
+          <div>
+            <b>{business.googleRating.toFixed(1)}★</b>
+            <span>Google rating from {business.googleReviewCount} reviews</span>
+          </div>
+          <div>
+            <b>100%</b>
+            <span>Code, domain &amp; account ownership for you</span>
+          </div>
+        </div>
+
+        <h3 className={styles.h3}>Three teams, one partner</h3>
+        <div className={styles.grid3}>
+          {[
+            ["palette", "amber", "Design", "Brand identity, website and app screens, and clickable prototypes before anything is built."],
+            ["code", "blue", "Development", "Fast websites, online stores, Android and iOS apps, CRMs and custom software on proven technology."],
+            ["trendingUp", "green", "Growth", "SEO, Google Business Profile, Google and Meta ads, and tracking that shows what brings enquiries."]
+          ].map(([icon, tone, title, text]) => (
+            <div key={title} className={styles.card}>
+              <Badge icon={icon} tone={tone} />
+              <b>{title}</b>
+              <p>{text}</p>
             </div>
-          </div>
-          <div className={styles.group} style={{ '--c': 'var(--coral)' }}><h3>Marketing &amp; design</h3><span>5 services</span></div>
-          <div className={styles.grid3}>
-            {marketKeys.map(([k, c]) => (
-              <div className={styles.tile} key={k} style={{ '--c': c }}>
-                <img src={services[k].img} alt="" />
-                <div className={styles.tileText}>
-                  <b style={{ color: c }}>{services[k].title}</b>
-                  <small>{shortLabel[k]}</small>
-                </div>
+          ))}
+        </div>
+
+        <h3 className={styles.h3}>What you can expect from us</h3>
+        <div className={styles.values}>
+          {[
+            ["message", "Plain talk", "Simple words, honest advice and everything in writing."],
+            ["shield", "No lock-in", "Domain, hosting, code and store accounts in your name."],
+            ["zap", "Speed matters", "Fast pages rank better and sell more, on every build."],
+            ["headphones", "Here after launch", "Updates, fixes and new features from the same team."]
+          ].map(([icon, title, text]) => (
+            <div key={title}>
+              <Icon name={icon} size={18} />
+              <b>{title}</b>
+              <span>{text}</span>
+            </div>
+          ))}
+        </div>
+      </Sheet>
+
+      {/* 3. Services at a glance */}
+      <Sheet section="Services" page="03">
+        <p className={styles.eyebrow}>What we do</p>
+        <h2 className={styles.h2}>Everything your business needs online, from one team</h2>
+        <p className={styles.lead}>
+          Website and mobile app development are our main focus. Around them we build the software, automation, search visibility
+          and brand that help a business grow.
+        </p>
+        <div className={styles.glance}>
+          {services.map((s, i) => (
+            <div key={s.path} className={`${styles.tile} ${s.featured ? styles.tileBig : ""}`}>
+              <div className={styles.tileImg}>
+                <img src={s.image} alt={s.imageAlt} />
               </div>
-            ))}
-            <div className={`${styles.tile} ${styles.tileCta}`}>
-              <b>Free 30-minute consultation</b>
-              <small>Tell us your goal and we will map the right services for it.</small>
+              <div className={styles.tileText}>
+                <span className={styles.tileHead}>
+                  <Badge icon={s.icon} tone={tones[i % 4]} size={16} />
+                  <b>{s.name}</b>
+                </span>
+                <p>{s.short}</p>
+              </div>
             </div>
-          </div>
-          <div className={styles.ctaBar}><b>Ready to grow? Let&apos;s plan your next step.</b><span>webdigigrow.com</span></div>
+          ))}
         </div>
-      </section>
+      </Sheet>
 
-      {/* 4-9. SERVICE PAGES, TWO PER PAGE */}
-      {pairs.map(([a, b], i) => (
-        <section className={styles.sheet} key={a}>
-          <Band section={pairKickers[i]} page={String(4 + i).padStart(2, '0')} />
-          <div className={styles.body}>
-            <div className={styles.eyebrow}>Services {services[a].num} &ndash; {services[b].num}</div>
-            <h2>{pairTitles[i]}</h2>
-            <div className={styles.cols2}>
-              <Svc s={services[a]} color="var(--teal)" />
-              <Svc s={services[b]} color="var(--violet)" />
+      {/* 4-5. Main services */}
+      <MainService slug="website-development" page="04" kicker="Website development" />
+      <MainService slug="app-development" page="05" kicker="Mobile app development" />
+
+      {/* 6. Business software */}
+      <Sheet section="Business software" page="06">
+        <p className={styles.eyebrow}>Software that runs your business</p>
+        <h2 className={styles.h2}>CRM, custom software and AI automation</h2>
+        <div className={styles.smallList}>
+          <SmallService slug="crm-development" tone="amber" />
+          <SmallService slug="custom-software-development" tone="red" />
+          <SmallService slug="ai-ml-automation" tone="blue" />
+        </div>
+      </Sheet>
+
+      {/* 7. Growth and brand */}
+      <Sheet section="Growth & design" page="07">
+        <p className={styles.eyebrow}>Get found, look established</p>
+        <h2 className={styles.h2}>SEO, digital marketing and branding</h2>
+        <div className={styles.smallList}>
+          <SmallService slug="digital-marketing-seo" tone="green" />
+          <SmallService slug="branding-design" tone="amber" />
+        </div>
+        <div className={styles.note}>
+          <Icon name="mapPin" size={18} />
+          <span>
+            <b>Local SEO for Delhi NCR.</b> We help businesses rank in Google Maps and &ldquo;near me&rdquo; searches across Delhi,
+            Noida, Gurugram, Ghaziabad and Faridabad, including service-area businesses without a shopfront.
+          </span>
+        </div>
+        <div className={styles.ask}>
+          <div>
+            <b>Not sure which services you need?</b>
+            <p>
+              Book a free consultation. We will look at your business and goals and suggest the right mix of website, app and
+              marketing, with a fixed quote.
+            </p>
+          </div>
+          <span className={styles.askPhone}>
+            <Icon name="phone" size={16} /> {business.phoneDisplay}
+          </span>
+        </div>
+      </Sheet>
+
+      {/* 8. How we work */}
+      <Sheet section="How we work" page="08">
+        <p className={styles.eyebrow}>From first call to launch</p>
+        <h2 className={styles.h2}>A clear process with your approval at every stage</h2>
+        <ol className={styles.steps}>
+          {processSteps.map((step, i) => (
+            <li key={step.title}>
+              <span className={`${styles.stepNum} ${styles[tones[i % 4]]}`}>{i + 1}</span>
+              <b>{step.title}</b>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className={styles.promises}>
+          {[
+            ["fileText", "Fixed, written quote", "Every page or feature listed, with a timeline, before any work starts."],
+            ["globe", "Live preview link", "Follow progress every week instead of waiting until the end."],
+            ["key", "You own everything", "Code, designs, domain and store accounts are set up in your name."],
+            ["headphones", "Support after launch", "Fixes, updates and new features from the team that built it."]
+          ].map(([icon, title, text], i) => (
+            <div key={title}>
+              <Badge icon={icon} tone={tones[i % 4]} />
+              <span>
+                <b>{title}</b>
+                {text}
+              </span>
             </div>
-            <div className={styles.ctaBar}><b>Ready to start a project?</b><span>webdigigrow.com</span></div>
-          </div>
-        </section>
-      ))}
-
-      {/* 10. WHY */}
-      <section className={styles.sheet}>
-        <Band section="Our edge" page="10" />
-        <div className={styles.body}>
-          <div className={styles.eyebrow}>Why partner with us</div>
-          <h2>A clear process, honest pricing and support that lasts</h2>
-          <img className={styles.fig} src="/assets/img/webdigigrow-why-choose.jpg" alt="Digital growth process illustration" />
-          <div className={styles.reasons}>
-            <div className={styles.reason} style={{ '--c': 'var(--coral)' }}><div className={styles.k01}>01</div><h3>Transparent pricing</h3><p>Clear quotes with no hidden costs. You know exactly what you pay for before work starts.</p></div>
-            <div className={styles.reason} style={{ '--c': 'var(--teal)' }}><div className={styles.k01}>02</div><h3>Modern, scalable technology</h3><p>Built on today&apos;s best stacks, so your product can handle more customers and more features.</p></div>
-            <div className={styles.reason} style={{ '--c': 'var(--indigo)' }}><div className={styles.k01}>03</div><h3>Dedicated post-launch support</h3><p>Maintenance, updates and a team that picks up the phone after your project goes live.</p></div>
-            <div className={`${styles.reason} ${styles.reasonLight}`} style={{ '--c': 'var(--amber)' }}><div className={styles.k01}>04</div><h3>Fast, agile delivery</h3><p>Short sprints, quick turnarounds and regular progress updates, so you are never left guessing.</p></div>
-          </div>
-          <div className={styles.promise}>Our promise: <b>one accountable team</b> from the first meeting to the first qualified lead.</div>
+          ))}
         </div>
-      </section>
 
-      {/* 11. CONTACT / LAST PAGE */}
+        <h3 className={styles.h3}>Businesses we build for</h3>
+        <div className={styles.industries}>
+          {industries.map((ind, i) => (
+            <div key={ind.name}>
+              <Badge icon={ind.icon} tone={tones[i % 4]} size={16} />
+              <span>
+                <b>{ind.name}</b>
+                {ind.text}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Sheet>
+
+      {/* 9. Contact */}
       <section className={`${styles.sheet} ${styles.closing}`}>
-        <div className={styles.coverGlow} />
-        <Band section="Next steps" page="11" />
-        <div className={styles.closeBody}>
-          <div className={styles.closeTop}>
-            <span className={styles.edition}>Let&apos;s talk</span>
-            <h2>Let&apos;s grow your business together</h2>
-            <p>Share your goals with us and we will suggest the right website, app, CRM or marketing plan for your business.</p>
+        <div className={styles.aurora} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className={styles.closeInner}>
+          <img src="/brand/webdigigrow-logo-dark.svg" alt="WebDigiGrow" className={styles.coverLogo} />
+          <span className={styles.edition}>Let&apos;s talk</span>
+          <h2 className={styles.coverTitle}>
+            Tell us about <span>your project</span>
+          </h2>
+          <p className={styles.coverSub}>
+            Share what you have in mind. We will reply with a clear plan, a timeline and a fixed quote, free of charge and with no
+            obligation.
+          </p>
+
+          <div className={styles.contacts}>
+            <div>
+              <Badge icon="phone" tone="blue" size={20} />
+              <small>Call</small>
+              <b>{business.phoneDisplay}</b>
+            </div>
+            <div>
+              <Badge icon="whatsapp" tone="green" size={20} />
+              <small>WhatsApp</small>
+              <b>{business.phoneDisplay}</b>
+            </div>
+            <div>
+              <Badge icon="mail" tone="amber" size={20} />
+              <small>Email</small>
+              <b>{business.email}</b>
+            </div>
+            <div>
+              <Badge icon="globe" tone="red" size={20} />
+              <small>Website</small>
+              <b>webdigigrow.com</b>
+            </div>
           </div>
-          <div className={styles.closeFrame}>
-            <img src="/assets/img/webdigigrow-service-seo.jpg" alt="SEO and growth illustration" />
+
+          <div className={styles.closeMeta}>
+            <span>
+              <Icon name="mapPin" size={16} /> {business.serviceAreaLabel}
+            </span>
+            <span>
+              <Icon name="clock" size={16} /> Monday to Saturday, 10 am to 7 pm
+            </span>
+            <span>
+              <Icon name="star" size={16} /> {business.googleRating.toFixed(1)} on Google from {business.googleReviewCount} reviews
+            </span>
           </div>
-          <div className={styles.contactGrid}>
-            <div><b>Website</b><span>webdigigrow.com</span></div>
-            <div><b>Email</b><span>info@webdigigrow.com</span><span>webdigigrowsol@gmail.com</span></div>
-            <div><b>Phone / WhatsApp</b><span>+91 73037 63053</span><span>Delhi NCR &amp; all of India</span></div>
-          </div>
-          <div className={styles.closeCta}>
-            <strong>Book a free consultation today</strong>
-            <span>webdigigrow.com</span>
-          </div>
+        </div>
+        <div className={styles.closeBand}>
+          <b>Free consultation · Fixed quote · You own the code</b>
+          <span>webdigigrow.com</span>
         </div>
       </section>
     </div>

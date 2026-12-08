@@ -17,6 +17,9 @@ const routes = [
   { path: "/ai-ml-automation",           priority: 0.9, changeFrequency: "monthly" },
   { path: "/branding-design",            priority: 0.8, changeFrequency: "monthly" },
   { path: "/digital-marketing-seo",      priority: 0.9, changeFrequency: "monthly" },
+  { path: "/company-overview",           priority: 0.5, changeFrequency: "monthly" },
+  { path: "/privacy-policy",             priority: 0.3, changeFrequency: "yearly"  },
+  { path: "/terms-and-conditions",       priority: 0.3, changeFrequency: "yearly"  },
 ];
 
 export default function sitemap() {

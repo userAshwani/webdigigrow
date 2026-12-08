@@ -4,7 +4,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import { business, whatsappLink } from "@/data/business";
 
 // Accordion of [question, answer] pairs with FAQPage structured data.
-export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = "FAQs", soft = false, id }) {
+export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = "FAQs", soft = false, id, schema: withSchema = true }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -13,7 +13,7 @@ export default function Faq({ faqs, title = "Questions we get asked a lot", eyeb
 
   return (
     <section id={id} className={`section${soft ? " section--soft" : ""}`}>
-      <JsonLd data={schema} />
+      {withSchema ? <JsonLd data={schema} /> : null}
       <div className="container faq">
         <div className="faq__intro" data-reveal="left">
           <SectionHead eyebrow={eyebrow} title={title} intro="Can't find your answer? Ask us directly. We reply quickly." />

@@ -45,6 +45,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Our services"
         title="Website, mobile app and software development services"
+        current="Services"
         intro="Everything you need to win customers online, from one team: a website that ranks, an app your customers use, and the systems and marketing behind them."
       >
         <div className="btn-row">
