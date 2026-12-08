@@ -3,23 +3,27 @@ import Icon from "@/components/ui/Icon";
 import { business, googleMapsLink } from "@/data/business";
 import { serviceAreas } from "@/data/content";
 
+const defaultParagraphs = [
+  "WebDigiGrow designs and develops websites and mobile apps for businesses in Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad, and works with clients across India over phone, WhatsApp and video calls.",
+  "Whether you need a new business website, an e-commerce store, an Android and iOS app or better results from Google search and Google Maps, you work with one team that plans, builds and supports everything, with a fixed quote agreed before work begins."
+];
+
 // Where we work (local SEO copy and area list) beside the Google rating.
-export default function LocalArea() {
+// Service pages pass their own heading and copy.
+export default function LocalArea({
+  title = "Website and app development company serving Delhi NCR",
+  paragraphs = defaultParagraphs,
+  soft = true
+}) {
   return (
-    <section className="section section--soft">
+    <section className={`section${soft ? " section--soft" : ""}`}>
       <div className="container local">
         <div data-reveal>
           <span className="eyebrow">Delhi NCR &amp; all of India</span>
-          <h2>Website and app development company serving Delhi NCR</h2>
-          <p>
-            WebDigiGrow designs and develops websites and mobile apps for businesses in Delhi, New Delhi, Noida, Greater Noida,
-            Gurugram, Ghaziabad and Faridabad, and works with clients across India over phone, WhatsApp and video calls.
-          </p>
-          <p>
-            Whether you need a new business website, an e-commerce store, an Android and iOS app or better results from Google
-            search and Google Maps, you work with one team that plans, builds and supports everything, with a fixed quote agreed
-            before work begins.
-          </p>
+          <h2>{title}</h2>
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 32)}>{p}</p>
+          ))}
           <ul className="local__areas" aria-label="Areas we serve">
             {serviceAreas.map((a, i) => (
               <li key={a} style={{ "--i": i }}>

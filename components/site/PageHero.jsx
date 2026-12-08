@@ -5,7 +5,8 @@ import { SITE_URL } from "@/data/business";
 // Header block for inner pages, with a visible breadcrumb and the matching
 // BreadcrumbList structured data. `crumbs` lists the pages between Home and
 // the current page, e.g. [{ href: "/services", label: "Services" }].
-export default function PageHero({ eyebrow, title, intro, crumbs = [], current, children }) {
+// Pass `media` to show an illustration beside the text on wide screens.
+export default function PageHero({ eyebrow, title, intro, crumbs = [], current, media, children }) {
   const trail = [{ href: "/", label: "Home" }, ...crumbs];
   const label = current || title;
 
@@ -18,8 +19,17 @@ export default function PageHero({ eyebrow, title, intro, crumbs = [], current, 
     ]
   };
 
+  const text = (
+    <>
+      {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+      <h1>{title}</h1>
+      {intro ? <p className="lead">{intro}</p> : null}
+      {children}
+    </>
+  );
+
   return (
-    <section className="page-hero">
+    <section className={`page-hero${media ? " page-hero--media" : ""}`}>
       <JsonLd data={schema} />
       <div className="container">
         <ol className="breadcrumb">
@@ -30,10 +40,14 @@ export default function PageHero({ eyebrow, title, intro, crumbs = [], current, 
           ))}
           <li aria-current="page">{label}</li>
         </ol>
-        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-        <h1>{title}</h1>
-        {intro ? <p className="lead">{intro}</p> : null}
-        {children}
+        {media ? (
+          <div className="page-hero__grid">
+            <div className="page-hero__text">{text}</div>
+            <div className="page-hero__media">{media}</div>
+          </div>
+        ) : (
+          text
+        )}
       </div>
     </section>
   );
