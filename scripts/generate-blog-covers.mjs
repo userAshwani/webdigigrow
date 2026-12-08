@@ -130,7 +130,24 @@ const ICONS = {
   'business-workflow-automation': ['project-diagram', 'cogs', 'bolt'],
   'ai-customer-support-automation': ['robot', 'comments', 'language'],
   'ai-document-processing': ['file-alt', 'robot', 'check'],
-  'generative-ai-for-business': ['magic', 'brain', 'pen-nib']
+  'generative-ai-for-business': ['magic', 'brain', 'pen-nib'],
+  'seo-services-delhi': ['search', 'calendar-alt', 'chart-line'],
+  'keyword-research-small-business': ['key', 'search-plus', 'list-ol'],
+  'google-search-console-guide': ['b:google', 'search', 'chart-bar'],
+  'google-analytics-4-guide': ['chart-bar', 'mouse-pointer', 'users'],
+  'how-to-get-google-reviews': ['star', 'qrcode', 'b:whatsapp'],
+  'seo-service-area-business': ['truck', 'map-marked-alt', 'map-marker-alt'],
+  'business-blog-ideas': ['lightbulb', 'pen-fancy', 'list-ol'],
+  'link-building-small-business': ['link', 'handshake', 'newspaper'],
+  'seo-for-ai-overviews-chatgpt': ['robot', 'search', 'comments'],
+  'youtube-marketing-local-business': ['b:youtube', 'video', 'mobile-alt'],
+  'email-marketing-india': ['envelope-open-text', 'paper-plane', 'users'],
+  'conversion-tracking-calls-whatsapp': ['filter', 'phone-volume', 'b:whatsapp'],
+  'logo-design-process': ['pencil-ruler', 'vector-square', 'file-image'],
+  'brand-guidelines': ['book', 'palette', 'font'],
+  'rebranding-business': ['sync-alt', 'palette', 'star'],
+  'packaging-design-d2c-india': ['box-open', 'gift', 'leaf'],
+  'brand-colours-and-fonts': ['swatchbook', 'font', 'palette']
 };
 
 const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);

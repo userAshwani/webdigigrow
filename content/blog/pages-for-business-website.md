@@ -84,7 +84,7 @@ If you serve several distinct areas, a page about your service area helps local 
 
 ### Blog or resources section
 
-A blog lets you answer the questions your customers search for on Google. Each helpful article is another way for new customers to find you. Our guide to [business blog topics](/blog/content-marketing-b2b-india) explains how content builds trust before the first call.
+A blog lets you answer the questions your customers search for on Google. Each helpful article is another way for new customers to find you. Our guide to [business blog ideas that bring leads](/blog/business-blog-ideas) explains which topics work best.
 
 ## Pages for specific business types
 
