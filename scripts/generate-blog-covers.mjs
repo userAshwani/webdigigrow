@@ -96,7 +96,24 @@ const ICONS = {
   'multilingual-website-hindi-english': ['language', 'globe', 'font'],
   'website-accessibility-basics': ['universal-access', 'eye', 'keyboard'],
   'progressive-web-app-business': ['mobile-alt', 'download', 'wifi'],
-  'website-handover-checklist': ['clipboard-check', 'key', 'user-shield']
+  'website-handover-checklist': ['clipboard-check', 'key', 'user-shield'],
+  'how-to-make-an-app-for-business': ['mobile-alt', 'lightbulb', 'tasks'],
+  'android-app-development-business': ['b:android', 'mobile-alt', 'language'],
+  'ios-app-development-india': ['b:apple', 'mobile-alt', 'shield-alt'],
+  'native-vs-hybrid-app': ['layer-group', 'b:android', 'b:apple'],
+  'app-requirements-document': ['file-alt', 'list-ul', 'users'],
+  'mvp-app-development': ['rocket', 'flask', 'chart-line'],
+  'publish-app-play-store-app-store': ['upload', 'b:google-play', 'b:app-store-ios'],
+  'food-delivery-app-development': ['hamburger', 'motorcycle', 'map-marker-alt'],
+  'ecommerce-app-vs-mobile-website': ['shopping-cart', 'mobile-alt', 'globe'],
+  'healthcare-app-development-india': ['heartbeat', 'calendar-check', 'user-md'],
+  'elearning-app-development': ['graduation-cap', 'play-circle', 'book-open'],
+  'field-sales-tracking-app': ['route', 'map-marked-alt', 'clipboard-list'],
+  'mobile-app-security': ['shield-alt', 'lock', 'user-shield'],
+  'push-notification-strategy': ['bell', 'mobile-alt', 'envelope-open-text'],
+  'app-maintenance-after-launch': ['tools', 'sync-alt', 'bug'],
+  'upi-payment-integration-app': ['credit-card', 'qrcode', 'mobile-alt'],
+  'app-admin-panel-features': ['tachometer-alt', 'users-cog', 'chart-bar']
 };
 
 const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);
