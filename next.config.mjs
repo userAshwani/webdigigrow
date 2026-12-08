@@ -1,6 +1,25 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+
+  // Files in /public have no content hash, so Next.js sends max-age=0 for them.
+  // Give them sensible browser caching; stale-while-revalidate lets a visitor
+  // see the cached copy instantly while a fresh one is fetched in the background.
+  async headers() {
+    const day = 86400;
+    const cache = (maxAge, swr) => [
+      { key: 'Cache-Control', value: `public, max-age=${maxAge}, stale-while-revalidate=${swr}` },
+    ];
+    return [
+      // Photos, illustrations and blog covers (regenerated rarely).
+      { source: '/assets/:path*',    headers: cache(30 * day, 7 * day) },
+      // Logo and social image (may be updated, so a shorter window).
+      { source: '/brand/:path*',     headers: cache(7 * day, 30 * day) },
+      // Company brochure PDF.
+      { source: '/downloads/:path*', headers: cache(1 * day, 7 * day) },
+    ];
+  },
 
   async redirects() {
     return [
