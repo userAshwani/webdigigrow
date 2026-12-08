@@ -7,6 +7,7 @@ import "@/styles/home.css";
 import "@/styles/blocks.css";
 import "@/styles/service.css";
 import "@/styles/pages.css";
+import "@/styles/landing.css";
 
 // Self-hosted by Next.js: no request goes to Google when a page loads.
 const googleSans = Google_Sans({

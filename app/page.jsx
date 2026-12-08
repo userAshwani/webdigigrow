@@ -1,13 +1,13 @@
 import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
-import ServicesGrid from "@/components/blocks/ServicesGrid";
-import Compare from "@/components/home/Compare";
-import Engineering from "@/components/home/Engineering";
-import Hero from "@/components/home/Hero";
-import Industries from "@/components/home/Industries";
-import LocalArea from "@/components/home/LocalArea";
-import ProjectTimeline from "@/components/home/ProjectTimeline";
+import LpHero from "@/components/landing/LpHero";
+import LpIndustries from "@/components/landing/LpIndustries";
+import LpLocal from "@/components/landing/LpLocal";
+import LpProcess from "@/components/landing/LpProcess";
+import LpServices from "@/components/landing/LpServices";
+import LpShowcase from "@/components/landing/LpShowcase";
+import LpWhy from "@/components/landing/LpWhy";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
@@ -35,16 +35,18 @@ export default function Home() {
   return (
     <PageShell>
       <JsonLd data={structuredData} />
-      <Hero />
-      <ServicesGrid />
-      <Engineering />
-      <ProjectTimeline />
-      <Industries />
-      <Compare />
-      <LocalArea />
-      <Faq faqs={generalFaqs} />
-      <BlogGrid posts={blogPosts.slice(0, 3)} />
-      <ContactBlock />
+      <div className="lp-page">
+        <LpHero />
+        <LpServices />
+        <LpShowcase />
+        <LpProcess />
+        <LpWhy />
+        <LpIndustries />
+        <LpLocal />
+        <ContactBlock heading="Tell us about your website or app" />
+        <Faq faqs={generalFaqs} />
+        <BlogGrid posts={blogPosts.slice(0, 3)} />
+      </div>
     </PageShell>
   );
 }
