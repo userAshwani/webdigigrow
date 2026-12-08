@@ -13,15 +13,24 @@ const pins = [
 const areas = ["Delhi", "New Delhi", "Noida", "Greater Noida", "Gurugram", "Ghaziabad", "Faridabad", "All of India"];
 
 // Local section for Delhi NCR searches, with an animated map of the area.
-export default function LpLocal() {
+// Service pages pass their own title and paragraphs.
+export default function LpLocal({ title, paragraphs }) {
   return (
     <section className="section lp-local">
       <div className="container lp-local__grid">
         <div className="lp-local__copy" data-reveal="left">
           <span className="lp-eyebrow">Delhi NCR &amp; across India</span>
-          <h2>
-            Your local website and app development team in <span className="grad-text">Delhi NCR</span>
-          </h2>
+          {title ? (
+            <h2>{title}</h2>
+          ) : (
+            <h2>
+              Your local website and app development team in <span className="grad-text">Delhi NCR</span>
+            </h2>
+          )}
+          {paragraphs ? (
+            paragraphs.map((p) => <p key={p.slice(0, 40)}>{p}</p>)
+          ) : (
+            <>
           <p>
             WebDigiGrow works with businesses across Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad.
             We know how local customers search on Google and Google Maps, compare businesses on their phones and prefer to make
@@ -31,6 +40,8 @@ export default function LpLocal() {
             Outside Delhi NCR? We work with clients all over India through phone calls, WhatsApp and video meetings, with the
             same written scope, weekly previews and support after launch.
           </p>
+            </>
+          )}
           <ul className="lp-local__areas">
             {areas.map((a) => (
               <li key={a}>

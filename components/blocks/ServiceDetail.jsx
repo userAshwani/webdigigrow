@@ -1,16 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
-import CtaBand from "@/components/blocks/CtaBand";
 import Faq from "@/components/blocks/Faq";
-import LocalArea from "@/components/home/LocalArea";
-import PageHero from "@/components/site/PageHero";
+import LpLocal from "@/components/landing/LpLocal";
+import ServiceTypeTabs from "@/components/service/ServiceTypeTabs";
+import ServiceVisual from "@/components/service/ServiceVisual";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
-import SectionHead from "@/components/ui/SectionHead";
 import { business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { services } from "@/data/services";
 
-const tones = ["blue", "green", "amber", "red"];
+// Each service has its own colour, illustration and mix of section layouts,
+// so no two service pages look the same while sharing one structure.
+const looks = {
+  "/website-development": { tone: "blue", visual: "web", included: "bento", types: "cards", process: "row" },
+  "/app-development": { tone: "green", visual: "app", included: "orbit", types: "tabs", process: "zigzag" },
+  "/crm-development": { tone: "violet", visual: "crm", included: "rows", types: "tabs", process: "row" },
+  "/custom-software-development": { tone: "teal", visual: "software", included: "bento", types: "tabs", process: "zigzag" },
+  "/ai-ml-automation": { tone: "pink", visual: "ai", included: "orbit", types: "cards", process: "row" },
+  "/digital-marketing-seo": { tone: "orange", visual: "seo", included: "rows", types: "cards", process: "zigzag" },
+  "/branding-design": { tone: "amber", visual: "brand", included: "bento", types: "tabs", process: "row" }
+};
+
+// Lower-case a short title for use mid-sentence, keeping acronyms (CRM, SEO, AI).
+const inSentence = (s) => (/^[A-Z]{2,}$/.test(s) ? s : s.toLowerCase());
+
+const palette = ["blue", "green", "violet", "orange", "teal", "pink", "amber"];
+
+// Item colours for a page: start with the page's own tone, then the rest.
+function tonesFor(tone) {
+  const i = palette.indexOf(tone);
+  return [...palette.slice(i), ...palette.slice(0, i)];
+}
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -21,54 +41,149 @@ const sections = [
   { id: "faqs", label: "FAQs" }
 ];
 
-// The illustration beside the page heading: the service artwork in a small
-// window, the page's key promises ticking in, and two floating chips.
-function HeroMedia({ service, info }) {
+function Head({ eyebrow, title, intro, center, light, children }) {
   return (
-    <div className="svc-hero">
-      <div className="svc-hero__card">
-        <div className="svc-hero__bar" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span>{service.shortTitle} project</span>
+    <div className={`lp-head${center ? " lp-head--center" : ""}${children ? " lp-head--row" : ""}`} data-reveal>
+      <div>
+        <span className={`lp-eyebrow${light ? " lp-eyebrow--light" : ""}`}>{eyebrow}</span>
+        <h2>{title}</h2>
+        {intro ? <p>{intro}</p> : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// "What's included", in one of three layouts.
+function Included({ data, layout, icon, tones }) {
+  if (layout === "orbit") {
+    const left = data.items.slice(0, 3);
+    const right = data.items.slice(3);
+    const item = (it, i) => (
+      <li key={it.title} className="sp-orbit__item" data-reveal={i < 3 ? "left" : "right"} style={{ "--delay": `${(i % 3) * 90}ms` }}>
+        <span className={`lp-icon lp-icon--${tones[i % tones.length]}`}>
+          <Icon name={it.icon} size={20} />
+        </span>
+        <span>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </span>
+      </li>
+    );
+    return (
+      <div className="sp-orbit">
+        <ul className="sp-orbit__col">{left.map((it, i) => item(it, i))}</ul>
+        <div className="sp-orbit__hub" data-reveal="scale" aria-hidden="true">
+          <span className="sp-orbit__ring sp-orbit__ring--1" />
+          <span className="sp-orbit__ring sp-orbit__ring--2" />
+          <span className="sp-orbit__spin">
+            {data.items.map((it, i) => (
+              <span key={it.title} className={`sp-orbit__dot lp-icon lp-icon--${tones[i % tones.length]} lp-icon--sm`} style={{ "--i": i, "--n": data.items.length }}>
+                <Icon name={it.icon} size={15} />
+              </span>
+            ))}
+          </span>
+          <span className="sp-orbit__core">
+            <Icon name={icon} size={38} />
+          </span>
         </div>
-        <div className="svc-hero__img">
-          <Image src={info.image} alt={info.imageAlt} width={380} height={250} sizes="(max-width: 600px) 86vw, 420px" preload />
-        </div>
-        <ul className="svc-hero__list">
-          {service.highlights.map((h, i) => (
-            <li key={h} style={{ "--i": i }}>
-              <Icon name="check" size={16} />
-              {h}
+        <ul className="sp-orbit__col">{right.map((it, i) => item(it, i + 3))}</ul>
+      </div>
+    );
+  }
+
+  if (layout === "rows") {
+    return (
+      <ol className="sp-rows">
+        {data.items.map((it, i) => (
+          <li key={it.title} className="sp-rows__item" data-reveal style={{ "--delay": `${(i % 2) * 90}ms` }}>
+            <span className="sp-rows__num">{String(i + 1).padStart(2, "0")}</span>
+            <span className={`lp-icon lp-icon--${tones[i % tones.length]}`}>
+              <Icon name={it.icon} size={20} />
+            </span>
+            <span>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
+  return (
+    <ul className="sp-bento">
+      {data.items.map((it, i) => (
+        <li
+          key={it.title}
+          className={`sp-bento__item${i === 0 || i === data.items.length - 1 ? " sp-bento__item--big" : ""}`}
+          data-reveal
+          style={{ "--delay": `${(i % 3) * 90}ms` }}
+        >
+          <span className={`lp-icon lp-icon--${tones[i % tones.length]}`}>
+            <Icon name={it.icon} size={22} />
+          </span>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The steps, as a row with a filling line or as a zig-zag timeline.
+function Steps({ data, layout, tones }) {
+  if (layout === "zigzag") {
+    return (
+      <div className="sp-zig" data-reveal>
+        <span className="sp-zig__line" aria-hidden="true">
+          <span />
+        </span>
+        <ol className="sp-zig__list">
+          {data.steps.map((s, i) => (
+            <li key={s.title} className="sp-zig__step" style={{ "--i": i }}>
+              <span className={`sp-zig__dot lp-icon--${tones[i % tones.length]}`}>{i + 1}</span>
+              <div className="sp-zig__card">
+                <span className="sp-zig__label">Step {i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
-      <span className="svc-hero__chip svc-hero__chip--a" aria-hidden="true">
-        <span className="icon-badge icon-badge--blue">
-          <Icon name={info.icon} size={18} />
-        </span>
-        {service.title}
+    );
+  }
+
+  return (
+    <div className="sp-steps" data-reveal style={{ "--n": data.steps.length }}>
+      <span className="sp-steps__line" aria-hidden="true">
+        <span />
       </span>
-      <a className="svc-hero__chip svc-hero__chip--b" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-        <Icon name="google" size={18} />
-        <strong>{business.googleRating.toFixed(1)}</strong>
-        <span className="svc-hero__stars" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <Icon key={i} name="star" size={14} />
-          ))}
-        </span>
-        <span className="sr-only">Google rating, read our reviews</span>
-      </a>
+      <ol className="sp-steps__list">
+        {data.steps.map((s, i) => (
+          <li key={s.title} className={`sp-step lp-icon--${tones[i % tones.length]}`} style={{ "--i": i }}>
+            <span className="sp-step__num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
 // Full page body for one service, driven by a file in data/servicePages/.
 export default function ServiceDetail({ service }) {
-  const info = services.find((s) => s.path === service.route) || services[0];
-  const related = services.filter((s) => s.path !== service.route).slice(0, 3);
+  const look = looks[service.route] || looks["/website-development"];
+  const tones = tonesFor(look.tone);
+  const index = Math.max(
+    0,
+    services.findIndex((s) => s.path === service.route)
+  );
+  const info = services[index];
+  const related = [1, 2, 3].map((n) => services[(index + n) % services.length]);
+  const toneOf = (path) => (looks[path] || looks["/website-development"]).tone;
 
   const schema = {
     "@context": "https://schema.org",
@@ -90,36 +205,89 @@ export default function ServiceDetail({ service }) {
     }
   };
 
-  return (
-    <>
-      <JsonLd data={schema} />
-      <PageHero
-        eyebrow={service.title}
-        title={service.heading}
-        intro={service.intro}
-        crumbs={[{ href: "/services", label: "Services" }]}
-        current={service.title}
-        media={<HeroMedia service={service} info={info} />}
-      >
-        <div className="btn-row">
-          <button type="button" className="btn btn--primary" data-quote>
-            Get a free quote <Icon name="arrowRight" size={18} className="btn__go" />
-          </button>
-          <a
-            className="btn btn--ghost"
-            href={whatsappLink(`Hello WebDigiGrow, I want to discuss ${service.title.toLowerCase()}.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="whatsapp" size={18} /> WhatsApp us
-          </a>
-        </div>
-        <a className="svc-call" href={`tel:${business.phone}`}>
-          <Icon name="phone" size={16} /> Or call {business.phoneDisplay}
-        </a>
-      </PageHero>
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+      { "@type": "ListItem", position: 3, name: service.title }
+    ]
+  };
 
-      <nav className="svc-nav" aria-label="On this page">
+  return (
+    <div className={`sp sp--${look.tone}`}>
+      <JsonLd data={schema} />
+      <JsonLd data={breadcrumb} />
+
+      <section className="sp-hero">
+        <div className="sp-hero__bg" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="container">
+          <ol className="sp-crumbs">
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/services">Services</Link>
+            </li>
+            <li aria-current="page">{service.title}</li>
+          </ol>
+
+          <div className="sp-hero__grid">
+            <div className="sp-hero__copy">
+              <span className="sp-badge">
+                <span className="sp-badge__icon">
+                  <Icon name={info.icon} size={15} />
+                </span>
+                {service.title}
+              </span>
+              <h1>{service.heading}</h1>
+              <p className="sp-hero__lead">{service.intro}</p>
+
+              <div className="sp-hero__actions">
+                <button type="button" className="btn btn--grad lp-btn-lg" data-quote>
+                  Get a free quote <Icon name="arrowRight" size={18} />
+                </button>
+                <a
+                  className="btn btn--wa lp-btn-lg"
+                  href={whatsappLink(`Hello WebDigiGrow, I want to discuss ${service.title}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={18} /> WhatsApp us
+                </a>
+              </div>
+
+              <a className="lp-hero__call sp-hero__call" href={`tel:${business.phone}`}>
+                <span className="lp-hero__call-icon">
+                  <Icon name="phone" size={18} />
+                </span>
+                <span>
+                  <small>Call us now</small>
+                  <strong>{business.phoneDisplay}</strong>
+                </span>
+              </a>
+
+              <ul className="sp-hero__points">
+                {service.highlights.map((h, i) => (
+                  <li key={h} style={{ "--i": i }}>
+                    <Icon name="check" size={15} />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ServiceVisual kind={look.visual} />
+          </div>
+        </div>
+      </section>
+
+      <nav className="sp-nav" aria-label="On this page">
         <div className="container">
           <ul>
             {sections.map((s) => (
@@ -128,121 +296,147 @@ export default function ServiceDetail({ service }) {
               </li>
             ))}
           </ul>
+          <a className="sp-nav__rating" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
+            <Icon name="google" size={16} />
+            <strong>{business.googleRating.toFixed(1)}</strong>
+            <span className="stars" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" size={12} />
+              ))}
+            </span>
+            <span className="sp-nav__count">{business.googleReviewCount} reviews</span>
+          </a>
         </div>
       </nav>
 
-      <section id="overview" className="section svc-anchor">
-        <div className="container svc-detail">
-          <div className="svc-detail__main svc-overview" data-reveal>
-            <span className="eyebrow">Overview</span>
+      <section id="overview" className="section sp-anchor sp-overview">
+        <div className="container sp-overview__grid">
+          <div className="sp-overview__main" data-reveal>
+            <span className="lp-eyebrow">Overview</span>
             <h2>{service.overview.title}</h2>
             {service.overview.paragraphs.map((p, i) => (
-              <p key={p.slice(0, 32)} className={i === 0 ? "lead" : undefined}>
+              <p key={p.slice(0, 32)} className={i === 0 ? "sp-lead" : undefined}>
                 {p}
               </p>
             ))}
 
-            <div className="svc-guide">
-              <h3>{service.guide.title}</h3>
+            <div className="sp-guide">
+              <h3>
+                <Icon name="lightbulb" size={20} /> {service.guide.title}
+              </h3>
               <ol>
                 {service.guide.points.map((g, i) => (
-                  <li key={g.title} style={{ "--i": i }}>
-                    <span className="svc-guide__num">{i + 1}</span>
-                    <span>
-                      <strong>{g.title}</strong>
-                      {g.text}
-                    </span>
+                  <li key={g.title} className={`lp-icon--${tones[i % tones.length]}`}>
+                    <span className="sp-guide__num">{i + 1}</span>
+                    <strong>{g.title}</strong>
+                    <p>{g.text}</p>
                   </li>
                 ))}
               </ol>
             </div>
           </div>
 
-          <aside className="svc-detail__aside">
-            <div className="aside-card" data-reveal="right">
-              <h3>Get a quote for your {service.shortTitle.toLowerCase()} project</h3>
-              <p>Free consultation and a fixed, written quote. We usually reply the same working day.</p>
-              <button type="button" className="btn btn--primary btn--block" data-quote>
+          <aside className="sp-overview__aside">
+            <div className="sp-quote" data-reveal="right">
+              <div className="sp-quote__top">
+                <span className="sp-quote__icon">
+                  <Icon name={info.icon} size={22} />
+                </span>
+                <h3>Get a quote for your {inSentence(service.shortTitle)} project</h3>
+              </div>
+              <ul>
+                <li>
+                  <Icon name="check" size={15} /> Free consultation
+                </li>
+                <li>
+                  <Icon name="check" size={15} /> Written scope and fixed quote
+                </li>
+                <li>
+                  <Icon name="check" size={15} /> Reply the same working day
+                </li>
+              </ul>
+              <button type="button" className="btn btn--grad btn--block" data-quote>
                 Get a free quote
               </button>
               <a className="btn btn--dark btn--block" href={`tel:${business.phone}`}>
                 <Icon name="phone" size={18} /> {business.phoneDisplay}
               </a>
               <a className="btn btn--wa btn--block" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={18} /> WhatsApp
+                <Icon name="whatsapp" size={18} /> WhatsApp {business.phoneDisplay}
               </a>
             </div>
           </aside>
         </div>
       </section>
 
-      <section id="included" className="section section--soft svc-anchor">
+      <section id="included" className={`section sp-anchor sp-included sp-included--${look.included}`}>
         <div className="container">
-          <SectionHead eyebrow="What's included" title={service.included.title} intro={service.included.intro} />
-          <ul className="svc-included">
-            {service.included.items.map((item, i) => (
-              <li key={item.title} className="svc-included__item" data-reveal style={{ "--delay": `${(i % 3) * 90}ms` }}>
-                <span className={`icon-badge icon-badge--${tones[i % tones.length]}`}>
-                  <Icon name={item.icon} size={22} />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          {look.included === "rows" ? (
+            <div className="sp-split">
+              <div className="sp-split__head">
+                <Head eyebrow="What's included" title={service.included.title} intro={service.included.intro} />
+                <button type="button" className="btn btn--grad" data-quote>
+                  Get a free quote <Icon name="arrowRight" size={18} />
+                </button>
+              </div>
+              <Included data={service.included} layout="rows" icon={info.icon} tones={tones} />
+            </div>
+          ) : (
+            <>
+              <Head eyebrow="What's included" title={service.included.title} intro={service.included.intro} center />
+              <Included data={service.included} layout={look.included} icon={info.icon} tones={tones} />
+            </>
+          )}
         </div>
       </section>
 
-      <section id="types" className="section svc-anchor">
+      <section id="types" className="section sp-anchor sp-types">
         <div className="container">
-          <SectionHead align="row" eyebrow="Solutions" title={service.types.title} intro={service.types.intro}>
-            <button type="button" className="btn btn--tonal" data-quote>
-              Discuss your project
+          <Head eyebrow="Solutions" title={service.types.title} intro={service.types.intro}>
+            <button type="button" className="btn btn--tonal sp-tonal" data-quote>
+              Discuss your project <Icon name="arrowRight" size={16} />
             </button>
-          </SectionHead>
-          <ol className="svc-types">
-            {service.types.items.map((t, i) => (
-              <li key={t.title} className="svc-type" data-reveal style={{ "--delay": `${(i % 2) * 100}ms` }}>
-                <span className="svc-type__num">{String(i + 1).padStart(2, "0")}</span>
-                <div>
+          </Head>
+          {look.types === "tabs" ? (
+            <ServiceTypeTabs items={service.types.items} icon={info.icon} />
+          ) : (
+            <ol className="sp-cards">
+              {service.types.items.map((t, i) => (
+                <li key={t.title} className={`sp-card lp-icon--${tones[i % tones.length]}`} data-reveal style={{ "--delay": `${(i % 3) * 90}ms` }}>
+                  <span className="sp-card__num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{t.title}</h3>
                   <p>{t.text}</p>
-                  <ul className="svc-type__tags">
+                  <ul className="sp-tags">
                     {t.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
                   </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          )}
         </div>
       </section>
 
-      <section id="process" className="section section--soft svc-anchor">
+      <section id="process" className="section sp-anchor sp-process">
         <div className="container">
-          <SectionHead align="center" eyebrow="How it works" title={service.process.title} intro={service.process.intro} />
-          <ol className="svc-steps" data-reveal style={{ "--n": service.process.steps.length }}>
-            <span className="svc-steps__line" aria-hidden="true" />
-            {service.process.steps.map((step, i) => (
-              <li key={step.title} className="svc-step" style={{ "--i": i }}>
-                <span className={`svc-step__num svc-step__num--${tones[i % tones.length]}`}>{i + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <Head eyebrow="How it works" title={service.process.title} intro={service.process.intro} center />
+          <Steps data={service.process} layout={look.process} tones={tones} />
         </div>
       </section>
 
-      <section className="section section--dark eng svc-quality">
-        <div className="container eng__grid">
+      <section className="section sp-band">
+        <div className="sp-band__bg" aria-hidden="true">
+          <i />
+          <i />
+        </div>
+        <div className="container sp-band__grid">
           <div>
-            <SectionHead eyebrow="Quality" title={service.quality.title} intro={service.quality.intro} />
-            <ul className="eng__features">
+            <Head eyebrow="Quality" title={service.quality.title} intro={service.quality.intro} light />
+            <ul className="sp-band__points">
               {service.quality.points.map((p, i) => (
                 <li key={p.title} data-reveal style={{ "--delay": `${i * 100}ms` }}>
-                  <span className="eng__icon">
+                  <span className="sp-band__icon">
                     <Icon name={p.icon} size={22} />
                   </span>
                   <span>
@@ -254,46 +448,45 @@ export default function ServiceDetail({ service }) {
             </ul>
           </div>
 
-          <div className="eng__window svc-tech" data-reveal="scale">
-            <div className="eng__bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span>tools-we-use.json</span>
-            </div>
-            <div className="svc-tech__body">
-              <p className="svc-tech__label">Technology and tools</p>
-              <ul className="svc-tech__list">
-                {service.quality.tech.map((t, i) => (
-                  <li key={t} style={{ "--i": i }}>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <ul className="svc-tech__checks">
-                <li>
-                  <Icon name="check" size={16} /> Fixed, written quote
+          <div className="sp-tech" data-reveal="scale">
+            <span className="sp-tech__label">
+              <Icon name="code" size={16} /> Technology and tools
+            </span>
+            <ul className="sp-tech__list">
+              {service.quality.tech.map((t, i) => (
+                <li key={t} className={`lp-icon--${tones[i % tones.length]}`} style={{ "--i": i }}>
+                  {t}
                 </li>
-                <li>
-                  <Icon name="check" size={16} /> You own the code and accounts
-                </li>
-                <li>
-                  <Icon name="check" size={16} /> Support after launch
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+            <ul className="sp-tech__checks">
+              <li>
+                <Icon name="check" size={16} /> Fixed, written quote
+              </li>
+              <li>
+                <Icon name="check" size={16} /> You own the code and accounts
+              </li>
+              <li>
+                <Icon name="check" size={16} /> Support after launch
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="industries" className="section svc-anchor">
+      <section id="industries" className="section sp-anchor lp-ind">
         <div className="container">
-          <SectionHead align="center" eyebrow="Industries" title={service.industries.title} />
-          <ul className="industries">
+          <Head eyebrow="Industries" title={service.industries.title} center />
+          <ul className="lp-ind__grid">
             {service.industries.items.map((item, i) => (
-              <li key={item.name} className="industry" data-reveal style={{ "--delay": `${(i % 3) * 70}ms` }}>
-                <span className={`icon-badge icon-badge--${tones[i % tones.length]}`}>
-                  <Icon name={item.icon} size={22} />
+              <li
+                key={item.name}
+                className={`lp-ind__card lp-ind__card--${tones[(i + 1) % tones.length]}`}
+                data-reveal
+                style={{ "--delay": `${(i % 3) * 80}ms` }}
+              >
+                <span className="lp-ind__icon">
+                  <Icon name={item.icon} size={24} />
                 </span>
                 <span>
                   <h3>{item.name}</h3>
@@ -305,29 +498,32 @@ export default function ServiceDetail({ service }) {
         </div>
       </section>
 
-      <LocalArea title={service.local.title} paragraphs={service.local.paragraphs} />
+      <LpLocal title={service.local.title} paragraphs={service.local.paragraphs} />
 
       <Faq id="faqs" faqs={service.faqs} title={`${service.title}: common questions`} />
 
-      <section className="section section--soft">
+      <section className="section sp-related">
         <div className="container">
-          <SectionHead align="row" eyebrow="More services" title="Everything your business needs online">
-            <Link className="text-link" href="/services">
+          <Head eyebrow="More services" title="Everything your business needs online">
+            <Link className="btn btn--tonal sp-tonal" href="/services">
               All services <Icon name="arrowRight" size={16} />
             </Link>
-          </SectionHead>
-          <div className="svc-related">
+          </Head>
+          <div className="lp-bento">
             {related.map((s, i) => (
-              <Link key={s.path} href={s.path} className="svc-card svc-related__card" data-reveal style={{ "--delay": `${i * 100}ms` }}>
-                <span className="svc-card__media">
-                  <Image src={s.image} alt={s.imageAlt} width={380} height={250} sizes="(max-width: 680px) 90vw, 380px" />
-                </span>
-                <span className="svc-card__body">
-                  <h3>{s.name}</h3>
-                  <p>{s.short}</p>
-                  <span className="text-link">
-                    Learn more <Icon name="arrowRight" size={16} />
+              <Link key={s.path} href={s.path} className={`lp-svc lp-svc--${toneOf(s.path)}`} data-reveal style={{ "--delay": `${i * 90}ms` }}>
+                <span className="lp-svc__top">
+                  <span className="lp-svc__icon">
+                    <Icon name={s.icon} size={24} />
                   </span>
+                  <span className="lp-svc__go">
+                    <Icon name="arrowUpRight" size={18} />
+                  </span>
+                </span>
+                <h3>{s.name}</h3>
+                <p>{s.short}</p>
+                <span className="lp-svc__media">
+                  <Image src={s.image} alt={s.imageAlt} width={360} height={240} sizes="(max-width: 640px) 90vw, 360px" />
                 </span>
               </Link>
             ))}
@@ -335,10 +531,27 @@ export default function ServiceDetail({ service }) {
         </div>
       </section>
 
-      <CtaBand
-        title={`Ready to start your ${service.shortTitle.toLowerCase()} project?`}
-        text="Tell us what you need. We will reply with a clear plan, timeline and fixed quote, free of charge."
-      />
-    </>
+      <section className="section sp-cta-wrap">
+        <div className="container">
+          <div className="sp-cta" data-reveal="scale">
+            <div className="sp-cta__text">
+              <h2>Ready to start your {inSentence(service.shortTitle)} project?</h2>
+              <p>Tell us what you need. We will reply with a clear plan, timeline and fixed quote, free of charge.</p>
+            </div>
+            <div className="sp-cta__actions">
+              <button type="button" className="btn btn--grad lp-btn-lg" data-quote>
+                Get a free quote <Icon name="arrowRight" size={18} />
+              </button>
+              <a className="btn btn--light lp-btn-lg" href={`tel:${business.phone}`}>
+                <Icon name="phone" size={18} /> {business.phoneDisplay}
+              </a>
+              <a className="btn btn--wa lp-btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={18} /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
