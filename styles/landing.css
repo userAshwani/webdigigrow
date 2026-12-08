@@ -8,22 +8,22 @@
   --c: #0b57d0; --c2: #4285f4; --t: #e8f0fe;
 }
 .lp-icon--green, .lp-svc--green, .lp-tab--green, .lp-panel--green, .lp-step--green, .lp-ind__card--green {
-  --c: #188038; --c2: #34a853; --t: #e6f4ea;
+  --c: #137333; --c2: #34a853; --t: #e6f4ea;
 }
 .lp-icon--violet, .lp-svc--violet, .lp-tab--violet, .lp-panel--violet, .lp-step--violet, .lp-ind__card--violet {
-  --c: #6d4aff; --c2: #9b7bff; --t: #f1edff;
+  --c: #5a3ae6; --c2: #9b7bff; --t: #f1edff;
 }
 .lp-icon--orange, .lp-svc--orange, .lp-tab--orange, .lp-panel--orange, .lp-step--orange, .lp-ind__card--orange {
-  --c: #e8590c; --c2: #ff922b; --t: #fff1e6;
+  --c: #b8430a; --c2: #ff922b; --t: #fff1e6;
 }
 .lp-icon--pink, .lp-svc--pink, .lp-tab--pink, .lp-panel--pink, .lp-step--pink, .lp-ind__card--pink {
-  --c: #d6336c; --c2: #f06595; --t: #fdebf2;
+  --c: #b3245a; --c2: #f06595; --t: #fdebf2;
 }
 .lp-icon--teal, .lp-svc--teal, .lp-tab--teal, .lp-panel--teal, .lp-step--teal, .lp-ind__card--teal {
-  --c: #00897b; --c2: #20c997; --t: #e0f4f1;
+  --c: #00695c; --c2: #20c997; --t: #e0f4f1;
 }
 .lp-icon--amber, .lp-svc--amber, .lp-tab--amber, .lp-panel--amber, .lp-step--amber, .lp-ind__card--amber {
-  --c: #b86e00; --c2: #fbbc04; --t: #fef5d9;
+  --c: #8a5300; --c2: #fbbc04; --t: #fef5d9;
 }
 
 /* ---------- Shared pieces ---------- */
@@ -189,7 +189,7 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--blue-dark);
-  animation: lp-rise 0.7s var(--ease) both;
+  animation: lp-lift 0.7s var(--ease) both;
 }
 
 .lp-badge__dot {
@@ -218,7 +218,7 @@
   line-height: 1.06;
   letter-spacing: -0.035em;
   color: #0f1f44;
-  animation: lp-rise 0.8s 0.08s var(--ease) both;
+  animation: lp-lift 0.8s 0.08s var(--ease) both;
 }
 
 /* Rotating service word: all words stacked, the track slides up. */
@@ -283,7 +283,7 @@
   max-width: 580px;
   font-size: clamp(17px, 1.4vw, 19.5px);
   color: #4a5876;
-  animation: lp-rise 0.8s 0.16s var(--ease) both;
+  animation: lp-lift 0.8s 0.16s var(--ease) both;
 }
 
 .lp-hero__actions {
@@ -292,7 +292,7 @@
   align-items: center;
   gap: 12px 14px;
   margin: 30px 0 28px;
-  animation: lp-rise 0.8s 0.24s var(--ease) both;
+  animation: lp-lift 0.8s 0.24s var(--ease) both;
 }
 
 .lp-hero__call {
@@ -340,7 +340,7 @@
   gap: 10px 20px;
   color: #4a5876;
   font-size: 15px;
-  animation: lp-rise 0.8s 0.32s var(--ease) both;
+  animation: lp-lift 0.8s 0.32s var(--ease) both;
 }
 
 .lp-hero__trust li {
@@ -494,11 +494,15 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: #fff;
+  color: #1f2937;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.lp-tile__label svg {
+  color: var(--tile);
 }
 
 .lp-tile__img {
@@ -1931,6 +1935,17 @@
 }
 
 /* ---------- Shared motion ---------- */
+
+/* Hero text: slides up but is visible from the first frame, so it counts
+   for First/Largest Contentful Paint straight away. */
+@keyframes lp-lift {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
 
 @keyframes lp-blob {
   0% {

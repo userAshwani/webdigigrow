@@ -46,7 +46,7 @@ export default function ContactBlock({ id = "contact", heading = "Let's talk abo
             </li>
             <li>
               <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-                <Icon name="google" size={18} /> {business.googleRating.toFixed(1)} ★ from {business.googleReviewCount} Google
+                <Icon name="google" size={18} /> {business.googleRating.toFixed(1)} <Icon name="star" size={14} /> from {business.googleReviewCount} Google
                 reviews
               </a>
             </li>

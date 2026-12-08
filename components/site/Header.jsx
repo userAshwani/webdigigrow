@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, whatsappLink } from "@/data/business";
@@ -20,6 +21,9 @@ const servicePaths = new Set([...services.map((s) => s.path), "/services"]);
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // The mobile menu is only built the first time it is opened, which keeps
+  // it out of every page's initial HTML.
+  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
 
@@ -122,7 +126,10 @@ export default function Header() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="site-drawer"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                if (!mounted) flushSync(() => setMounted(true));
+                requestAnimationFrame(() => setOpen(true));
+              }}
             >
               <Icon name="menu" size={22} />
             </button>
@@ -132,6 +139,7 @@ export default function Header() {
 
       <div id="site-drawer" className={`drawer${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
         <button type="button" className="drawer__backdrop" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} />
+        {mounted ? (
         <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="drawer__head">
             <Link href="/" aria-label="WebDigiGrow home">
@@ -179,6 +187,7 @@ export default function Header() {
             <p>{business.serviceAreaLabel}</p>
           </div>
         </div>
+        ) : null}
       </div>
     </>
   );

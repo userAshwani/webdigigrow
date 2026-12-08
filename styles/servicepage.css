@@ -10,27 +10,27 @@
   --band: linear-gradient(135deg, #0a3d9e 0%, #1a73e8 60%, #12a4a0 100%);
 }
 .sp--green {
-  --c: #188038; --c2: #34a853; --t: #e6f4ea; --hero: #ebf8ef;
+  --c: #137333; --c2: #34a853; --t: #e6f4ea; --hero: #ebf8ef;
   --band: linear-gradient(135deg, #0d6b33 0%, #1e9e4a 55%, #12a4a0 100%);
 }
 .sp--violet {
-  --c: #6d4aff; --c2: #9b7bff; --t: #f1edff; --hero: #f3f0ff;
+  --c: #5a3ae6; --c2: #9b7bff; --t: #f1edff; --hero: #f3f0ff;
   --band: linear-gradient(135deg, #4527d6 0%, #6d4aff 55%, #1a73e8 100%);
 }
 .sp--teal {
-  --c: #00897b; --c2: #20c997; --t: #e0f4f1; --hero: #e9f7f4;
+  --c: #00695c; --c2: #20c997; --t: #e0f4f1; --hero: #e9f7f4;
   --band: linear-gradient(135deg, #00695c 0%, #00897b 50%, #1a73e8 100%);
 }
 .sp--pink {
-  --c: #d6336c; --c2: #f06595; --t: #fdebf2; --hero: #fdf0f5;
+  --c: #b3245a; --c2: #f06595; --t: #fdebf2; --hero: #fdf0f5;
   --band: linear-gradient(135deg, #a61e4d 0%, #d6336c 50%, #6d4aff 100%);
 }
 .sp--orange {
-  --c: #e8590c; --c2: #ff922b; --t: #fff1e6; --hero: #fff4eb;
+  --c: #b8430a; --c2: #ff922b; --t: #fff1e6; --hero: #fff4eb;
   --band: linear-gradient(135deg, #b83a0b 0%, #e8590c 55%, #d6336c 100%);
 }
 .sp--amber {
-  --c: #b86e00; --c2: #fbbc04; --t: #fef5d9; --hero: #fff8e6;
+  --c: #8a5300; --c2: #fbbc04; --t: #fef5d9; --hero: #fff8e6;
   --band: linear-gradient(135deg, #8a4b00 0%, #c77700 45%, #d6336c 100%);
 }
 
@@ -145,7 +145,7 @@
   color: var(--c);
   font-size: 14.5px;
   font-weight: 600;
-  animation: lp-rise 0.7s var(--ease) both;
+  animation: lp-lift 0.7s var(--ease) both;
 }
 
 .sp-badge__icon {
@@ -165,14 +165,14 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #0f1f44;
-  animation: lp-rise 0.8s 0.08s var(--ease) both;
+  animation: lp-lift 0.8s 0.08s var(--ease) both;
 }
 
 .sp-hero__lead {
   max-width: 600px;
   font-size: clamp(16.5px, 1.35vw, 19px);
   color: #4a5876;
-  animation: lp-rise 0.8s 0.16s var(--ease) both;
+  animation: lp-lift 0.8s 0.16s var(--ease) both;
 }
 
 .sp-hero__actions {
@@ -180,7 +180,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin: 28px 0 14px;
-  animation: lp-rise 0.8s 0.24s var(--ease) both;
+  animation: lp-lift 0.8s 0.24s var(--ease) both;
 }
 
 .sp-hero__call {
@@ -3838,7 +3838,7 @@
 }
 
 .ph-extra {
-  animation: lp-rise 0.8s 0.24s var(--ease) both;
+  animation: lp-lift 0.8s 0.24s var(--ease) both;
 }
 
 .ph-extra .sp-hero__actions {

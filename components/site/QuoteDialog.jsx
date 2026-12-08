@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import EnquiryFields from "@/components/site/EnquiryFields";
@@ -9,17 +10,22 @@ import { business, whatsappLink } from "@/data/business";
 
 // One quote form for the whole site. Any element with a `data-quote`
 // attribute opens it, so buttons elsewhere can stay server-rendered.
+// The form itself is only rendered the first time the dialog opens, which
+// keeps it out of every page's initial HTML and hydration work.
 export default function QuoteDialog() {
   const ref = useRef(null);
   const pathname = usePathname();
   const [formKey, setFormKey] = useState(0);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     function onClick(event) {
       const trigger = event.target.closest?.("[data-quote]");
       if (!trigger || !ref.current) return;
       event.preventDefault();
-      if (!ref.current.open) ref.current.showModal();
+      if (ref.current.open) return;
+      flushSync(() => setReady(true));
+      ref.current.showModal();
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -50,6 +56,7 @@ export default function QuoteDialog() {
       >
         <Icon name="close" size={20} />
       </button>
+      {ready ? (
       <div className="quote-dialog__body">
         <div className="quote-dialog__head">
           <h2 id="quote-dialog-title">Get a free quote</h2>
@@ -80,6 +87,7 @@ export default function QuoteDialog() {
           </a>
         </div>
       </div>
+      ) : null}
     </dialog>
   );
 }

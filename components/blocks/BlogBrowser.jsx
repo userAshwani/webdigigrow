@@ -36,6 +36,7 @@ export default function BlogBrowser({ posts, topics }) {
   return (
     <section className="section section--soft blog-browser">
       <div className="container">
+        <h2 className="sr-only">All articles</h2>
         <div className="blog-filter" role="group" aria-label="Filter articles by topic">
           {all.map((t) => {
             const count = t.id === "all" ? posts.length : posts.filter((p) => p.topic === t.id).length;

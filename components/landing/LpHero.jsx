@@ -146,7 +146,7 @@ export default function LpHero() {
                 alt={t.alt}
                 width={t.width}
                 height={t.height}
-                priority={i < 2}
+                loading={i < 2 ? "eager" : "lazy"}
                 sizes="(max-width: 900px) 60vw, 380px"
               />
             </figure>
