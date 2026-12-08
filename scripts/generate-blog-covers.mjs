@@ -113,7 +113,24 @@ const ICONS = {
   'push-notification-strategy': ['bell', 'mobile-alt', 'envelope-open-text'],
   'app-maintenance-after-launch': ['tools', 'sync-alt', 'bug'],
   'upi-payment-integration-app': ['credit-card', 'qrcode', 'mobile-alt'],
-  'app-admin-panel-features': ['tachometer-alt', 'users-cog', 'chart-bar']
+  'app-admin-panel-features': ['tachometer-alt', 'users-cog', 'chart-bar'],
+  'best-crm-for-real-estate-india': ['city', 'users', 'phone'],
+  'crm-for-education-institutes': ['user-graduate', 'school', 'calendar-check'],
+  'lead-management-system': ['funnel-dollar', 'inbox', 'bell'],
+  'zoho-crm-vs-custom-crm': ['exchange-alt', 'users', 'sliders-h'],
+  'inventory-management-software': ['boxes', 'warehouse', 'barcode'],
+  'billing-software-gst-invoicing': ['file-invoice-dollar', 'receipt', 'calculator'],
+  'attendance-hr-software': ['user-clock', 'calendar-alt', 'fingerprint'],
+  'customer-portal-development': ['door-open', 'file-invoice', 'headset'],
+  'saas-product-development': ['cloud', 'layer-group', 'credit-card'],
+  'legacy-software-modernisation': ['history', 'laptop-code', 'sync-alt'],
+  'online-booking-system': ['calendar-check', 'clock', 'bell'],
+  'clinic-management-software': ['clinic-medical', 'notes-medical', 'prescription'],
+  'business-dashboard-development': ['chart-pie', 'chart-line', 'tachometer-alt'],
+  'business-workflow-automation': ['project-diagram', 'cogs', 'bolt'],
+  'ai-customer-support-automation': ['robot', 'comments', 'language'],
+  'ai-document-processing': ['file-alt', 'robot', 'check'],
+  'generative-ai-for-business': ['magic', 'brain', 'pen-nib']
 };
 
 const icon = (name) => (name.startsWith('b:') ? `fab fa-${name.slice(2)}` : `fas fa-${name}`);
