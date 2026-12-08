@@ -1,264 +1,450 @@
-# Google Business Profile Playbook — WebDigiGrow
+# Google Business Profile Playbook: WebDigiGrow
 
-What to do **outside the website** so your Google Business Profile starts
-bringing in calls and ranks for the services you actually offer.
+This covers everything to do **inside Google Business Profile (GBP)** so the
+profile matches the website and brings in calls for website and app
+development.
 
-Everything marked 📋 is ready to copy and paste. Anywhere you see `[ ... ]`,
-that's something only you can fill in — I don't have access to your Google
-account, so I can't see your current profile, its category, or its review
-count.
-
-**You're in a simpler spot than some businesses:** you only have one Google
-Business Profile for WebDigiGrow, so none of the "two profiles competing
-with each other" risk applies here. This is just about filling the one
-profile in completely and keeping it active.
-
-## ⚠️ Fix this first: your address doesn't match
-
-Your live Google Business Profile shows:
-> Deep Market, Wazirpur, Wazirpur Village, Ashok Vihar, New Delhi, Delhi, 110052
-
-Your website currently shows:
-> Shiv Market, Ashok Vihar, New Delhi 110052
-
-One of these is wrong. Google treats an inconsistent address as a trust
-problem, and it affects whether customers can actually find your office.
-Confirm which is correct, then either:
-- tell me, and I'll update `data/business.js` and every page that shows it, or
-- fix it directly in your Google Business Profile if the website is the one that's right.
+- 📋 marks text that is ready to copy and paste.
+- `[ ... ]` marks something only you can fill in. I cannot see your Google
+  account.
+- The website already shows Mon–Sat 10:00–19:00, the phone number
+  +91 73037 63053, the service areas below, and **no street address**. The
+  profile must say exactly the same things.
 
 ---
 
-## 1. What I changed on the website (already live after the next deploy)
+## 0. Do these first, in this order
 
-| Change | Why it helps |
+1. Check privacy and ownership (section 1).
+2. Make the **name + hidden address + service areas** change as one edit
+   (sections 2 and 3). Then wait until Google approves it, which can take a
+   few days, before you change anything else.
+3. Set hours, phone, website link and categories (sections 4 and 5).
+4. Add the description, services and products (sections 6 to 8).
+5. Upload the logo, cover photo and the first photos (section 9).
+6. Publish the first weekly post (section 12).
+7. Send review requests to past clients (section 10).
+
+Making many edits at once, especially to the name and address, often
+triggers re-verification. One change at a time is safer.
+
+---
+
+## 1. Keep the profile separate from your personal identity
+
+- **Ownership:** manage the profile from the business Google account, not
+  your personal one. If your personal account is the Primary Owner, add the
+  business account as an Owner, make it Primary Owner, then remove the
+  personal account. Manager names are not shown publicly, but this keeps
+  everything tied to the business.
+- **Contact details:** use only the business phone, +91 73037 63053, and the
+  business email. Never add a personal number.
+- **No personal names:** no person's name in the description, posts, review
+  replies or photo captions. Sign replies as "Team WebDigiGrow".
+- **No links to anything personal:** don't link any other website or any
+  personal social profile. Use only the WebDigiGrow pages in section 4.
+- **Photos:** no faces, no screens that show a personal email or name, and
+  nothing built for another employer. Prefer exported images and
+  screenshots to camera photos taken at home, which can carry location
+  data.
+- **Reviews:** never review your own business or reply from a personal
+  account.
+
+---
+
+## 2. Business name
+
+**Decided:** `WebDigiGrow - Website & App Development`
+
+This is the lockup on the logo and in the website header, so it is the name
+the business uses publicly. Google allows a name only when it is the
+real-world name used consistently. The risks to keep in mind:
+
+- Google or another user can flag a descriptive name. If Google rejects the
+  edit or later changes it back, fall back to **WebDigiGrow**. Don't keep
+  resubmitting.
+- A name change can trigger re-verification (section 3). Reviews are kept.
+- Use the same name everywhere you can:
+  - Facebook, Instagram and LinkedIn page names, or at least their bios
+  - invoices, quotes and email signatures
+  - the company brochure, which already uses the logo lockup
+
+  If Google ever asks for proof, these show the name is genuine.
+
+Don't add anything else to the name, such as "Delhi", "Best", "Noida" or
+"SEO".
+
+---
+
+## 3. Address: switch to a service-area business
+
+The website shows no street address, so the profile shouldn't either.
+
+1. **Business information → Location → Business location:** turn the
+   address **off**, so customers don't see it. Google keeps it privately for
+   verification only. It must be a real address you're entitled to use:
+   never a virtual office or someone else's shop.
+2. **Service area:** add exactly these, the same list as the website:
+
+   📋
+   ```
+   Delhi
+   New Delhi
+   Noida
+   Gurugram
+   Ghaziabad
+   Faridabad
+   ```
+
+   Google only accepts areas within about 2 hours' travel, so "All of India"
+   can't be a service area. The description and website cover clients across
+   India.
+3. **If Google asks you to verify again:** it usually means a short video.
+   Typically you show:
+   - the area you work in
+   - something that proves the business, such as your laptop logged into the
+     profile and the website
+   - branded material, such as the brochure PDF or the logo
+
+   Follow the on-screen steps exactly.
+
+---
+
+## 4. Contact details, links and hours
+
+| Field | Value |
 |---|---|
-| Homepage `<title>` is now **WebDigiGrow \| Website, App & CRM Development, SEO and Digital Marketing in Delhi** | Google matches a profile against the website's title and structured data. The old title led with "Healthcare Branding," which isn't one of your 7 real services. |
-| Structured data (`data/structuredData.js`) now lists your real 7 services, full address with city/state, opening hours, and links to all your social profiles | One consistent identity across the website and your profile, in the format Google actually reads. |
-| New single config file, `data/business.js` | Your name, address, phone, hours, social links and Google Maps URL all live in one place. Once you paste your real profile link in there, it updates the website, the structured data, and this playbook's links in one edit. |
-| "Find us on Google" card on the Contact page, and a link in the footer on every page | Gives every visitor, and Google itself, a direct path to your profile. |
-| `public/llms.txt` | Tells AI assistants (ChatGPT, Perplexity, Copilot) your name, contact details and services in one consistent block. |
-| Footer email was showing `info@webdigigrow.com` twice by mistake | Now correctly shows both `info@webdigigrow.com` and `webdigigrowsol@gmail.com`. |
+| Phone | 📋 `+91 73037 63053` |
+| Website | 📋 `https://webdigigrow.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp` |
+| Appointment link (if shown) | 📋 `https://webdigigrow.com/contact?utm_source=google&utm_medium=organic&utm_campaign=gbp_booking` |
+| Chat / WhatsApp (if your profile offers it under Contact) | 📋 `+91 73037 63053` |
+| Hours | Monday to Saturday, 10:00–19:00. Sunday closed. |
+| Opening date | `[month and year WebDigiGrow started]`. The website says 4 years in business, so this should be in 2022. |
 
-**Still open:** `data/business.js` has your real Google Maps link now, but
-the opening hours are still a placeholder (section 3.6 below) — and the
-address mismatch flagged at the top of this file isn't resolved yet.
-
----
-
-## 2. Google Business Profile link — ✅ done
-
-`data/business.js` now has your real link
-(`https://share.google/v1S4IihhSCKWy47F9`), already live in the footer,
-the Contact page card, and the website's structured data. Nothing further
-needed here.
-
----
-
-## 3. Fill in everything Google uses to rank you
-
-### 3.1 Name
-
-Keep it as **WebDigiGrow**. Don't add keywords like "Website Development
-Delhi" into the name field — Google's guidelines don't allow it, and it
-risks the profile being suspended or re-verified, which would freeze
-whatever reviews you have. The website now carries the full description
-for you (see 3.3).
-
-### 3.2 Categories
-
-- **Primary:** confirmed as **Website designer**. That's a reasonable
-  primary category, but adding the ones below gets you into more searches.
-- **Additional:** add any of these that are true: **Software company**,
-  **Internet marketing service**, **Marketing agency**, **Web hosting company**
-  (only if relevant), **Computer consultant**.
-
-Categories are one of the strongest ranking signals after the business name.
-
-### 3.3 Description (max 750 characters)
+**Social profiles** (Business information → Social profiles):
 
 📋
 ```
-WebDigiGrow is a website and mobile app development company serving
-Delhi NCR and businesses across India.
-
-We build websites, mobile apps, CRM and ERP systems, and custom software,
-and run AI automation, SEO, digital marketing and branding.
-
-Every project runs on a clear scope, a fixed quote, and full ownership of
-your code, domain and accounts. Call or WhatsApp to discuss your project.
+https://www.facebook.com/webdigigrow
+https://www.instagram.com/webdigigrow/
+https://www.linkedin.com/company/webdigigrow
+https://twitter.com/webdigigrow
 ```
 
-### 3.4 Services (Edit services → Add custom service)
+**Special hours:** set Diwali, Holi and national holidays a week ahead.
+Profiles with wrong holiday hours lose trust quickly.
 
-Use these — they match the 7 service pages that actually exist on the
-website, so the link in each service's description is real and works.
+---
+
+## 5. Categories
+
+Categories are among the strongest ranking signals.
+
+- **Primary:** **Website designer.** It's the category that matches most
+  "website developer near me" searches. Keep it.
+- **Additional:** add these if Google offers them (type the word and pick
+  from the list):
+  - **Software company**
+  - an app development category, if one appears when you type "app"
+  - **Internet marketing service**
+  - **Graphic designer**, for branding
+
+Don't add categories for things the business doesn't do, and don't keep
+changing them. Each change can reset ranking for a while.
+
+---
+
+## 6. Description (limit 750 characters; this one is 564)
+
+📋
+```
+WebDigiGrow is a website and mobile app development company serving businesses in Delhi, Noida, Gurugram, Ghaziabad, Faridabad and across India. We design and build fast, SEO-ready business websites, e-commerce stores and Android and iPhone apps, along with CRM systems, custom business software, AI automation, branding, SEO and digital marketing. Every project starts with a clear written scope and a fixed quote, and you own your code, domain and accounts at launch. We work Monday to Saturday, 10 am to 7 pm. Call or WhatsApp us to discuss your website or app.
+```
+
+No links, phone numbers or offers in the description. Google removes them.
+
+---
+
+## 7. Services (Edit services → Add custom service)
+
+Add them in this order, so website and app come first. Leave **price
+empty** on every one: no prices are shown anywhere.
 
 📋
 
-| Service | Description | Link |
-|---|---|---|
-| Website Development | Fast, SEO-ready business websites built with Next.js and React, with an admin panel to update content yourself. | webdigigrow.com/website-development |
-| App Development | Android and iOS apps built with React Native, with a secure backend and store-ready release. | webdigigrow.com/app-development |
-| CRM & Automation Development | CRM and automation engines built around your sales process: lead capture, follow-ups, and reporting. | webdigigrow.com/crm-development |
-| Custom Software Development | Internal tools, portals and business platforms built for performance, security and scale. | webdigigrow.com/custom-software-development |
-| AI, ML & Intelligent Automation | AI chatbots, document processing, and workflow automation for growing businesses. | webdigigrow.com/ai-ml-automation |
-| Branding & Design | Logo, brand identity, and UI/UX design that gives your business a premium presence. | webdigigrow.com/branding-design |
-| Digital Marketing & SEO | Technical SEO, content, and performance marketing campaigns built for measurable leads. | webdigigrow.com/digital-marketing-seo |
-
-### 3.5 Products (Edit products → Add product)
-
-One product per service, each linking to its real page. Use a screenshot
-of the relevant page, or a cover image from `public/assets/img/blog/`, as
-the product photo. Set the button to **Learn more**.
-
-📋
-
-| Product name | Link |
+| Service | Description (under 300 characters) |
 |---|---|
-| Website Development in Delhi | https://webdigigrow.com/website-development |
-| App Development in Delhi | https://webdigigrow.com/app-development |
-| CRM & ERP Development | https://webdigigrow.com/crm-development |
-| Custom Software Development | https://webdigigrow.com/custom-software-development |
-| AI & Automation | https://webdigigrow.com/ai-ml-automation |
-| Branding & UI/UX Design | https://webdigigrow.com/branding-design |
-| SEO & Digital Marketing | https://webdigigrow.com/digital-marketing-seo |
-
-### 3.6 Hours, opening date, attributes
-
-- **Hours:** your profile currently shows **"Open 24 hours,"** which isn't
-  believable for a development studio and Google tends to distrust it —
-  it can suppress ranking or get silently "corrected" by Google itself.
-  Set real hours (for example Mon–Sat 10:00–19:00), then tell me what you
-  set so I can match `data/business.js` to it.
-- **Opening date:** set the month and year WebDigiGrow actually started.
-- **Attributes:** add any that apply (online appointments, identifies as
-  women-led/veteran-led/etc. if true, online estimates).
-
-### 3.7 Photos (add 2–3 a week)
-
-Real photos only: screens showing real projects (no faces or personal details)
-(with client permission, or use the generated demo screens from the
-`/company-overview` brochure page as placeholders), your workspace. Add a
-clear **logo** (use `/assets/img/webdigigrow.png`) and a **cover photo**.
+| Website Development | Fast, mobile-first business websites built on modern technology, with SEO set up from day one and an easy way to update your content. |
+| Mobile App Development | Android and iPhone apps from one codebase, with the backend, admin panel, testing and Play Store / App Store launch included. |
+| E-commerce Website Development | Online stores with UPI and card payments, shipping, GST invoices and fast product pages that work well on phones. |
+| CRM Development | CRM systems built around your sales process: lead capture from every source, follow-up reminders, pipeline and reports. |
+| Custom Software Development | Dashboards, portals, booking, inventory and workflow systems that fit how your business already works. |
+| AI and Automation | AI assistants, WhatsApp lead automation and document processing that remove repetitive work. |
+| SEO and Digital Marketing | Technical SEO, local SEO, content and Google and Meta ads focused on real enquiries, not vanity numbers. |
+| Branding and UI/UX Design | Logo systems, brand guidelines and website and app interfaces designed to build trust. |
 
 ---
 
-## 4. Reviews
+## 8. Products (optional, but they add space on the profile)
 
-**27 reviews, 5.0 average.** That's a strong foundation — don't risk it by
-review-gating or incentivising reviews (see the rules below). Keep adding
-real reviews from new clients at the same steady pace.
+**Edit products → Add product.**
 
-📋 **WhatsApp message to send each happy client** (get the link from your
-profile's "Ask for reviews" button):
+- Use the service name.
+- **Leave the price empty.**
+- Set the button to **Learn more**.
+- Use the matching blog cover from `public/assets/img/blog/` or a service
+  image from `public/assets/img/` as the photo.
+
+📋
+
+| Product | Link |
+|---|---|
+| Website Development | `https://webdigigrow.com/website-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| Mobile App Development | `https://webdigigrow.com/app-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| CRM Development | `https://webdigigrow.com/crm-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| Custom Software | `https://webdigigrow.com/custom-software-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| AI and Automation | `https://webdigigrow.com/ai-ml-automation?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| SEO and Digital Marketing | `https://webdigigrow.com/digital-marketing-seo?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+| Branding and Design | `https://webdigigrow.com/branding-design?utm_source=google&utm_medium=organic&utm_campaign=gbp_product` |
+
+---
+
+## 9. Photos
+
+**Start with:**
+- **Logo:** `public/brand/webdigigrow-logo.png`
+- **Cover:** `public/brand/og-image.png`
+- **8–10 photos:** these work well and are safe:
+  - Screenshots of the website: home page, service pages, a blog article, on
+    desktop and phone.
+  - Pages of the company brochure: `public/downloads/webdigigrow-company-overview.pdf`.
+    Export a page as an image.
+  - Service images from `public/assets/img/` (the `webdigigrow-service-*`
+    files).
+  - Blog cover images from `public/assets/img/blog/`.
+
+**Then:** add 1–2 new photos a week. Regular uploads show the profile is
+active.
+
+**Avoid:** faces, client projects, anything with a personal name or email
+on screen, and stock photos of "teams" that aren't yours.
+
+---
+
+## 10. Reviews
+
+The profile has a 5.0 rating from 27 reviews, a strong base. Keep it growing
+steadily with real clients only.
+
+📋 **WhatsApp review request** (get the link from **Ask for reviews** on the
+profile):
 ```
-Hi [Name], it was great working with you on your [website / app / CRM].
-If you have a minute, a short Google review would really help us:
+Hi [Name], thank you for working with WebDigiGrow on your [website / app / CRM].
+If you have a minute, a short Google review would help other businesses find us:
 [review link]
-
-Mentioning what we built and your city helps other businesses find us.
-Thank you!
+If you like, mention what we built for you. Thank you!
+- Team WebDigiGrow
 ```
 
-Rules (breaking these risks Google removing reviews or penalising the profile):
-- Never offer discounts, gifts or payment for reviews.
-- Never ask only your happiest clients and skip anyone unhappy (no "review gating").
-- Never write reviews for your own business or swap reviews with other businesses.
+Send it within a day or two of handover, when the client is happiest. Ask
+**every** finished client, not only the ones you expect to be positive.
 
-📋 **Reply template** (reply within 2 days, every time):
+**Rules (breaking these can remove reviews or suspend the profile):**
+- No discounts, gifts or payment for reviews.
+- No review gating: don't ask only happy clients.
+- No reviews written by you, friends or family, and no review swaps.
+- Don't ask clients to copy a ready-written review.
+
+📋 **Reply templates.** Reply to every review within 2 days and vary the
+wording:
+
+Positive:
 ```
-Thank you, [Name]! It was a pleasure building your [website / app / CRM]
-in [city]. Wishing your business great success — Team WebDigiGrow
+Thank you, [Name]! It was a pleasure building your [website / app] with you. Wishing your business continued growth. - Team WebDigiGrow
+```
+```
+Thanks a lot, [Name]. We're glad the [project] is working well for you. We're always here when you need changes or support. - Team WebDigiGrow
+```
+
+Negative or mixed (stay calm, take it offline, never reveal project details):
+```
+Thank you for your feedback, [Name]. We're sorry the experience didn't meet your expectations. We'd like to understand and put this right, so please call or WhatsApp us on +91 73037 63053. - Team WebDigiGrow
 ```
 
 ---
 
-## 5. Posts: one a week
+## 11. Questions & answers
 
-Each post needs a cover image, 100–200 words, and a **Learn more** button
-to a real page. These rotate through your actual blog posts and service
-pages — all of the links below already exist and work today.
+If your profile still shows **Questions & answers**, add these yourself from
+the business account, so the first answers people see are accurate:
 
 📋
-
-1. *"Thinking about local SEO? Here's how to rank your Google Business Profile, step by step."* → /blog/local-seo-google-business-profile-delhi
-2. *"Is your website slow? Here's what Core Web Vitals actually measure, and why it costs you leads."* → /blog/core-web-vitals-website-speed
-3. *"Hiring a development partner? Here are the questions to ask before you sign anything."* → /blog/how-to-choose-software-development-company
-4. *"Redesigning your website? Use this checklist so you don't lose your Google rankings in the process."* → /blog/website-redesign-checklist
-5. *"Most of your visitors are on a phone. Here's why mobile-first design is no longer optional."* → /blog/mobile-first-website-design
-6. Show a real recent project: a screenshot and one line about the client's problem and what you built.
-7. Share a client review screenshot (with their permission).
-
-You have 30 blog posts live, so there's material for months of weekly posts
-without repeating.
+- **Do you build both websites and mobile apps?** Yes. We build business
+  websites, e-commerce stores and Android and iPhone apps, plus CRM and
+  custom software.
+- **Do you work with businesses outside Delhi NCR?** Yes. We work with
+  clients across India, with calls, WhatsApp and online meetings.
+- **Will I own my website or app?** Yes. The code, domain, hosting and app
+  store accounts are yours at launch.
+- **How do I get a quote?** Call or WhatsApp +91 73037 63053, or use the form
+  at webdigigrow.com/contact. We reply with a written scope and a fixed quote.
 
 ---
 
-## 6. Show up in AI assistants (ChatGPT, Gemini, Copilot, Perplexity)
+## 12. Weekly posts: the first 12 weeks
 
-AI assistants recommend businesses they see described consistently across
-several sources. `public/llms.txt` on the website is one of those sources;
-these are the rest.
+Each post:
+- **Image:** the matching cover from `public/assets/img/blog/<slug>.png`.
+  Google crops it slightly, and the text stays readable.
+- **Button:** **Learn more**, using the link shown.
 
-- [ ] **Bing Places for Business** ([bingplaces.com](https://www.bingplaces.com)): import your Google profile in one click. Bing data feeds Copilot and parts of ChatGPT's search.
-- [ ] **Apple Business Connect** ([businessconnect.apple.com](https://businessconnect.apple.com)): claim your listing for Apple Maps and Siri.
-- [ ] **LinkedIn company page** named "WebDigiGrow", same tagline, website and phone as everywhere else.
-- [ ] **Clutch, GoodFirms, DesignRush**: developer/agency directories AI tools read often.
-- [ ] **Justdial, Sulekha, IndiaMART**: check the name, phone and website match exactly.
-- [ ] Answer 2–3 questions a week on **Quora / Reddit** (for example, "best website development agency in Delhi", "how much does a CRM cost in India") with genuinely useful answers that mention your work where relevant.
+These posts are ready to publish as written. After week 12, rotate through
+the other blog posts on the site (36 in total).
+
+UTM tag to add to every post link: `?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 1: Website development**
+📋
+```
+Your website should bring you enquiries, not just look good. WebDigiGrow builds fast, mobile-first business websites with SEO set up from day one, clear call and WhatsApp buttons, and an easy way to update your own content. Every project starts with a written scope and a fixed quote, and you own your domain, code and accounts at launch. Serving Delhi, Noida, Gurugram, Ghaziabad, Faridabad and businesses across India.
+```
+Link: `https://webdigigrow.com/website-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 2: App development**
+📋
+```
+Thinking about an app for your business? We build Android and iPhone apps from one codebase, together with the backend and admin panel your team needs, and handle the Play Store and App Store launch. We start by working out what your first version really needs, so you launch sooner and improve based on real use.
+```
+Link: `https://webdigigrow.com/app-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 3: What decides website cost**
+📋
+```
+Why do website quotes vary so much? Pages, design depth, features, content and integrations all change the work involved. Our guide explains what actually drives website cost, so you can compare quotes fairly and avoid surprises later.
+```
+Link: `https://webdigigrow.com/blog/website-development-cost-india?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 4: What decides app cost**
+📋
+```
+Ask ten developers what an app costs and you'll get ten answers. Screens, user types, payments, maps, the admin panel and support all play a part. Read our plain-language guide before you collect quotes.
+```
+Link: `https://webdigigrow.com/blog/app-development-cost-india?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 5: Choosing a website developer in Delhi NCR**
+📋
+```
+Searching for a website developer near you? Here's how to shortlist the right team: the questions to ask, what a good process looks like, and the warning signs to avoid, including who should own your domain and hosting.
+```
+Link: `https://webdigigrow.com/blog/website-developer-delhi-ncr?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 6: Mobile-first design**
+📋
+```
+Most of your visitors are on a phone. If they can't see what you do and how to contact you within a few seconds, they leave. Here's what mobile-first design means and the small details that turn phone visitors into enquiries.
+```
+Link: `https://webdigigrow.com/blog/mobile-first-website-design?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 7: E-commerce websites**
+📋
+```
+Planning to sell online? Shopify, WooCommerce or a custom store: each suits a different kind of business. Our guide covers platforms, UPI payments, shipping, GST invoices and what makes an online store convert.
+```
+Link: `https://webdigigrow.com/blog/ecommerce-website-development-india?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 8: React Native vs Flutter**
+📋
+```
+React Native or Flutter? Both build Android and iPhone apps from one codebase. Here's a plain-language comparison of performance, design, hiring and long-term maintenance to help you choose for your business app.
+```
+Link: `https://webdigigrow.com/blog/react-native-vs-flutter-business-app?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 9: Website speed**
+📋
+```
+A slow website loses visitors before they read a word. Google measures this with Core Web Vitals. Learn what LCP, INP and CLS mean, how to check your site for free, and which fixes make the biggest difference.
+```
+Link: `https://webdigigrow.com/blog/core-web-vitals-website-speed?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 10: CRM development**
+📋
+```
+Leads scattered across WhatsApp, calls and Excel sheets cost you sales every week. We build CRM systems around your sales process: every lead captured, every follow-up on time, and clear reports for managers.
+```
+Link: `https://webdigigrow.com/crm-development?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 11: Website redesign checklist**
+📋
+```
+Planning a new website? A careless relaunch can wipe out your Google traffic. Use our step-by-step checklist (URL mapping, 301 redirects, testing and post-launch checks) to redesign without losing rankings.
+```
+Link: `https://webdigigrow.com/blog/website-redesign-checklist?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Week 12: Choosing an app developer in Delhi NCR**
+📋
+```
+Looking for an app developer near you? Here's how to choose a team that can design, build, launch and support your Android and iPhone app, with the questions to ask and the red flags to avoid.
+```
+Link: `https://webdigigrow.com/blog/app-developer-delhi-ncr?utm_source=google&utm_medium=organic&utm_campaign=gbp_post`
+
+**Don't post:** offers with prices, client project screenshots, "No. 1 in
+Delhi"-style claims, or numbers that can't be backed up.
 
 ---
 
-## 7. Use the same details everywhere (NAP consistency)
+## 13. Other listings (same details everywhere)
 
-Copy exactly, every time, on every directory and profile:
+Use exactly these details on every directory:
 
 📋
 ```
-WebDigiGrow
-Shiv Market, Ashok Vihar, New Delhi, Delhi 110052
+WebDigiGrow - Website & App Development
 +91 73037 63053
 https://webdigigrow.com
+info@webdigigrow.com
+Serving Delhi NCR and businesses across India
 ```
 
-Different spellings of the name, address or phone across directories
-confuse Google and weaken the profile.
+**List only where you can hide the street address** or show just the city,
+and skip any "founder / owner name" fields.
+
+- [ ] **Bing Places:** import from Google in one click. Bing feeds Copilot and
+  parts of ChatGPT search.
+- [ ] **Apple Business Connect:** only if it lets you list without a public
+  street address.
+- [ ] **LinkedIn company page:** same name, description, phone and website.
+- [ ] **Justdial / Sulekha / IndiaMART:** only with the address hidden or set
+  to the city.
+- [ ] **Clutch / GoodFirms:** fill in services and description only. Leave
+  portfolio and leadership fields empty.
 
 ---
 
-## 8. Track what's working
+## 14. Measuring results
 
-Use tracking links so Google Analytics (or your analytics tool) shows
-visits that came from the profile specifically.
-
-📋 **Website link on your Google Business Profile:**
-```
-https://webdigigrow.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp
-```
-
-📋 **Appointment/booking link, if Google shows that field:**
-```
-https://webdigigrow.com/contact?utm_source=google&utm_medium=organic&utm_campaign=gbp_booking
-```
-
-- **GBP → Performance:** calls, website clicks, direction requests, and the
-  searches people used. Check monthly.
-- **Ask every caller:** "How did you find us: Google Maps, Google search,
-  ChatGPT, or a friend?" A simple note here is the most reliable data
-  you'll get.
+- **GBP → Performance (monthly):** calls, website clicks, chat clicks and the
+  searches people used to find you. Note the numbers in a sheet each month.
+- **Website analytics:** UTM links only show up once the **GA4 ID** is added
+  to the website. That's still pending; send it when ready.
+- **Ask every new enquiry:** "How did you find us: Google Maps, Google
+  search, ChatGPT, or a referral?" It's the most reliable signal you'll get.
 
 ---
 
-## 9. Weekly checklist (15–20 minutes)
+## 15. Routine
 
-- [ ] 1 post on the profile
-- [ ] 2–3 new photos
-- [ ] Send review requests to every client finished this week
+**Weekly (about 15 minutes):**
+- [ ] Publish that week's post (section 12)
+- [ ] Add 1–2 photos
+- [ ] Send review requests to every client handed over this week
 - [ ] Reply to every new review
-- [ ] Check calls and clicks in Performance
-- [ ] Note where this week's callers found you
+- [ ] Check for Google-suggested edits to the profile and reject wrong ones
 
-Give it 6–8 weeks of consistency before judging results — local rankings
-move slowly, but a complete, active profile with real reviews is the
-single highest-leverage thing you can do outside the website itself.
+**Monthly:**
+- [ ] Record Performance numbers
+- [ ] Check hours, phone, links and service areas are still correct
+- [ ] Set holiday hours for the coming month
+
+Give it 6–8 weeks of steady activity before judging results. Local rankings
+move slowly, but a complete, active profile with a steady flow of genuine
+reviews is the strongest local signal you control.
