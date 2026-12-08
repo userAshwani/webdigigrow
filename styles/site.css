@@ -10,6 +10,174 @@
   max-width: none;
 }
 
+/* ---------- Top contact strip ---------- */
+
+.topbar {
+  position: relative;
+  z-index: 51;
+  background: var(--grad-brand);
+  background-size: 200% 100%;
+  animation: topbar-flow 14s ease-in-out infinite alternate;
+  color: #fff;
+  font-size: 14px;
+}
+
+@keyframes topbar-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+}
+
+.topbar p {
+  margin: 0;
+}
+
+.topbar__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.topbar__note strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.topbar__hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar__sep {
+  opacity: 0.6;
+}
+
+.topbar__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #b9f6ca;
+  box-shadow: 0 0 0 0 rgba(185, 246, 202, 0.7);
+  animation: topbar-ping 2s ease-out infinite;
+}
+
+@keyframes topbar-ping {
+  70% {
+    box-shadow: 0 0 0 8px rgba(185, 246, 202, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(185, 246, 202, 0);
+  }
+}
+
+.topbar__mobile {
+  display: none;
+}
+
+.topbar__contact {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.topbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s var(--ease);
+}
+
+.topbar__btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.topbar__btn--wa {
+  background: #fff;
+  border-color: #fff;
+  color: var(--green-dark);
+}
+
+.topbar__btn--wa:hover {
+  background: #eafff1;
+}
+
+.topbar__label {
+  font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+  .topbar__hours {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar__note {
+    display: none;
+  }
+
+  .topbar__mobile {
+    display: block;
+    font-size: 13.5px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .topbar__mobile strong {
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar__inner {
+    min-height: 44px;
+    gap: 10px;
+  }
+
+  .topbar__num,
+  .topbar__label {
+    display: none;
+  }
+
+  .topbar__btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar__mobile {
+    font-size: 12.5px;
+  }
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -167,6 +335,34 @@
   color: var(--blue);
 }
 
+.header-wa {
+  box-shadow: var(--glow-green);
+}
+
+/* Call and WhatsApp icons beside the menu button on tablets and phones. */
+.header-icon {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  transition: transform 0.2s var(--ease);
+}
+
+.header-icon:active {
+  transform: scale(0.94);
+}
+
+.header-icon--call {
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+
+.header-icon--wa {
+  background: var(--wa);
+  color: #fff;
+}
+
 .header-call:hover {
   background: var(--surface-2);
 }
@@ -187,9 +383,15 @@
   background: var(--surface-2);
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .header-call {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header__brand .logo {
+    height: 34px !important;
   }
 }
 
@@ -207,8 +409,16 @@
     display: grid;
   }
 
+  .header-icon {
+    display: grid;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
   .site-header__brand .logo {
-    height: 38px;
+    height: 40px;
   }
 }
 
@@ -420,9 +630,129 @@
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--line-2);
+  position: relative;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(30, 158, 74, 0.1), transparent 60%),
+    radial-gradient(60% 80% at 0% 0%, rgba(11, 87, 208, 0.1), transparent 60%),
+    var(--surface);
   font-size: 15px;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--grad-brand);
+}
+
+/* Headline and big Call / WhatsApp / Email tiles at the top of the footer. */
+.footer-reach {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+  gap: 40px;
+  align-items: center;
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.footer-reach h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+  margin-bottom: 10px;
+}
+
+.footer-reach p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 460px;
+}
+
+.footer-reach__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.reach-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+}
+
+.reach-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reach-tile > span:last-child {
+  min-width: 0;
+}
+
+.reach-tile small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.reach-tile strong {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.reach-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.reach-tile--call .reach-tile__icon {
+  background: linear-gradient(135deg, #1a73e8, #0b57d0);
+  box-shadow: var(--glow-blue);
+}
+
+.reach-tile--wa .reach-tile__icon {
+  background: linear-gradient(135deg, #25d366, #188038);
+  box-shadow: var(--glow-green);
+}
+
+.reach-tile--mail .reach-tile__icon {
+  background: linear-gradient(135deg, #8a6dff, #6d4aff);
+  box-shadow: 0 14px 34px -10px rgba(109, 74, 255, 0.5);
+}
+
+.reach-tile--call:hover {
+  border-color: var(--blue-soft);
+}
+
+.reach-tile--wa:hover {
+  border-color: var(--green-soft);
+}
+
+@media (max-width: 1240px) {
+  .footer-reach {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer-reach {
+    padding: 44px 0 36px;
+  }
 }
 
 .footer-main {
@@ -604,6 +934,28 @@
   transform: scale(1.06);
 }
 
+/* Soft pulsing ring so the WhatsApp button is noticed. */
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--wa);
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
 .dock {
   display: none;
 }
@@ -652,7 +1004,12 @@
   }
 
   .dock__quote {
-    background: var(--blue);
+    background: var(--grad-brand);
+    color: #fff;
+  }
+
+  .dock__wa {
+    background: var(--wa);
     color: #fff;
   }
 

@@ -33,12 +33,30 @@
   --red-soft: #fce8e6;
   --wa: #1fa855;
 
-  /* Dark sections. */
-  --dk-bg: #0d1117;
-  --dk-card: #161b22;
-  --dk-line: #30363d;
-  --dk-text: #e6edf3;
-  --dk-muted: #8d96a0;
+  /* Extra accents for colourful cards and sections. */
+  --violet: #6d4aff;
+  --violet-tint: #f1edff;
+  --orange: #f26b1d;
+  --orange-tint: #fff1e8;
+  --teal: #00897b;
+  --teal-tint: #e0f4f1;
+  --pink: #d6336c;
+  --pink-tint: #fdebf2;
+
+  /* Brand gradients (blue to green, from the logo). */
+  --grad-brand: linear-gradient(120deg, #0b57d0 0%, #1a73e8 38%, #12a4a0 70%, #1e9e4a 100%);
+  --grad-brand-soft: linear-gradient(120deg, #e8f0fe 0%, #e6f6f4 55%, #e6f4ea 100%);
+  --grad-deep: linear-gradient(135deg, #0a2f73 0%, #0b4bb3 55%, #0e7a6a 100%);
+  --grad-text: linear-gradient(100deg, #0b57d0 0%, #1a73e8 35%, #12a4a0 70%, #1e9e4a 100%);
+  --glow-blue: 0 14px 34px -10px rgba(11, 87, 208, 0.55);
+  --glow-green: 0 14px 34px -10px rgba(24, 128, 56, 0.5);
+
+  /* "Dark" sections are deep brand blue, never black. */
+  --dk-bg: #0a2f73;
+  --dk-card: #103d8c;
+  --dk-line: #2a5aa8;
+  --dk-text: #f2f6ff;
+  --dk-muted: #c3d3f0;
 
   --r-sm: 12px;
   --r-md: 16px;
@@ -198,7 +216,7 @@ textarea {
 }
 
 .section--dark {
-  background: var(--dk-bg);
+  background: var(--grad-deep);
   color: var(--dk-muted);
 }
 
@@ -270,7 +288,7 @@ textarea {
 }
 
 .section--dark .eyebrow {
-  color: #79c0ff;
+  color: #8ff0c4;
 }
 
 .section-head {
@@ -312,6 +330,14 @@ textarea {
 
 .highlight {
   color: var(--blue);
+}
+
+/* Blue-to-green gradient text for key words in headings. */
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lead {
@@ -380,12 +406,28 @@ textarea {
 }
 
 .btn--dark {
-  background: var(--ink);
+  background: #0a2f73;
   color: #fff;
 }
 
 .btn--dark:hover {
-  background: #000;
+  background: #0b4bb3;
+}
+
+/* Main call to action: animated blue-to-green gradient with a soft glow. */
+.btn--grad {
+  background: var(--grad-brand);
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  color: #fff;
+  box-shadow: var(--glow-blue);
+  transition: background-position 0.5s var(--ease), box-shadow 0.2s, transform 0.2s var(--ease);
+}
+
+.btn--grad:hover {
+  background-position: 100% 50%;
+  box-shadow: var(--glow-green);
+  transform: translateY(-1px);
 }
 
 .btn--light {

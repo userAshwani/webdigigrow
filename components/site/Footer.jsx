@@ -18,14 +18,51 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
+      <div className="container footer-reach">
+        <div className="footer-reach__text">
+          <span className="eyebrow">Let&apos;s build it together</span>
+          <h2>Have a website or app in mind?</h2>
+          <p>Tell us about it on a call or WhatsApp. You get a clear plan and a fixed quote, free of charge.</p>
+        </div>
+        <div className="footer-reach__tiles">
+          <a className="reach-tile reach-tile--call" href={`tel:${business.phone}`}>
+            <span className="reach-tile__icon">
+              <Icon name="phone" size={22} />
+            </span>
+            <span>
+              <small>Call us</small>
+              <strong>{business.phoneDisplay}</strong>
+            </span>
+          </a>
+          <a className="reach-tile reach-tile--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <span className="reach-tile__icon">
+              <Icon name="whatsapp" size={22} />
+            </span>
+            <span>
+              <small>WhatsApp</small>
+              <strong>{business.phoneDisplay}</strong>
+            </span>
+          </a>
+          <a className="reach-tile reach-tile--mail" href={`mailto:${business.email}`}>
+            <span className="reach-tile__icon">
+              <Icon name="mail" size={22} />
+            </span>
+            <span>
+              <small>Email</small>
+              <strong>{business.email}</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" aria-label="WebDigiGrow home">
-            <Logo height={44} />
+            <Logo height={48} />
           </Link>
           <p>
-            Website and mobile app development for businesses in Delhi NCR and across India. Fast sites, useful apps and the SEO
-            that brings customers to them.
+            A website and mobile app development company for businesses in Delhi NCR and across India. Fast websites, reliable
+            apps, business software and the SEO that brings customers to them.
           </p>
           <div className="footer-mail">
             <a href={`mailto:${business.email}`}>
@@ -74,7 +111,7 @@ export default function Footer() {
               <span>
                 <strong>WhatsApp</strong>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                  Chat with us
+                  {business.phoneDisplay}
                 </a>
               </span>
             </li>

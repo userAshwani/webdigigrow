@@ -59,7 +59,7 @@ export default function Header() {
       <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container site-header__inner">
           <Link href="/" className="site-header__brand" aria-label="WebDigiGrow home">
-            <Logo height={44} priority />
+            <Logo height={48} priority />
           </Link>
 
           <nav className="nav" aria-label="Main">
@@ -97,9 +97,24 @@ export default function Header() {
               <Icon name="phone" size={18} />
               {business.phoneDisplay}
             </a>
-            <button type="button" className="btn btn--primary btn--sm" data-quote>
+            <a className="btn btn--wa btn--sm header-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" size={18} /> WhatsApp
+            </a>
+            <button type="button" className="btn btn--grad btn--sm" data-quote>
               Get a free quote
             </button>
+            <a className="header-icon header-icon--call" href={`tel:${business.phone}`} aria-label={`Call ${business.phoneDisplay}`}>
+              <Icon name="phone" size={20} />
+            </a>
+            <a
+              className="header-icon header-icon--wa"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${business.phoneDisplay}`}
+            >
+              <Icon name="whatsapp" size={20} />
+            </a>
             <button
               ref={toggleRef}
               type="button"
@@ -152,14 +167,14 @@ export default function Header() {
             ))}
           </nav>
           <div className="drawer__foot">
-            <button type="button" className="btn btn--primary btn--block" data-quote onClick={() => setOpen(false)}>
+            <button type="button" className="btn btn--grad btn--block" data-quote onClick={() => setOpen(false)}>
               Get a free quote
             </button>
             <a className="btn btn--ghost btn--block" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
             </a>
             <a className="btn btn--wa btn--block" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              <Icon name="whatsapp" size={18} /> WhatsApp Us
+              <Icon name="whatsapp" size={18} /> WhatsApp {business.phoneDisplay}
             </a>
             <p>{business.serviceAreaLabel}</p>
           </div>

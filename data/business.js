@@ -23,6 +23,8 @@ export const business = {
 
   // Shown wherever a street address used to be.
   serviceAreaLabel: "Serving Delhi NCR & all of India",
+  // Short form of the hours below, for the top contact strip.
+  hoursLabel: "Mon–Sat, 10 am – 7 pm",
   address: {
     locality: "New Delhi",
     region: "Delhi",

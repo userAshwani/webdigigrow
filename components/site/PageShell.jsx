@@ -3,6 +3,7 @@ import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import QuoteDialog from "@/components/site/QuoteDialog";
 import RevealObserver from "@/components/site/RevealObserver";
+import TopBar from "@/components/site/TopBar";
 
 export default function PageShell({ children }) {
   return (
@@ -10,6 +11,7 @@ export default function PageShell({ children }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <TopBar />
       <Header />
       <main id="main">{children}</main>
       <Footer />
