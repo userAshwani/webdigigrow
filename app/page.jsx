@@ -5,11 +5,14 @@ import Image from "next/image";
 import LpHero from "@/components/landing/LpHero";
 import LpIndustries from "@/components/landing/LpIndustries";
 import LpJourney from "@/components/landing/LpJourney";
+import LpLaunch from "@/components/landing/LpLaunch";
 import LpLocal from "@/components/landing/LpLocal";
 import LpNumbers from "@/components/landing/LpNumbers";
+import LpPlan from "@/components/landing/LpPlan";
 import LpProcess from "@/components/landing/LpProcess";
 import LpServices from "@/components/landing/LpServices";
 import LpShowcase from "@/components/landing/LpShowcase";
+import LpStack from "@/components/landing/LpStack";
 import LpWhy from "@/components/landing/LpWhy";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/ui/JsonLd";
@@ -47,6 +50,9 @@ export default function Home() {
         <LpJourney />
         <LpNumbers />
         <LpProcess />
+        <LpPlan />
+        <LpStack />
+        <LpLaunch />
         <LpWhy />
         <LpIndustries />
         <LpLocal />
