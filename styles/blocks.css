@@ -38,11 +38,15 @@
 }
 
 .faq__list {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
 }
 
 .faq__item {
-  border-bottom: 1px solid var(--line);
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
 }
 
 .faq__item summary {
@@ -408,12 +412,13 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  padding: 12px 0;
-  border-top: 1px solid var(--line-2);
+  padding: 10px;
+  border-radius: 14px;
+  transition: background-color 0.2s;
 }
 
-.recent-posts a:first-of-type {
-  border-top: 0;
+.recent-posts a:hover {
+  background: var(--surface);
 }
 
 .recent-posts img {

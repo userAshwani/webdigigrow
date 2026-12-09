@@ -44,10 +44,11 @@
   --pink-tint: #fdebf2;
 
   /* Brand gradients (blue to green, from the logo). */
-  --grad-brand: linear-gradient(120deg, #0b57d0 0%, #1a73e8 38%, #12a4a0 70%, #1e9e4a 100%);
-  --grad-brand-soft: linear-gradient(120deg, #e8f0fe 0%, #e6f6f4 55%, #e6f4ea 100%);
-  --grad-deep: linear-gradient(135deg, #0a2f73 0%, #0b4bb3 55%, #0e7a6a 100%);
-  --grad-text: linear-gradient(100deg, #0b57d0 0%, #1a73e8 35%, #12a4a0 70%, #1e9e4a 100%);
+  /* Flat brand fills (no gradients anywhere on the site). */
+  --grad-brand: #0b57d0;
+  --grad-brand-soft: #eef4ff;
+  --grad-deep: #0b4bb3;
+  --grad-text: #1a73e8;
   --glow-blue: 0 14px 34px -10px rgba(11, 87, 208, 0.55);
   --glow-green: 0 14px 34px -10px rgba(24, 128, 56, 0.5);
 
@@ -56,7 +57,7 @@
   --dk-card: #103d8c;
   --dk-line: #2a5aa8;
   --dk-text: #f2f6ff;
-  --dk-muted: #c3d3f0;
+  --dk-muted: #dbe6f8;
 
   --r-sm: 12px;
   --r-md: 16px;
@@ -290,12 +291,9 @@ textarea {
   max-width: 720px;
 }
 
-/* Blue-to-green gradient text for key words in headings. */
+/* Highlighted key words in headings: solid brand blue. */
 .grad-text {
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #1a73e8;
 }
 
 .lead {
@@ -365,18 +363,16 @@ textarea {
   background: #0b4bb3;
 }
 
-/* Main call to action: animated blue-to-green gradient with a soft glow. */
+/* Main call to action: solid brand blue that turns green on hover. */
 .btn--grad {
-  background: var(--grad-brand);
-  background-size: 180% 100%;
-  background-position: 0% 50%;
+  background: #1a73e8;
   color: #fff;
   box-shadow: var(--glow-blue);
-  transition: background-position 0.5s var(--ease), box-shadow 0.2s, transform 0.2s var(--ease);
+  transition: background-color 0.3s var(--ease), box-shadow 0.2s, transform 0.2s var(--ease);
 }
 
 .btn--grad:hover {
-  background-position: 100% 50%;
+  background: #188038;
   box-shadow: var(--glow-green);
   transform: translateY(-1px);
 }

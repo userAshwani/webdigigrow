@@ -52,7 +52,7 @@
   margin-bottom: 16px;
   padding: 6px 14px 6px 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e8f0fe, #e6f4ea);
+  background: #e6f4ea;
   color: var(--blue-dark);
   font-size: 14px;
   font-weight: 600;
@@ -630,7 +630,7 @@
 /* ---------- Services bento ---------- */
 
 .lp-services {
-  background: linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
+  background: #f6f8ff;
 }
 
 .lp-bento {
@@ -647,7 +647,7 @@
   min-height: 100%;
   padding: 26px;
   border-radius: 28px;
-  background: linear-gradient(165deg, #ffffff 0%, var(--t) 100%);
+  background: var(--t);
   border: 1px solid color-mix(in srgb, var(--c) 14%, transparent);
   overflow: hidden;
   isolation: isolate;
@@ -682,7 +682,7 @@
   width: 54px;
   height: 54px;
   border-radius: 17px;
-  background: linear-gradient(135deg, var(--c2), var(--c));
+  background: var(--c);
   color: #fff;
   box-shadow: 0 14px 28px -14px var(--c);
 }
@@ -730,17 +730,17 @@
 .lp-svc--big {
   grid-column: span 6;
   padding: 32px;
-  background: linear-gradient(140deg, var(--c) 0%, var(--c2) 100%);
+  background: var(--c);
   border: 0;
   color: #fff;
 }
 
 .lp-svc--big.lp-svc--green {
-  background: linear-gradient(140deg, #137a3a 0%, #12a4a0 100%);
+  background: #137a3a;
 }
 
 .lp-svc--big.lp-svc--blue {
-  background: linear-gradient(140deg, #0b4bb3 0%, #1a73e8 60%, #4f8df7 100%);
+  background: #0b57d0;
 }
 
 .lp-svc--big::before {
@@ -752,7 +752,7 @@
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 70%);
+  background: transparent;
   transition: transform 0.8s var(--ease);
 }
 
@@ -797,8 +797,8 @@
 .lp-svc__tags span {
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   font-size: 13px;
   font-weight: 500;
 }
@@ -857,16 +857,14 @@
 .lp-show {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #f6f8ff 0%, #eef6f3 100%);
+  background: #eef6f3;
 }
 
 .lp-show__bg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40% 50% at 10% 20%, rgba(138, 180, 248, 0.35), transparent 70%),
-    radial-gradient(35% 45% at 90% 80%, rgba(129, 230, 176, 0.35), transparent 70%),
-    radial-gradient(30% 40% at 85% 10%, rgba(195, 177, 255, 0.3), transparent 70%);
+    transparent;
   pointer-events: none;
 }
 
@@ -908,7 +906,7 @@
 }
 
 .lp-tab.is-active {
-  background: linear-gradient(135deg, var(--c), var(--c2));
+  background: var(--c);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 16px 30px -16px var(--c);
@@ -921,10 +919,11 @@
 
 .lp-tab__progress {
   position: absolute;
-  left: 0;
-  bottom: 0;
+  left: 20px;
+  bottom: 6px;
   height: 3px;
   width: 0;
+  border-radius: 3px;
   background: rgba(255, 255, 255, 0.85);
 }
 
@@ -934,7 +933,7 @@
 
 @keyframes lp-progress {
   to {
-    width: 100%;
+    width: calc(100% - 40px);
   }
 }
 
@@ -1007,7 +1006,7 @@
   position: absolute;
   inset: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c2) 35%, transparent), transparent 65%);
+  background: transparent;
   animation: lp-glow 5s ease-in-out infinite alternate;
 }
 
@@ -1269,7 +1268,7 @@
 .lp-process {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7fe 100%);
+  background: #f4f7fe;
 }
 
 .lp-process::before {
@@ -1419,7 +1418,7 @@
   height: 80px;
   margin: 0 auto 18px;
   border-radius: 26px;
-  background: linear-gradient(135deg, var(--c2), var(--c));
+  background: var(--c);
   color: #fff;
   box-shadow: 0 18px 34px -16px var(--c), 0 0 0 8px #fff;
   transition: transform 0.35s var(--ease);
@@ -1536,8 +1535,7 @@
 .lp-why__bg i {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.5;
+  opacity: 0.35;
   animation: lp-blob 20s ease-in-out infinite alternate;
 }
 
@@ -1611,10 +1609,7 @@
   font-size: 58px;
   font-weight: 700;
   line-height: 1.05;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #1a73e8;
 }
 
 .lp-score small {
@@ -1663,7 +1658,7 @@
   height: 50px;
   margin-bottom: 18px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #4f8df7, #20c997);
+  background: #4f8df7;
   color: #fff;
   box-shadow: 0 14px 28px -14px rgba(32, 201, 151, 0.8);
 }
@@ -1703,7 +1698,7 @@
 /* ---------- Industries ---------- */
 
 .lp-ind {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+  background: #f7f9ff;
 }
 
 .lp-ind__grid {
@@ -1718,7 +1713,7 @@
   gap: 16px;
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(135deg, var(--t) 0%, #ffffff 65%);
+  background: var(--t);
   border: 1px solid color-mix(in srgb, var(--c) 14%, transparent);
   transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
 }
@@ -1736,7 +1731,7 @@
   height: 54px;
   flex: none;
   border-radius: 17px;
-  background: linear-gradient(135deg, var(--c2), var(--c));
+  background: var(--c);
   color: #fff;
   box-shadow: 0 12px 24px -12px var(--c);
   transition: transform 0.4s var(--ease);
@@ -1971,7 +1966,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #34a853, #188038);
+  background: #188038;
   border: 3px solid #fff;
   box-shadow: 0 0 0 0 rgba(24, 128, 56, 0.45), 0 6px 14px -4px rgba(24, 128, 56, 0.7);
   animation: lp-pin 2.4s ease-out infinite;
@@ -1980,7 +1975,7 @@
 .lp-pin--main .lp-pin__dot {
   width: 26px;
   height: 26px;
-  background: linear-gradient(135deg, #4285f4, #0b57d0);
+  background: #0b57d0;
   box-shadow: 0 0 0 0 rgba(11, 87, 208, 0.45), 0 8px 18px -4px rgba(11, 87, 208, 0.7);
 }
 
@@ -2047,8 +2042,6 @@
 
 .lp-page .contact {
   background:
-    radial-gradient(50% 60% at 0% 0%, rgba(138, 180, 248, 0.3), transparent 70%),
-    radial-gradient(50% 60% at 100% 100%, rgba(129, 230, 176, 0.3), transparent 70%),
     #f6f9ff;
 }
 
@@ -2260,18 +2253,6 @@
    Lower homepage: brighter sections and more motion
    ========================================================================== */
 
-@property --lp-ang {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes lp-ang {
-  to {
-    --lp-ang: 360deg;
-  }
-}
-
 @keyframes lp-bob {
   0%,
   100% {
@@ -2430,7 +2411,7 @@
   width: 50px;
   height: 50px;
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--c2), var(--c));
+  background: var(--c);
   color: #fff;
   box-shadow: 0 14px 26px -12px var(--c);
   animation: lp-bob 5s calc(var(--i) * -1.3s) ease-in-out infinite;
@@ -2468,7 +2449,7 @@
   width: 0;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--c2), var(--c));
+  background: var(--c);
   transition: width 1.6s calc(0.4s + var(--i) * 0.15s) var(--ease);
 }
 
@@ -2524,11 +2505,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--lp-ang), transparent 0 55%, #8ab4f8 70%, #81e6b0 85%, transparent);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  border: 2px solid #81e6b0;
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -2538,14 +2515,14 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: radial-gradient(120% 70% at 50% 0%, rgba(129, 230, 176, 0.22), transparent 65%);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.4s;
 }
 
 .lp-why__card:hover::before {
   opacity: 1;
-  animation: lp-ang 3s linear infinite;
+  animation: lp-glow 2s ease-out infinite;
 }
 
 .lp-why__card:hover::after {
@@ -2573,29 +2550,9 @@
 
 /* Rating card: a slowly turning Google-colour ring. */
 .lp-score {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-}
-
-.lp-score::before,
-.lp-score::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-}
-
-.lp-score::before {
-  inset: -4px;
-  border-radius: 30px;
-  background: conic-gradient(from var(--lp-ang), #4285f4, #34a853, #fbbc04, #ea4335, #4285f4);
-  animation: lp-ang 6s linear infinite;
-}
-
-.lp-score::after {
-  inset: 0;
-  border-radius: 26px;
   background: #fff;
+  outline: 3px solid #1a73e8;
+  animation: lp-glow 2.6s ease-out infinite;
 }
 
 .lp-score .stars svg {
@@ -2626,23 +2583,6 @@
 
 .lp-ind__card--pic:hover .lp-ind__icon {
   transform: rotate(-10deg) scale(1.08);
-}
-
-.lp-ind__card--pic .lp-ind__body::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--c2), var(--c));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease);
-}
-
-.lp-ind__card--pic:hover .lp-ind__body::after {
-  transform: scaleX(1);
 }
 
 /* ---------- Delhi NCR: area chips ---------- */
@@ -2693,31 +2633,18 @@
 }
 
 .lp-page .contact__form {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
   border-color: transparent;
-  box-shadow: 0 40px 80px -40px rgba(11, 60, 150, 0.5);
+  outline: 3px solid #1a73e8;
+  animation: lp-form-glow 3s ease-out infinite;
 }
 
-.lp-page .contact__form::before,
-.lp-page .contact__form::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-}
-
-.lp-page .contact__form::before {
-  inset: -3px;
-  border-radius: calc(var(--r-xl) + 3px);
-  background: conic-gradient(from var(--lp-ang), #1a73e8, #12a4a0, #34a853, #fbbc04, #1a73e8);
-  animation: lp-ang 8s linear infinite;
-}
-
-.lp-page .contact__form::after {
-  inset: 0;
-  border-radius: var(--r-xl);
-  background: #fff;
+@keyframes lp-form-glow {
+  0% {
+    box-shadow: 0 40px 80px -40px rgba(11, 60, 150, 0.5), 0 0 0 0 rgba(26, 115, 232, 0.35);
+  }
+  100% {
+    box-shadow: 0 40px 80px -40px rgba(11, 60, 150, 0.5), 0 0 0 16px rgba(26, 115, 232, 0);
+  }
 }
 
 .lp-page .contact__ways a {
@@ -2733,7 +2660,7 @@
 .lp-page .faq__intro {
   padding: clamp(26px, 3vw, 38px);
   border-radius: 32px;
-  background: linear-gradient(150deg, #e8f0fe 0%, #e6f6f4 60%, #e6f4ea 100%);
+  background: #e6f4ea;
   border: 1px solid rgba(11, 87, 208, 0.08);
   overflow: hidden;
 }
@@ -2773,7 +2700,7 @@
 
 .lp-page .faq__item[open] {
   border-color: rgba(26, 115, 232, 0.35);
-  background: linear-gradient(180deg, #f6f9ff, #fff);
+  background: #f6f9ff;
   box-shadow: 0 24px 48px -30px rgba(11, 60, 150, 0.5);
 }
 
@@ -2872,12 +2799,13 @@
 
 /* ---------- Scroll-linked effects (browsers that support them) ---------- */
 
-@keyframes lp-sweep {
-  from {
-    background-position: 100% 0;
+/* Soft pulse that rings outward from an outlined card. */
+@keyframes lp-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.4);
   }
-  to {
-    background-position: 0 0;
+  100% {
+    box-shadow: 0 0 0 14px rgba(26, 115, 232, 0);
   }
 }
 
@@ -2892,13 +2820,6 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .lp-page .lp-head .grad-text {
-      background-size: 220% 100%;
-      animation: lp-sweep linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 55%;
-    }
-
     .lp-ind__media img {
       scale: 1.08;
       animation: lp-parallax linear both;
@@ -2913,8 +2834,8 @@
 }
 
 .lp-num .lp-eyebrow--light {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.18);
+  color: #0b57d0;
+  background: #fff;
 }
 
 @media (max-width: 900px) {

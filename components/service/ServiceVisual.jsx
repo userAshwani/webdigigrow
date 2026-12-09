@@ -281,12 +281,6 @@ function SoftwareVisual() {
           <div className="sv-soft__charts">
             <div className="sv-soft__chart">
               <svg viewBox="0 0 200 80" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="sv-soft-fill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#20c997" stopOpacity="0.35" />
-                    <stop offset="1" stopColor="#20c997" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
                 <path className="sv-soft__area" d="M0 62 L25 54 L50 58 L75 40 L100 44 L125 28 L150 32 L175 16 L200 12 L200 80 L0 80 Z" />
                 <path className="sv-soft__line" pathLength="100" d="M0 62 L25 54 L50 58 L75 40 L100 44 L125 28 L150 32 L175 16 L200 12" />
               </svg>
