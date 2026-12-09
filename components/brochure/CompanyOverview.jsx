@@ -168,7 +168,7 @@ export default function CompanyOverview() {
           </div>
         </div>
         <div className={styles.coverArt}>
-          <img src="/assets/img/webdigigrow-hero-slide-1.jpg" alt="Website, mobile app and dashboard screens" />
+          <img src="/assets/img/home/app-phones.webp" alt="Sample food ordering and booking apps on two phones" />
         </div>
         <div className={styles.coverBar}>
           <div>

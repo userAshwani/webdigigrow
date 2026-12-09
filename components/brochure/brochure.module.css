@@ -445,6 +445,8 @@
   right: 16mm;
   bottom: 34mm;
   width: 88mm;
+  padding: 4mm;
+  background: #eef4ff;
   border-radius: 5mm;
   overflow: hidden;
   border: 1px solid var(--b-line);

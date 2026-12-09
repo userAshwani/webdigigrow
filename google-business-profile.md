@@ -294,7 +294,7 @@ the business account, so the first answers people see are accurate:
 ## 12. Weekly posts: the first 12 weeks
 
 Each post:
-- **Image:** the matching cover from `public/assets/img/blog/<slug>.png`.
+- **Image:** the matching cover from `public/assets/img/blog/<slug>.jpg`.
   Google crops it slightly, and the text stays readable.
 - **Button:** **Learn more**, using the link shown.
 

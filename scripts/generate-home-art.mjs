@@ -14,64 +14,12 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
+import { CHROME, chip, dots, i, page as htmlPage, stars, status } from './art-kit/base.mjs';
 import * as art from './home-art/illustrations.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'public', 'assets', 'img', 'home');
 const faCss = pathToFileURL(path.join(root, 'scripts', 'cover-assets', 'css', 'font-awesome-all.css')).href;
-
-const CHROME = [
-  process.env.CHROME_PATH,
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium'
-].filter(Boolean).find((p) => existsSync(p));
-
-const i = (name) => `<i class="fa${name.startsWith('b:') ? 'b' : 's'} fa-${name.replace(/^b:/, '')}"></i>`;
-const stars = () => `<span class="stars">${i('star').repeat(5)}</span>`;
-const status = (dark = false) =>
-  `<div class="status${dark ? ' status--dark' : ''}"><b>9:41</b><span>${i('signal')} ${i('wifi')} ${i('battery-full')}</span></div>`;
-const chip = (icon, color, title, text, pos) =>
-  `<div class="chip" style="${pos}"><span class="chip__ic" style="background:${color}">${i(icon)}</span><span><b>${title}</b><small>${text}</small></span></div>`;
-const dots = `<i class="d" style="background:#ff5f57"></i><i class="d" style="background:#febc2e"></i><i class="d" style="background:#28c840"></i>`;
-
-const BASE = `
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:transparent}
-body{font-family:'Google Sans',Arial,sans-serif;color:#1f2937;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
-svg{display:block}
-b{font-weight:700}
-.abs{position:absolute}
-.laptop .lid{background:#1c2230;border-radius:26px 26px 8px 8px;padding:18px 18px 22px;box-shadow:0 50px 90px -30px rgba(20,34,72,.55),inset 0 0 0 2px #303849;position:relative}
-.laptop .lid:before{content:'';position:absolute;top:7px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#3b4456}
-.laptop .screen{background:#fff;border-radius:6px;overflow:hidden;position:relative}
-.laptop .base{height:28px;margin:0 -64px;background:linear-gradient(180deg,#f1f3f7,#cfd5de 60%,#a9b1bd);border-radius:3px 3px 30px 30px;position:relative;box-shadow:0 34px 40px -24px rgba(10,20,40,.5)}
-.laptop .base:before{content:'';position:absolute;left:50%;top:0;width:180px;height:11px;margin-left:-90px;background:#bfc6d0;border-radius:0 0 14px 14px}
-.phone{background:#121826;border-radius:54px;padding:13px;box-shadow:0 50px 90px -30px rgba(16,24,48,.6),inset 0 0 0 3px #343c4e}
-.phone .scr{border-radius:42px;overflow:hidden;background:#fff;height:100%;position:relative}
-.phone .island{position:absolute;top:13px;left:50%;width:100px;height:30px;margin-left:-50px;background:#121826;border-radius:20px;z-index:9}
-.tablet{background:#1c2230;border-radius:38px;padding:20px;box-shadow:0 50px 90px -30px rgba(20,34,72,.55),inset 0 0 0 3px #303849}
-.tablet .scr{border-radius:20px;overflow:hidden;background:#fff;height:100%;position:relative}
-.window{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(20,34,72,.5),0 0 0 1px rgba(20,34,72,.06)}
-.bar{height:40px;background:#f1f4f9;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e5e9f0}
-.bar i.d{width:12px;height:12px;border-radius:50%;display:inline-block}
-.bar .url{margin-left:18px;flex:1;max-width:420px;height:26px;border-radius:13px;background:#fff;border:1px solid #e2e7ef;font-size:13px;color:#5f6b7a;display:flex;align-items:center;gap:8px;padding:0 12px}
-.bar .url .fas{color:#1e8e3e;font-size:11px}
-.status{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 8px;font-size:15px;color:#111827}
-.status span{display:flex;gap:6px;font-size:13px}
-.status--dark{color:#fff}
-.chip{position:absolute;background:#fff;border-radius:20px;padding:14px 22px 14px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 24px 50px -16px rgba(20,34,72,.35),0 0 0 1px rgba(20,34,72,.05);z-index:20}
-.chip__ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
-.chip b{display:block;font-size:18px;color:#111827}
-.chip small{display:block;font-size:14px;color:#6b7280;margin-top:2px}
-.stars{color:#fbbc04;font-size:11px;display:inline-flex;gap:2px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:700;padding:0 18px;height:38px;font-size:14px;color:#fff;background:#1a73e8}
-.btn--g{background:#1e8e3e}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:12px;font-weight:700;padding:5px 11px}
-.pill .fa-circle{font-size:7px}
-.ph{border-radius:16px;overflow:hidden;position:relative}
-`;
 
 // ----- sample screens -------------------------------------------------------
 
@@ -523,16 +471,42 @@ ${chip('chart-line', '#e8710a', 'More calls from search', 'Local SEO &amp; Maps'
   'ind-travel': { w: 640, h: 420, ...picture(art.industryArt.travel) },
   'ind-logistics': { w: 640, h: 420, ...picture(art.industryArt.logistics) },
   'ind-manufacturing': { w: 640, h: 420, ...picture(art.industryArt.manufacturing) },
-  'delhi-ncr': { w: 1200, h: 640, ...picture(art.delhiArt) }
+  'delhi-ncr': { w: 1200, h: 640, ...picture(art.delhiArt) },
+
+  // Social sharing image for every page without its own (1200x630 PNG).
+  'og-image': {
+    w: 1200, h: 630, out: 'brand/og-image.png', css: clinicCss + foodCss + `
+body{background:#f4f7fe}
+.og-sun{position:absolute;width:760px;height:760px;border-radius:50%;background:#fff;right:-160px;top:-120px}
+.og-dot{position:absolute;width:220px;height:220px;border-radius:50%;background:#1a73e8;opacity:.1;left:-80px;bottom:-90px}
+.og-copy{position:absolute;left:64px;top:58px;width:560px}
+.og-copy img{height:76px}
+.og-copy h1{font-size:50px;line-height:1.1;letter-spacing:-1.2px;color:#111827;margin:52px 0 18px}
+.og-copy h1 em{font-style:normal;color:#1a73e8}
+.og-copy p{font-size:21px;color:#4b5563;line-height:1.45}
+.og-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.og-tags span{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;color:#1f2937;box-shadow:0 8px 20px -12px rgba(20,34,72,.35)}
+.og-tags .fas,.og-tags .fab{color:#1a73e8}
+.og-call{position:absolute;left:64px;bottom:46px;display:flex;gap:12px;align-items:center;font-size:22px;font-weight:700;color:#137333}
+.og-call span{width:46px;height:46px;border-radius:50%;background:#1e8e3e;color:#fff;display:grid;place-items:center;font-size:19px}
+`,
+    html: `
+<i class="og-sun"></i><i class="og-dot"></i>
+<div class="og-copy">
+  <img src="${pathToFileURL(path.join(root, 'public', 'brand', 'webdigigrow-logo-dark.svg')).href}" alt="">
+  <h1>Website &amp; <em>mobile app development</em> company in Delhi NCR</h1>
+  <div class="og-tags"><span>${i('globe')} Business websites</span><span>${i('mobile-alt')} Android &amp; iOS apps</span><span>${i('layer-group')} CRM &amp; software</span><span>${i('search')} SEO</span></div>
+</div>
+<div class="og-call"><span>${i('phone')}</span>+91 73037 63053 · webdigigrow.com</div>
+<div class="laptop abs" style="left:660px;top:120px;width:1020px;transform:scale(.5);transform-origin:0 0"><div class="lid"><div class="screen" style="height:620px">${clinicSite}</div></div><div class="base"></div></div>
+<div class="phone abs" style="left:1000px;top:200px;width:390px;height:810px;transform:scale(.48);transform-origin:0 0"><div class="scr"><span class="island"></span>${foodApp}</div></div>
+${chip('b:whatsapp', '#1e8e3e', 'New enquiry', 'From your website', 'left:640px;top:470px;transform:scale(.8);transform-origin:0 0')}`
+  }
 };
 
 // ----- render ---------------------------------------------------------------
 
-const page = (img) => `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${faCss}">
-<style>${BASE}${img.css}body{width:${img.w}px;height:${img.h}px}</style></head>
-<body>${img.html}</body></html>`;
+const page = (img) => htmlPage({ ...img, faCss });
 
 if (!CHROME) throw new Error('Chrome or Edge not found. Set CHROME_PATH.');
 mkdirSync(outDir, { recursive: true });
@@ -553,6 +527,11 @@ for (const name of names) {
     `--screenshot=${pngPath}`, pathToFileURL(htmlPath).href
   ], { stdio: 'ignore', timeout: 60000 });
   if (!existsSync(pngPath)) throw new Error(`Render failed: ${name}`);
+  if (img.out) {
+    await sharp(pngPath).flatten({ background: '#f4f7fe' }).png({ compressionLevel: 9 }).toFile(path.join(root, 'public', img.out));
+    console.log('ok', img.out);
+    continue;
+  }
   await sharp(pngPath).webp({ quality: 86, alphaQuality: 92, effort: 6 }).toFile(path.join(outDir, `${name}.webp`));
   console.log('ok', name);
 }
