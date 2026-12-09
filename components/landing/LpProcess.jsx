@@ -3,8 +3,10 @@ import { processSteps } from "@/data/content";
 
 const tones = ["blue", "teal", "violet", "green"];
 const timing = ["Day 1", "Within a few days", "Weekly previews", "Launch day & after"];
+const outcome = ["Honest advice, free", "Written scope & fixed quote", "Clickable preview every week", "Live, tracked and supported"];
 
-// Four colourful steps joined by a line that fills in as the section appears.
+// Four colourful step cards joined by a line that fills in as the section
+// appears, with a glowing dot that keeps travelling along it.
 export default function LpProcess() {
   return (
     <section className="section lp-process">
@@ -20,10 +22,14 @@ export default function LpProcess() {
         <div className="lp-steps" data-reveal>
           <span className="lp-steps__line" aria-hidden="true">
             <span />
+            <i />
           </span>
           <ol className="lp-steps__list">
           {processSteps.map((s, i) => (
             <li key={s.title} className={`lp-step lp-step--${tones[i]}`} style={{ "--i": i }}>
+              <span className="lp-step__big" aria-hidden="true">
+                0{i + 1}
+              </span>
               <span className="lp-step__num">
                 <Icon name={s.icon} size={22} />
                 <em>{i + 1}</em>
@@ -31,6 +37,9 @@ export default function LpProcess() {
               <span className="lp-step__when">{timing[i]}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
+              <span className="lp-step__get">
+                <Icon name="check" size={15} /> {outcome[i]}
+              </span>
             </li>
           ))}
           </ol>

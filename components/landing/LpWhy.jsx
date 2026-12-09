@@ -42,6 +42,7 @@ export default function LpWhy() {
       <div className="lp-why__bg" aria-hidden="true">
         <i />
         <i />
+        <i />
       </div>
       <div className="container">
         <div className="lp-why__top">
@@ -73,7 +74,10 @@ export default function LpWhy() {
 
         <ul className="lp-why__grid">
           {reasons.map((r, i) => (
-            <li key={r.title} className="lp-why__card" data-reveal style={{ "--delay": `${(i % 3) * 90}ms` }}>
+            <li key={r.title} className="lp-why__card" data-reveal style={{ "--delay": `${(i % 3) * 90}ms`, "--i": i }}>
+              <span className="lp-why__no" aria-hidden="true">
+                0{i + 1}
+              </span>
               <span className="lp-why__icon">
                 <Icon name={r.icon} size={22} />
               </span>

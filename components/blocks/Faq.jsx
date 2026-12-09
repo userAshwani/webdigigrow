@@ -4,7 +4,8 @@ import SectionHead from "@/components/ui/SectionHead";
 import { business, whatsappLink } from "@/data/business";
 
 // Accordion of [question, answer] pairs with FAQPage structured data.
-export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = "FAQs", soft = false, id, schema: withSchema = true }) {
+// art: optional picture shown under the intro (used on the homepage).
+export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = "FAQs", soft = false, id, schema: withSchema = true, art = null }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -25,6 +26,7 @@ export default function Faq({ faqs, title = "Questions we get asked a lot", eyeb
               <Icon name="whatsapp" size={18} /> Ask on WhatsApp
             </a>
           </div>
+          {art ? <div className="faq__art">{art}</div> : null}
         </div>
         <div className="faq__list" data-reveal="right">
           {faqs.map(([q, a], i) => (

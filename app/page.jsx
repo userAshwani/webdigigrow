@@ -1,10 +1,12 @@
 import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
+import Image from "next/image";
 import LpHero from "@/components/landing/LpHero";
 import LpIndustries from "@/components/landing/LpIndustries";
 import LpJourney from "@/components/landing/LpJourney";
 import LpLocal from "@/components/landing/LpLocal";
+import LpNumbers from "@/components/landing/LpNumbers";
 import LpProcess from "@/components/landing/LpProcess";
 import LpServices from "@/components/landing/LpServices";
 import LpShowcase from "@/components/landing/LpShowcase";
@@ -43,12 +45,16 @@ export default function Home() {
         <LpServices />
         <LpShowcase />
         <LpJourney />
+        <LpNumbers />
         <LpProcess />
         <LpWhy />
         <LpIndustries />
         <LpLocal />
         <ContactBlock heading="Tell us about your website or app" />
-        <Faq faqs={generalFaqs} />
+        <Faq
+          faqs={generalFaqs}
+          art={<Image src="/assets/img/home/ai-chat.webp" alt="" width={980} height={900} sizes="(max-width: 900px) 70vw, 320px" />}
+        />
         <BlogGrid posts={blogPosts.slice(0, 3)} />
       </div>
     </PageShell>
