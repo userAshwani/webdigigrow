@@ -25,7 +25,7 @@ export function pageMetadata({ title, description, path, keywords, image, type =
       url,
       title,
       description,
-      siteName: "WebDigiGrow",
+      siteName: "WebDigiGrow Website & App Development",
       locale: "en_IN",
       images
     },

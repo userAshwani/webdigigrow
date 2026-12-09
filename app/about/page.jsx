@@ -10,9 +10,9 @@ import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
-  title: "About WebDigiGrow | Website & App Developers in Delhi NCR",
+  title: "About WebDigiGrow Website & App Development | Delhi NCR",
   description:
-    "WebDigiGrow is a website and mobile app development company serving Delhi NCR and India. Learn how we work, what we build and why businesses choose us.",
+    "WebDigiGrow Website & App Development is a website and mobile app company serving Delhi NCR and India. Learn how we work, what we build and why businesses choose us.",
   path: "/about"
 });
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
         eyebrow="About us"
         icon="users"
         title="A website and app development company built around your growth"
-        intro="WebDigiGrow designs and builds websites, Android and iOS apps and business software for companies across Delhi NCR and India, along with the SEO and marketing that bring customers to them."
+        intro="WebDigiGrow Website &amp; App Development designs and builds websites, Android and iOS apps and business software for companies across Delhi NCR and India, along with the SEO and marketing that bring customers to them."
         current="About us"
         media={<CompanyCard />}
       >

@@ -1,5 +1,6 @@
 /* TEAM */
-Company: WebDigiGrow
+Company: WebDigiGrow Website & App Development
+Short name: WebDigiGrow
 Site: https://webdigigrow.com/
 Contact: info@webdigigrow.com
 

@@ -143,7 +143,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {year} WebDigiGrow. Website &amp; Mobile App Development, Delhi NCR.</p>
+        <p>© {year} WebDigiGrow Website &amp; App Development. Serving Delhi NCR &amp; all of India.</p>
         <nav className="footer-legal" aria-label="Legal">
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>

@@ -23,12 +23,12 @@ const googleSans = Google_Sans({
 // a canonical here would mark every page as a copy of the homepage.
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "WebDigiGrow | Website & Mobile App Development Company in Delhi",
+  title: "WebDigiGrow Website & App Development Company in Delhi NCR",
   description: business.shortDescription,
-  applicationName: "WebDigiGrow",
-  authors: [{ name: "WebDigiGrow" }],
-  creator: "WebDigiGrow",
-  publisher: "WebDigiGrow",
+  applicationName: business.name,
+  authors: [{ name: business.name }],
+  creator: business.name,
+  publisher: business.name,
   formatDetection: { telephone: true, email: true, address: false },
   robots: {
     index: true,

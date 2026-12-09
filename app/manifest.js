@@ -1,6 +1,6 @@
 export default function manifest() {
   return {
-    name: "WebDigiGrow",
+    name: "WebDigiGrow Website & App Development",
     short_name: "WebDigiGrow",
     description: "Website & mobile app development company serving Delhi NCR and India.",
     start_url: "/",

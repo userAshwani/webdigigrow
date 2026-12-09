@@ -14,12 +14,12 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { generalFaqs } from "@/data/content";
 import { pageMetadata } from "@/data/seo";
-import { structuredData } from "@/data/structuredData";
+import { structuredData, websiteData } from "@/data/structuredData";
 
 export const metadata = pageMetadata({
-  title: "Website & Mobile App Development Company in Delhi | WebDigiGrow",
+  title: "WebDigiGrow Website & App Development Company in Delhi NCR",
   description:
-    "WebDigiGrow builds fast business websites, e-commerce stores and Android & iOS apps for businesses in Delhi NCR and across India. Get a free quote: +91 73037 63053.",
+    "WebDigiGrow Website & App Development builds fast business websites, e-commerce stores and Android & iOS apps for businesses in Delhi NCR and across India. Get a free quote: +91 73037 63053.",
   path: "/",
   keywords: [
     "website development company in Delhi",
@@ -28,13 +28,15 @@ export const metadata = pageMetadata({
     "app developer in Delhi",
     "e-commerce website development Delhi",
     "web development company Delhi NCR",
-    "WebDigiGrow"
+    "WebDigiGrow",
+    "WebDigiGrow Website & App Development"
   ]
 });
 
 export default function Home() {
   return (
     <PageShell>
+      <JsonLd data={websiteData} />
       <JsonLd data={structuredData} />
       <div className="lp-page">
         <LpHero />

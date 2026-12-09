@@ -139,7 +139,7 @@ export default async function BlogPostPage({ params }) {
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.updated || post.date).toISOString(),
     wordCount: wordCount(post),
-    author: { "@type": "Organization", name: "WebDigiGrow", url: SITE_URL },
+    author: { "@type": "Organization", name: "WebDigiGrow Website & App Development", url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#business` },
     mainEntityOfPage: url
   };

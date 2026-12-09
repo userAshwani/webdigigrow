@@ -10,10 +10,14 @@
 export const SITE_URL = "https://webdigigrow.com";
 
 export const business = {
-  legalName: "WebDigiGrow",
+  // The business name, written the same way everywhere: on the website, the
+  // Google Business Profile and every other listing or social profile.
+  name: "WebDigiGrow Website & App Development",
+  // Short form for tight spaces (page titles, app name).
+  shortName: "WebDigiGrow",
   tagline: "Build Fast. Grow Smart.",
   shortDescription:
-    "WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. We build business websites, e-commerce stores, Android and iOS apps, CRM systems and the SEO that brings customers to them.",
+    "WebDigiGrow Website & App Development is a website and mobile app development company serving Delhi NCR and businesses across India. We build business websites, e-commerce stores, Android and iOS apps, CRM systems and the SEO that brings customers to them.",
 
   phone: "+917303763053",
   phoneDisplay: "+91 73037 63053",
@@ -77,7 +81,7 @@ export const business = {
 
 export function googleMapsLink() {
   if (business.googleMapsUrl) return business.googleMapsUrl;
-  const query = encodeURIComponent(`${business.legalName}, Delhi`);
+  const query = encodeURIComponent(`${business.name}, Delhi`);
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
 

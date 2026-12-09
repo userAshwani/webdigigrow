@@ -8,12 +8,24 @@ const sameAs = [
 ];
 if (business.googleMapsUrl) sameAs.push(business.googleMapsUrl);
 
+// Tells Google the site's name, shown above the page title in search results.
+export const websiteData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  "name": business.name,
+  "alternateName": [business.shortName, "WebDigiGrow.com"],
+  "url": `${SITE_URL}/`,
+  "publisher": { "@id": `${SITE_URL}/#business` }
+};
+
 // Service-area business: city and region only, no street address or map pin.
 export const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#business`,
-  "name": business.legalName,
+  "name": business.name,
+  "alternateName": business.shortName,
   "url": `${SITE_URL}/`,
   "logo": `${SITE_URL}/logo.png`,
   "image": `${SITE_URL}/brand/og-image.png`,

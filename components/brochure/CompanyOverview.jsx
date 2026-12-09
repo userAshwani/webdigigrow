@@ -156,7 +156,7 @@ export default function CompanyOverview() {
             that <span>grow your business</span>
           </h1>
           <p className={styles.coverSub}>
-            WebDigiGrow is a website and mobile app development company serving Delhi NCR and businesses across India. We build
+            WebDigiGrow Website &amp; App Development is a website and mobile app development company serving Delhi NCR and businesses across India. We build
             fast websites, Android and iOS apps, CRM and custom software, and the SEO that brings customers to them.
           </p>
           <div className={styles.pills}>
