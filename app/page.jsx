@@ -24,7 +24,7 @@ import { structuredData, websiteData } from "@/data/structuredData";
 export const metadata = pageMetadata({
   title: "WebDigiGrow Website & App Development Company in Delhi NCR",
   description:
-    "WebDigiGrow Website & App Development builds fast business websites, e-commerce stores and Android & iOS apps for businesses in Delhi NCR and across India. Get a free quote: +91 73037 63053.",
+    "Website and mobile app development company in Delhi NCR. Fast business websites, online stores and Android & iOS apps. Free quote: +91 73037 63053.",
   path: "/",
   keywords: [
     "website development company in Delhi",

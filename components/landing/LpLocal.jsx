@@ -1,19 +1,19 @@
-import Image from "next/image";
+import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import NcrMap from "@/components/landing/NcrMap";
 import { business, whatsappLink } from "@/data/business";
+import { cityPath } from "@/data/cities";
 
-// City pins floating over the Delhi NCR skyline illustration, placed
-// roughly as the cities sit around Delhi.
-const pins = [
-  { name: "Delhi", x: 48, y: 17, main: true },
-  { name: "Gurugram", x: 18, y: 36 },
-  { name: "Noida", x: 76, y: 30 },
-  { name: "Ghaziabad", x: 86, y: 11 },
-  { name: "Faridabad", x: 58, y: 44 }
+// Each area links to its own city page; "All of India" has none.
+const areas = [
+  { name: "Delhi", slug: "delhi" },
+  { name: "Noida", slug: "noida" },
+  { name: "Greater Noida", slug: "greater-noida" },
+  { name: "Gurugram", slug: "gurugram" },
+  { name: "Ghaziabad", slug: "ghaziabad" },
+  { name: "Faridabad", slug: "faridabad" },
+  { name: "All of India" }
 ];
-const main = pins[0];
-
-const areas = ["Delhi", "New Delhi", "Noida", "Greater Noida", "Gurugram", "Ghaziabad", "Faridabad", "All of India"];
 
 // Local section for Delhi NCR searches, with an illustrated skyline
 // (India Gate, Qutub Minar, Lotus Temple, NCR offices) and animated pins.
@@ -48,8 +48,16 @@ export default function LpLocal({ title, paragraphs }) {
           )}
           <ul className="lp-local__areas">
             {areas.map((a) => (
-              <li key={a}>
-                <Icon name="mapPin" size={14} /> {a}
+              <li key={a.name}>
+                {a.slug ? (
+                  <Link href={cityPath(a.slug)}>
+                    <Icon name="mapPin" size={14} /> {a.name}
+                  </Link>
+                ) : (
+                  <span>
+                    <Icon name="mapPin" size={14} /> {a.name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -63,38 +71,7 @@ export default function LpLocal({ title, paragraphs }) {
           </div>
         </div>
 
-        <div className="lp-map" data-reveal="scale" aria-hidden="true" style={{ "--mx": `${main.x}%`, "--my": `${main.y}%` }}>
-          <Image className="lp-map__art" src="/assets/img/home/delhi-ncr.webp" alt="" fill sizes="(max-width: 900px) 92vw, 600px" />
-          <span className="lp-map__ring lp-map__ring--1" />
-          <span className="lp-map__ring lp-map__ring--2" />
-          <span className="lp-map__ring lp-map__ring--3" />
-          <svg className="lp-map__routes" viewBox="0 0 100 100" preserveAspectRatio="none">
-            {pins
-              .filter((p) => !p.main)
-              .map((p) => (
-                <line key={p.name} x1={main.x} y1={main.y} x2={p.x} y2={p.y} />
-              ))}
-          </svg>
-          {pins.map((p, i) => (
-            <span
-              key={p.name}
-              className={`lp-pin${p.main ? " lp-pin--main" : ""}`}
-              style={{ "--x": `${p.x}%`, "--y": `${p.y}%`, "--i": i }}
-            >
-              <span className="lp-pin__dot" />
-              <span className="lp-pin__label">{p.name}</span>
-            </span>
-          ))}
-          <span className="lp-map__card">
-            <span className="lp-icon lp-icon--green lp-icon--sm">
-              <Icon name="clock" size={15} />
-            </span>
-            <span>
-              <strong>Open {business.hoursLabel}</strong>
-              <small>Replies the same working day</small>
-            </span>
-          </span>
-        </div>
+        <NcrMap />
       </div>
     </section>
   );

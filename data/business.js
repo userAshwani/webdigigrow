@@ -38,6 +38,7 @@ export const business = {
     "Delhi",
     "New Delhi",
     "Noida",
+    "Greater Noida",
     "Gurugram",
     "Ghaziabad",
     "Faridabad",

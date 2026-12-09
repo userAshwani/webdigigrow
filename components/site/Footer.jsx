@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
+import { cities, cityPath } from "@/data/cities";
 import { services } from "@/data/services";
 
 const company = [
@@ -126,7 +127,14 @@ export default function Footer() {
               <Icon name="mapPin" size={18} />
               <span>
                 <strong>Service area</strong>
-                Delhi, Noida, Gurugram, Ghaziabad, Faridabad &amp; all of India
+                <span className="footer-areas">
+                  {cities.map((c) => (
+                    <Link key={c.slug} href={cityPath(c.slug)} title={`Website & app development in ${c.name}`}>
+                      {c.name}
+                    </Link>
+                  ))}
+                  <span>&amp; all of India</span>
+                </span>
               </span>
             </li>
           </ul>

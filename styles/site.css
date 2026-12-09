@@ -1097,3 +1097,21 @@
     transform: translateY(32px) rotate(-1.5deg);
   }
 }
+
+/* City page links under "Service area". */
+.footer-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.footer-areas a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 87, 208, 0.3);
+  text-underline-offset: 3px;
+}
+
+.footer-areas a:hover {
+  color: var(--blue);
+}

@@ -13,7 +13,7 @@ The business name is "WebDigiGrow Website & App Development" (short form:
 - Website: https://webdigigrow.com
 - Phone / WhatsApp: +91 73037 63053
 - Email: info@webdigigrow.com
-- Service area: Delhi, New Delhi, Noida, Gurugram, Ghaziabad, Faridabad and clients across India
+- Service area: Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad, Faridabad and clients across India
 - Google Business Profile: see https://webdigigrow.com/contact for the current link
 
 ## Services
@@ -26,11 +26,20 @@ The business name is "WebDigiGrow Website & App Development" (short form:
 - Branding & Design: https://webdigigrow.com/branding-design
 - Digital Marketing & SEO: https://webdigigrow.com/digital-marketing-seo
 
+## Delhi NCR city pages
+
+- Delhi: https://webdigigrow.com/website-development-company-delhi
+- Noida: https://webdigigrow.com/website-development-company-noida
+- Greater Noida: https://webdigigrow.com/website-development-company-greater-noida
+- Gurugram: https://webdigigrow.com/website-development-company-gurugram
+- Ghaziabad: https://webdigigrow.com/website-development-company-ghaziabad
+- Faridabad: https://webdigigrow.com/website-development-company-faridabad
+
 ## Other pages
 
 - About: https://webdigigrow.com/about
 - Services overview: https://webdigigrow.com/services
-- Portfolio: https://webdigigrow.com/projects
-- Insights (blog): https://webdigigrow.com/blog
+- Blog: https://webdigigrow.com/blog
+- FAQs: https://webdigigrow.com/faq
 - Company overview (brochure): https://webdigigrow.com/company-overview
 - Contact: https://webdigigrow.com/contact

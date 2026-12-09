@@ -1,10 +1,11 @@
 import { blogPosts } from "@/data/blogPosts";
+import { cities, cityPath } from "@/data/cities";
 
 const siteUrl = "https://webdigigrow.com";
 
 // When the site's pages last changed in a meaningful way. Update this when
 // page content is revised, so Google can trust the dates it sees here.
-const SITE_UPDATED = new Date("2026-12-08");
+const SITE_UPDATED = new Date("2026-12-09");
 
 const routes = [
   { path: "/",                           priority: 1,   changeFrequency: "weekly"  },
@@ -34,6 +35,13 @@ export default function sitemap() {
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));
+  // Delhi NCR city pages.
+  const places = cities.map((c) => ({
+    url: `${siteUrl}${cityPath(c.slug)}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8
+  }));
   // Every blog post is listed automatically, dated by its last update.
   const posts = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
@@ -41,5 +49,5 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.7
   }));
-  return [...pages, ...posts];
+  return [...pages, ...places, ...posts];
 }
