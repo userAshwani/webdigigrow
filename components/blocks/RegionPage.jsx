@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
 import LpPlan from "@/components/landing/LpPlan";
@@ -7,6 +8,7 @@ import TimeZones from "@/components/landing/TimeZones";
 import PageHero from "@/components/site/PageHero";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
+import { blogPosts } from "@/data/blogPosts";
 import { business, SITE_URL, whatsappLink } from "@/data/business";
 import { HUB_PATH, hubFaqs, models, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
@@ -54,6 +56,21 @@ function Actions({ label }) {
       </a>
     </div>
   );
+}
+
+// Three articles for overseas buyers; GDPR comes first for UK and EU visitors.
+const GUIDES = [
+  "outsource-web-app-development-india",
+  "offshore-development-team-time-zones",
+  "fixed-price-vs-dedicated-development-team",
+  "white-label-web-development-for-agencies",
+  "gdpr-compliant-website-development"
+];
+const GDPR_FIRST = new Set(["uk", "germany"]);
+
+function guidesFor(region) {
+  const slugs = region && GDPR_FIRST.has(region.slug) ? [GUIDES[4], GUIDES[0], GUIDES[1]] : GUIDES.slice(0, 3);
+  return slugs.map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean);
 }
 
 function Models() {
@@ -268,6 +285,12 @@ export default function RegionPage({ region }) {
       <Faq faqs={isHub ? hubFaqs : region.faqs} title={isHub ? "Questions from clients abroad" : `Questions from ${region.short} clients`} />
 
       {isHub ? null : <Countries current={region.slug} />}
+
+      <BlogGrid
+        posts={guidesFor(region)}
+        title="Guides for clients outside India"
+        intro="How outsourcing works, how we handle time zones and which engagement model fits your project."
+      />
 
       <ContactBlock heading={isHub ? "Tell us about your project" : `Tell us about your ${region.short} project`} />
     </div>

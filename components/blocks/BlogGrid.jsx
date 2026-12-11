@@ -26,7 +26,13 @@ export function BlogCard({ post, delay = 0 }) {
   );
 }
 
-export default function BlogGrid({ posts, heading = true, soft = true }) {
+export default function BlogGrid({
+  posts,
+  heading = true,
+  soft = true,
+  title = "Guides for growing your business online",
+  intro = "Practical advice on websites, apps, SEO and marketing for Indian businesses."
+}) {
   return (
     <section className={`section${soft ? " section--soft" : ""}`}>
       <div className="container">
@@ -34,8 +40,8 @@ export default function BlogGrid({ posts, heading = true, soft = true }) {
           <SectionHead
             align="row"
             eyebrow="From the blog"
-            title="Guides for growing your business online"
-            intro="Practical advice on websites, apps, SEO and marketing for Indian businesses."
+            title={title}
+            intro={intro}
           >
             <Link className="btn btn--ghost" href="/blog">
               All articles
