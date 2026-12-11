@@ -10,6 +10,7 @@ import { business, whatsappLink } from "@/data/business";
 import { services } from "@/data/services";
 
 const links = [
+  { href: "/offshore-development-india", label: "Worldwide" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },

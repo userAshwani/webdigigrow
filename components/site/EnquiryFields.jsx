@@ -10,7 +10,11 @@ export const SERVICE_OPTIONS = [
   "Something else"
 ];
 
-export const BUDGET_OPTIONS = ["Not sure yet", "Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "Above ₹2,00,000"];
+// Budget ranges in rupees for Indian clients and US dollars for clients abroad.
+export const BUDGET_GROUPS = [
+  { label: "India (₹)", options: ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "Above ₹2,00,000"] },
+  { label: "International (US$)", options: ["Under $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "Above $15,000"] }
+];
 
 // The fields shared by every enquiry form; wrap them in <EnquiryForm>.
 // `idPrefix` keeps label/input ids unique when two forms are on one page.
@@ -24,8 +28,8 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
           <input id={id("name")} type="text" name="name" autoComplete="name" required minLength={2} placeholder="Full name" />
         </div>
         <div className="field">
-          <label htmlFor={id("phone")}>Phone / WhatsApp *</label>
-          <input id={id("phone")} type="tel" name="phone" autoComplete="tel" inputMode="tel" required placeholder="10-digit mobile number" />
+          <label htmlFor={id("phone")}>Phone / WhatsApp</label>
+          <input id={id("phone")} type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="With country code, e.g. +1 or +44" />
         </div>
         <div className="field">
           <label htmlFor={id("service")}>What do you need?</label>
@@ -41,20 +45,25 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
             <label htmlFor={id("budget")}>Budget</label>
             <select id={id("budget")} name="budget" defaultValue="">
               <option value="">Select a range</option>
-              {BUDGET_OPTIONS.map((o) => (
-                <option key={o}>{o}</option>
+              <option>Not sure yet</option>
+              {BUDGET_GROUPS.map((g) => (
+                <optgroup key={g.label} label={g.label}>
+                  {g.options.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
         ) : (
           <div className="field">
-            <label htmlFor={id("email")}>Email (optional)</label>
+            <label htmlFor={id("email")}>Email</label>
             <input id={id("email")} type="email" name="email" autoComplete="email" placeholder="you@company.com" />
           </div>
         )}
         {budget ? (
           <div className="field field--full">
-            <label htmlFor={id("email")}>Email (optional)</label>
+            <label htmlFor={id("email")}>Email</label>
             <input id={id("email")} type="email" name="email" autoComplete="email" placeholder="you@company.com" />
           </div>
         ) : null}
@@ -67,7 +76,8 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
         {submitLabel}
       </button>
       <p className="form-note">
-        <Icon name="shield" size={16} /> No spam. We reply within working hours, usually the same day.
+        <Icon name="shield" size={16} /> Give us a phone number or an email, whichever you prefer. No spam; we usually reply the
+        same working day (India time).
       </p>
     </>
   );

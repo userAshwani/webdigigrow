@@ -2,14 +2,14 @@ import { business } from "./business";
 
 // Text for the Privacy Policy and Terms pages. Plain language, no street
 // address: WebDigiGrow is a service-area business.
-export const LEGAL_UPDATED = "8 December 2026";
+export const LEGAL_UPDATED = "11 December 2026";
 
 export const privacySections = [
   {
     id: "who-we-are",
     title: "Who we are",
     body: [
-      `WebDigiGrow ("we", "us", "our") is a website and mobile app development company serving businesses in Delhi NCR and across India. This policy explains what personal information we collect through webdigigrow.com, why we collect it, and how we look after it.`,
+      `WebDigiGrow ("we", "us", "our") is a website and mobile app development company based in India and serving businesses in India and other countries. This policy explains what personal information we collect through webdigigrow.com, why we collect it, and how we look after it.`,
       `If you have any question about this policy or your information, email us at ${business.email}.`
     ]
   },
@@ -70,7 +70,8 @@ export const privacySections = [
     title: "Cookies and analytics",
     body: [
       "Our website may use Google Analytics to understand how visitors find and use our pages. Google Analytics uses cookies and similar technologies to collect usage information, which is reported to us in an aggregated form that does not identify you personally.",
-      "You can block or delete cookies in your browser settings, and you can opt out of Google Analytics by installing Google's opt-out browser add-on. The website will still work if cookies are blocked."
+      "Analytics cookies are only set if you click Accept in the cookie banner. If you decline, no analytics cookies are used. You can change your choice at any time with the Cookie settings link at the bottom of every page. We do not use advertising or tracking cookies from other companies.",
+      "You can also block or delete cookies in your browser settings. The website still works if cookies are blocked."
     ]
   },
   {
@@ -84,7 +85,8 @@ export const privacySections = [
     id: "where-stored",
     title: "Where your information is stored",
     body: [
-      "Enquiries sent through our website are stored on our web server and delivered to our business email account. Our hosting, email and analytics providers may store and process information in India or in other countries. Where information is processed outside India, we do so only as permitted under Indian law."
+      "Our website runs on a dedicated server in the United Kingdom. Enquiries sent through the website are stored on that server and delivered to our business email account. Server backups are kept by our hosting provider in Germany, in the European Union.",
+      "Our email and analytics providers may store and process information in India, the European Union, the United States or other countries. Where information is transferred between countries, we do so only as permitted by the laws that apply, including Indian law and, for visitors from the UK and EU, data protection law there."
     ]
   },
   {
@@ -107,6 +109,21 @@ export const privacySections = [
         "Accept a person you nominate to use these rights for you if you die or become unable to act yourself."
       ],
       `To make a request, email ${business.email}. We may need to confirm your identity first, and we will reply within 30 days.`
+    ]
+  },
+  {
+    id: "uk-eu",
+    title: "Visitors from the UK and European Union",
+    body: [
+      "If you are in the United Kingdom or the European Union, the UK GDPR or the EU General Data Protection Regulation also apply to how we handle your information. We rely on these legal bases:",
+      [
+        "To reply to your enquiry and prepare a quote: steps you ask us to take before a contract, and our legitimate interest in answering business enquiries.",
+        "To deliver a project: performance of our contract with you or your company.",
+        "For analytics cookies: your consent, which you can withdraw at any time through Cookie settings.",
+        "To keep billing and tax records: legal obligations."
+      ],
+      "You also have the right to access a copy of your information, ask us to correct or delete it, restrict or object to how we use it, and receive it in a portable format. To use these rights, email us and we will reply within one month.",
+      "You can also complain to your local data protection authority, for example the Information Commissioner's Office (ICO) in the UK or the supervisory authority in your EU country."
     ]
   },
   {

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/common/Analytics";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
+import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
 
 const company = [
@@ -62,8 +64,8 @@ export default function Footer() {
             <Logo height={48} />
           </Link>
           <p>
-            A website and mobile app development company for businesses in Delhi NCR and across India. Fast websites, reliable
-            apps, business software and the SEO that brings customers to them.
+            A website and mobile app development company in Delhi NCR, India, working with businesses across India and
+            worldwide. Fast websites, reliable apps, business software and the SEO that brings customers to them.
           </p>
           <div className="footer-mail">
             <a href={`mailto:${business.email}`}>
@@ -137,6 +139,21 @@ export default function Footer() {
                 </span>
               </span>
             </li>
+            <li>
+              <Icon name="globe" size={18} />
+              <span>
+                <strong>
+                  <Link href={HUB_PATH}>Worldwide</Link>
+                </strong>
+                <span className="footer-areas">
+                  {regions.map((r) => (
+                    <Link key={r.slug} href={regionPath(r.slug)} title={`Website & app development for ${r.short}`}>
+                      {r.short}
+                    </Link>
+                  ))}
+                </span>
+              </span>
+            </li>
           </ul>
           <a className="footer-review" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
             <Icon name="google" size={16} />
@@ -151,10 +168,11 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {year} WebDigiGrow Website &amp; App Development. Serving Delhi NCR &amp; all of India.</p>
+        <p>© {year} WebDigiGrow Website &amp; App Development. Serving India &amp; clients worldwide.</p>
         <nav className="footer-legal" aria-label="Legal">
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <CookieSettingsButton />
         </nav>
         <div className="footer-social">
           <a href={business.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">

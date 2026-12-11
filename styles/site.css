@@ -1115,3 +1115,61 @@
 .footer-areas a:hover {
   color: var(--blue);
 }
+
+/* ---------- Cookie consent (only when analytics is set up) ---------- */
+
+.consent {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: grid;
+  gap: 12px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid #e3e8f1;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(11, 60, 150, 0.55);
+  animation: lp-rise 0.5s var(--ease) both;
+}
+
+.consent p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.consent p a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.consent__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.consent__no {
+  border: 1px solid #d6dde9;
+}
+
+.footer-cookie {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.footer-cookie:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 767px) {
+  .consent {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}

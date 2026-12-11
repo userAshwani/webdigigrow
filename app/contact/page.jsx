@@ -11,7 +11,7 @@ import { pageMetadata } from "@/data/seo";
 export const metadata = pageMetadata({
   title: "Contact WebDigiGrow | Free Website & App Quote in Delhi",
   description:
-    "Call or WhatsApp +91 73037 63053 or send your requirement for a free website, e-commerce or mobile app development quote. Serving Delhi NCR and all of India.",
+    "Call, WhatsApp or email us for a free website, e-commerce or mobile app development quote. Serving Delhi NCR, all of India and clients worldwide.",
   path: "/contact"
 });
 

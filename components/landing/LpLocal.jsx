@@ -41,8 +41,9 @@ export default function LpLocal({ title, paragraphs }) {
             contact on WhatsApp, and we build every website and app around those habits.
           </p>
           <p>
-            Outside Delhi NCR? We work with clients all over India through phone calls, WhatsApp and video meetings, with the
-            same written scope, weekly previews and support after launch.
+            Outside Delhi NCR? We work with clients all over India and{" "}
+            <Link href="/offshore-development-india">abroad, in the USA, UK, Europe and beyond</Link>, through calls, WhatsApp
+            and video meetings, with the same written scope, weekly previews and support after launch.
           </p>
             </>
           )}

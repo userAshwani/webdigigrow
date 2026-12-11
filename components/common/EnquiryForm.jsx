@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { business, whatsappLink } from "@/data/business";
 import { track } from "@/lib/track";
@@ -12,6 +12,10 @@ import Icon from "@/components/ui/Icon";
 export default function EnquiryForm({ source, className = "", children }) {
   const [result, setResult] = useState(null);
   const [pending, startTransition] = useTransition();
+  // When the form appeared in the browser; the server ignores submits faster
+  // than a person can type. Set after mount so server and browser HTML match.
+  const [started, setStarted] = useState(0);
+  useEffect(() => setStarted(Date.now()), []);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -38,7 +42,7 @@ export default function EnquiryForm({ source, className = "", children }) {
     return (
       <div className="enquiry-result enquiry-result--ok" role="status">
         <h4>Thank you{result.name ? `, ${result.name}` : ""}! Your enquiry has been sent.</h4>
-        <p>We will call you back shortly. For a faster reply, message us on WhatsApp.</p>
+        <p>We will get back to you shortly, usually the same working day. For a faster reply, message us on WhatsApp.</p>
         <div className="enquiry-result__actions">
           <a className="btn btn--wa btn--sm enquiry-result__btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={16} /> Continue on WhatsApp
@@ -54,6 +58,7 @@ export default function EnquiryForm({ source, className = "", children }) {
   return (
     <form className={`enquiry-form ${className}`.trim()} onSubmit={handleSubmit} aria-busy={pending}>
       <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="started" value={started} />
       <div className="enquiry-form__trap" aria-hidden="true">
         <label>
           Leave this empty

@@ -20,7 +20,7 @@ const facts = [
   { icon: "award", label: "Experience", value: `${business.yearsInBusiness}+ years building websites & apps` },
   { icon: "rocket", label: "Main focus", value: "Websites · Android & iOS apps" },
   { icon: "layers", label: "Also", value: "CRM, custom software, AI, SEO & branding" },
-  { icon: "mapPin", label: "Serving", value: "Delhi NCR & all of India" },
+  { icon: "mapPin", label: "Serving", value: "India & clients worldwide" },
   { icon: "clock", label: "Reply time", value: "Usually the same working day" }
 ];
 

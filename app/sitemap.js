@@ -1,11 +1,12 @@
 import { blogPosts } from "@/data/blogPosts";
 import { cities, cityPath } from "@/data/cities";
+import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
 const siteUrl = "https://webdigigrow.com";
 
 // When the site's pages last changed in a meaningful way. Update this when
 // page content is revised, so Google can trust the dates it sees here.
-const SITE_UPDATED = new Date("2026-12-09");
+const SITE_UPDATED = new Date("2026-12-11");
 
 const routes = [
   { path: "/",                           priority: 1,   changeFrequency: "weekly"  },
@@ -42,6 +43,13 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.8
   }));
+  // International hub and country pages.
+  const abroad = [HUB_PATH, ...regions.map((r) => regionPath(r.slug))].map((p, i) => ({
+    url: `${siteUrl}${p}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: i === 0 ? 0.9 : 0.8
+  }));
   // Every blog post is listed automatically, dated by its last update.
   const posts = blogPosts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
@@ -49,5 +57,5 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.7
   }));
-  return [...pages, ...places, ...posts];
+  return [...pages, ...abroad, ...places, ...posts];
 }

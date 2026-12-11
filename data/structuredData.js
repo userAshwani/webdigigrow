@@ -1,4 +1,4 @@
-import { business, googleMapsLink, SITE_URL } from "./business";
+import { areaServedSchema, business, googleMapsLink, SITE_URL } from "./business";
 
 const sameAs = [
   business.social.facebook,
@@ -37,7 +37,7 @@ export const structuredData = {
       "@type": "ContactPoint",
       "telephone": business.phone,
       "contactType": "sales",
-      "areaServed": "IN",
+      "areaServed": ["IN", "US", "GB", "DE", "CA", "AU", "AE"],
       "availableLanguage": ["English", "Hindi"]
     }
   ],
@@ -47,9 +47,7 @@ export const structuredData = {
     "addressRegion": business.address.region,
     "addressCountry": business.address.country
   },
-  "areaServed": business.areaServed.map((name) =>
-    name === "India" ? { "@type": "Country", "name": name } : { "@type": "City", "name": name }
-  ),
+  "areaServed": areaServedSchema(),
   "hasMap": googleMapsLink(),
   "openingHoursSpecification": business.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",

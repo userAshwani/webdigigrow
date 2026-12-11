@@ -54,7 +54,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={googleSans.variable}>
+    <html lang="en" className={googleSans.variable}>
       <body>
         {children}
         <Analytics />

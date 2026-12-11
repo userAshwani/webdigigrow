@@ -7,7 +7,7 @@ import ServiceTypeTabs from "@/components/service/ServiceTypeTabs";
 import ServiceVisual from "@/components/service/ServiceVisual";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
-import { business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
+import { areaServedSchema, business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { services } from "@/data/services";
 
 // Each service has its own colour, illustration and mix of section layouts,
@@ -195,7 +195,7 @@ export default function ServiceDetail({ service }) {
     url: `${SITE_URL}${service.route}`,
     image: `${SITE_URL}${info.image}`,
     provider: { "@id": `${SITE_URL}/#business` },
-    areaServed: business.areaServed.map((name) => ({ "@type": name === "India" ? "Country" : "City", name })),
+    areaServed: areaServedSchema(),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: service.types.title,

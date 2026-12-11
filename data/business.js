@@ -17,7 +17,7 @@ export const business = {
   shortName: "WebDigiGrow",
   tagline: "Build Fast. Grow Smart.",
   shortDescription:
-    "WebDigiGrow Website & App Development is a website and mobile app development company serving Delhi NCR and businesses across India. We build business websites, e-commerce stores, Android and iOS apps, CRM systems and the SEO that brings customers to them.",
+    "WebDigiGrow Website & App Development is a website and mobile app development company serving Delhi NCR, businesses across India and clients worldwide, including the USA, UK, Europe, Canada, Australia and the UAE. We build business websites, e-commerce stores, Android and iOS apps, CRM systems and the SEO that brings customers to them.",
 
   phone: "+917303763053",
   phoneDisplay: "+91 73037 63053",
@@ -26,9 +26,9 @@ export const business = {
   altEmail: "webdigigrowsol@gmail.com",
 
   // Shown wherever a street address used to be.
-  serviceAreaLabel: "Serving Delhi NCR & all of India",
+  serviceAreaLabel: "Serving India & clients worldwide",
   // Short form of the hours below, for the top contact strip.
-  hoursLabel: "Mon–Sat, 10 am – 7 pm",
+  hoursLabel: "Mon–Sat, 10 am – 7 pm IST",
   address: {
     locality: "New Delhi",
     region: "Delhi",
@@ -42,7 +42,13 @@ export const business = {
     "Gurugram",
     "Ghaziabad",
     "Faridabad",
-    "India"
+    "India",
+    "United States",
+    "United Kingdom",
+    "Germany",
+    "Canada",
+    "Australia",
+    "United Arab Emirates"
   ],
 
   // The link from Google Business Profile > Share.
@@ -84,6 +90,13 @@ export function googleMapsLink() {
   if (business.googleMapsUrl) return business.googleMapsUrl;
   const query = encodeURIComponent(`${business.name}, Delhi`);
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
+}
+
+const COUNTRIES = new Set(["India", "United States", "United Kingdom", "Germany", "Canada", "Australia", "United Arab Emirates"]);
+
+// The service area as schema.org places, for structured data.
+export function areaServedSchema() {
+  return business.areaServed.map((name) => ({ "@type": COUNTRIES.has(name) ? "Country" : "City", name }));
 }
 
 export function whatsappLink(text = "Hello WebDigiGrow, I want to discuss a website or app project.") {

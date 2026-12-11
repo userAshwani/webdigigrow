@@ -50,8 +50,8 @@ export const generalFaqs = [
     "Yes. The domain, hosting, app store accounts and source code are registered in your name. You are never locked in to us."
   ],
   [
-    "Do you work with businesses outside Delhi?",
-    "Yes. We are based in Delhi NCR and work with businesses across India over phone, WhatsApp and video calls."
+    "Do you work with businesses outside Delhi and outside India?",
+    "Yes. We are based in Delhi NCR and work with businesses across India and with clients in the USA, UK, Europe, Canada, Australia and the UAE over email, video calls and WhatsApp. You get a written scope, weekly previews and a clear point of contact, whatever your time zone."
   ],
   [
     "Do you provide support after launch?",

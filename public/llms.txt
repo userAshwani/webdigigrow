@@ -1,7 +1,8 @@
 # WebDigiGrow Website & App Development
 
-> A website and mobile app development company serving Delhi NCR and
-> businesses across India. WebDigiGrow builds business websites, e-commerce
+> A website and mobile app development company in Delhi NCR, India, serving
+> businesses across India and clients worldwide (USA, UK, Europe, Canada,
+> Australia, UAE). WebDigiGrow builds business websites, e-commerce
 > stores, Android and iOS apps, CRM systems and custom software, and runs SEO
 > and digital marketing so customers can find them.
 
@@ -13,7 +14,7 @@ The business name is "WebDigiGrow Website & App Development" (short form:
 - Website: https://webdigigrow.com
 - Phone / WhatsApp: +91 73037 63053
 - Email: info@webdigigrow.com
-- Service area: Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad, Faridabad and clients across India
+- Service area: Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad, Faridabad, clients across India, and clients in the USA, UK, Germany, Canada, Australia and the UAE
 - Google Business Profile: see https://webdigigrow.com/contact for the current link
 
 ## Services
@@ -25,6 +26,16 @@ The business name is "WebDigiGrow Website & App Development" (short form:
 - AI, ML & Intelligent Automation: https://webdigigrow.com/ai-ml-automation
 - Branding & Design: https://webdigigrow.com/branding-design
 - Digital Marketing & SEO: https://webdigigrow.com/digital-marketing-seo
+
+## Clients outside India
+
+- Offshore website & app development from India: https://webdigigrow.com/offshore-development-india
+- USA: https://webdigigrow.com/web-app-development-usa
+- UK: https://webdigigrow.com/web-app-development-uk
+- Germany: https://webdigigrow.com/web-app-development-germany
+- Canada: https://webdigigrow.com/web-app-development-canada
+- Australia: https://webdigigrow.com/web-app-development-australia
+- UAE: https://webdigigrow.com/web-app-development-uae
 
 ## Delhi NCR city pages
 
